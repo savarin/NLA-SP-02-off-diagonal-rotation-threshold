@@ -1,0 +1,116 @@
+{
+  "record_kind": "Portable transcription of a fresh reader record; no mathematical content changed.",
+  "original_record_sha256": "7e12c8e64e4971dd3b0e3ff4f42c24ed0efda8fbaba00477b64f7a1330897bed",
+  "facts": {
+    "method": "Independent exact Fraction polynomial reconstruction; no mesh, certificate, or numerical inference.",
+    "kernel_endpoint_expansions": [
+      {
+        "identity": 1,
+        "matches": true,
+        "coefficients": {
+          "5": "4750",
+          "4": "1925",
+          "3": "-24040",
+          "2": "-18965",
+          "1": "14154",
+          "0": "-936"
+        }
+      },
+      {
+        "identity": 2,
+        "matches": true,
+        "coefficients": {
+          "5": "2500",
+          "4": "-2025",
+          "3": "-2815",
+          "2": "-4335",
+          "1": "-18543",
+          "0": "342"
+        }
+      }
+    ],
+    "rational_lower_bounds": [
+      "16445/72",
+      "8903/24"
+    ],
+    "lean_static_file_hashes": {
+      "lean/Challenge.lean": "afb5b6c096743c15cbaffc1ae472c915c9df229d66a37a33ec415b9fd9538e24",
+      "lean/Solution.lean": "23efc27dfd0b83af07e3ffee1dd3b4b4edeabe0d999cd32986cec4060ad8e19c",
+      "lean/Proof/OperatorApproximation.lean": "d2129505bad91637e697343a1ca2443c6555ee405e1ab41a8cc1e07b61640b20",
+      "lean/Proof/OperatorCompressionBound.lean": "43c0bfe186058857313ceca6bd0555a9f79a14dea2db66c213e40b60aa1ea2e1",
+      "lean/Proof/OperatorBoundedCalculus.lean": "ff71ec9c801153f4cf20af321ef0f31995dddfabd01338c547f926ccc4a0871e",
+      "lean/Proof/OperatorSelectorLimits.lean": "8eae4ac0e5f8dcae798e760a07a5f01674e35efb7253fc813b9ccd7d31226334",
+      "lean/Proof/OperatorUniform.lean": "26f7a0a1bcf342f2db221043bb1d892d68b511134ea6dcbc42bb35e1024b3211"
+    },
+    "paper_lean_tags": [
+      {
+        "tag": "Solution.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/GroupLocalization.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/KernelPositivity.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/FullKernelInequality.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/SingleGroupGain.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/SingleGroupNorm.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/CanonicalQuantCancellation.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/CanonicalDistribution.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/ProjectionSingular.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/FourierSeparation.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/SpectralTailMoments.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/UniformMain.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/OperatorUniform.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/OperatorApproximation.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/OperatorCompressionBound.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/OperatorBoundedCalculus.lean",
+        "file_exists": true
+      },
+      {
+        "tag": "Proof/OperatorSelectorLimits.lean",
+        "file_exists": true
+      }
+    ]
+  }
+}

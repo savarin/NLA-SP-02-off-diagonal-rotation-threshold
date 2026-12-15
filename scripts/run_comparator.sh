@@ -10,6 +10,12 @@ if (( $# > 1 )); then
   exit 2
 fi
 
+# NanoDa is bundled beside the pinned Lean executable, which an elan shim may hide from PATH.
+if command -v elan >/dev/null 2>&1; then
+  pinned_lean=$(elan which lean)
+  export PATH="${pinned_lean%/*}:$PATH"
+fi
+
 config=${1:-comparator.json}
 if [[ "${LOCAL:-0}" == 1 ]]; then
   exec lake comparator --config "$config" --inadvisably-no-sandbox

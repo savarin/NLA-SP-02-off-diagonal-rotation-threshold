@@ -1,0 +1,150 @@
+{
+  "source_repository": "savarin/NLA-SP-01-subspace-rotation-threshold",
+  "source_commit": "a793523",
+  "upstream_repository": "savarin/lean-spectral-theory",
+  "upstream_commit": "d19e279",
+  "license": "Apache-2.0",
+  "change": "Move module to first line; preserve the licensed port otherwise.",
+  "files": [
+    {
+      "file": "lean/Spectral.lean",
+      "source_sha256": "87dcf2b07d7b9ac3612e63815488d97f3857d1e3aaae0666671a838138bc0da0",
+      "sha256": "22644583cd2a5bd338da586cb8fcbaf40dbd17c5b3d7fbad45b156a7d0bdee75"
+    },
+    {
+      "file": "lean/Spectral/AxiomCheck.lean",
+      "source_sha256": "a06901af3eb59b7b2a1d5dfdbcdae63100b46deb10ebf6e2cf8287b5b68994b2",
+      "sha256": "c74b69732585fead2d52f09d27e388f696c32554f97feefbbeecb2588b938a2c"
+    },
+    {
+      "file": "lean/Spectral/BoundaryCheck.lean",
+      "source_sha256": "f8bc13119a2f9f6657fbd4be94a62f3c2f14080f1a862ddc4d3268c42c6fd659",
+      "sha256": "4e21579f7fdd7842cae58c10d4aa35e88e35bae12865eabb429f399256a09e71"
+    },
+    {
+      "file": "lean/Spectral/Cayley/Basic.lean",
+      "source_sha256": "dd49547a8f57e90cceb61a9661d159d1af6060b3ddb198ee0ce2478874af4f85",
+      "sha256": "4d9769fdade9a63929a4807e4ca23073e3fd84757061f4476781b5f47ee8190b"
+    },
+    {
+      "file": "lean/Spectral/Cayley/Inverse.lean",
+      "source_sha256": "83949b2937bafe049aeed97c941f13a72da827f4483c2cd8d4fbcc903c76fc7a",
+      "sha256": "343d14fca62938587ef2599108667a4330c2afbbb78c7f1fe6239c4dcc743566"
+    },
+    {
+      "file": "lean/Spectral/Cayley/Unitary.lean",
+      "source_sha256": "c893d9f0813e64d6a0d626474f0b8218c3870477afdcaa7345a8c564d0b25ad3",
+      "sha256": "bef50184b42d30adb9697686a9c24e411a2d5cccbadbab9acb0a57b3210fe9a0"
+    },
+    {
+      "file": "lean/Spectral/Helpers.lean",
+      "source_sha256": "9ca6414c1799cc70d03db920e9892a8326141a2dfd31d424cb391bd9893e9c75",
+      "sha256": "027b6f6edd683573e813e8b4967a617e1deddd5aacfc4646b3fd87774f22d8d4"
+    },
+    {
+      "file": "lean/Spectral/PVM/Basic.lean",
+      "source_sha256": "ec2b97c532cf227ada2e172c50056fe398d3ed85ba5bc3979bca1e103b163288",
+      "sha256": "c352324f4c8e53c141141f340b8fd10354e248e92083259558940ca822a69856"
+    },
+    {
+      "file": "lean/Spectral/PVM/Convergence.lean",
+      "source_sha256": "0150b05174e0afdf19c15f40e15f77ed8f2167f72a904b42e40d81420d0cb66e",
+      "sha256": "fa1ed7454b1f9d7162b7cea1e151e7d96059dcf8b975624a9d24fb16e7fc0814"
+    },
+    {
+      "file": "lean/Spectral/PVM/Eigenvector.lean",
+      "source_sha256": "ce3ad02b369a8b9828f7865770f5a65488cf6773ca0b5abdbf6e8f1be3126dbe",
+      "sha256": "1515291076347e81676891574c0eb7a79bbb6c3a62371128eccb6dd14604a4da"
+    },
+    {
+      "file": "lean/Spectral/PVM/Integral.lean",
+      "source_sha256": "53c7c08599677deaf0f88c43b0902d67c7b7fef181330a7136fa3c1c34fbbf9a",
+      "sha256": "fac72fe666c65f3ec5d17a3835b334f62c1f3915c7351412ddf5ed1d5bd37dc0"
+    },
+    {
+      "file": "lean/Spectral/PVM/Localization.lean",
+      "source_sha256": "282fbbf0e435ad7f595a295c444f5af77fb006a1c5bd8820fff82b6cbef6ce19",
+      "sha256": "3808f75a4f5eb39b9ac97c0e578ddd0ca85436419e7065c5daef54418030d557"
+    },
+    {
+      "file": "lean/Spectral/PVM/PhaseApprox.lean",
+      "source_sha256": "3e34845b65f9e86dad8bbd5cf513f7881bd1e88e1de7286f437a229a5294b45f",
+      "sha256": "642a6b022c255197884a906a39f87c3d8ed918daceff43b10f28dec6d5d299c3"
+    },
+    {
+      "file": "lean/Spectral/PVM/Projections.lean",
+      "source_sha256": "bf237811fc9c7a97fe276308cbcbad4437b93e38ce050bef25271b72eaeeca14",
+      "sha256": "00f6f7b55a9249a2cb0b294c24973301cc78a8bcbc06e4120ac32d1734215728"
+    },
+    {
+      "file": "lean/Spectral/PVM/Unbounded.lean",
+      "source_sha256": "d1b0ce6ce7182cc4a95d2b4c7997fb905616c746eae466e1109aa9f00ab86adf",
+      "sha256": "2f4f7284bfb2a405b5d1a86756524584e018a2ab0081f39d3ba3dff9e38768a9"
+    },
+    {
+      "file": "lean/Spectral/Spectral/CayleyCalculus.lean",
+      "source_sha256": "07550cd926815576a379caee11ce2268316e6988f45d3e703dccc20dcfc08132",
+      "sha256": "5dc354cbefdb2b1cba20a8d2e1bc2066816725302b7c72e98abf330cc9c48331"
+    },
+    {
+      "file": "lean/Spectral/Spectral/Existence.lean",
+      "source_sha256": "458d6af113e975d984664ecbde30578ab46c6819cf60a50b90470403ab2e3970",
+      "sha256": "b09d82ecd418d4333990dcf3e4d78a08a3d0e73faab59e25184773216faf078f"
+    },
+    {
+      "file": "lean/Spectral/Spectral/FuncCalc.lean",
+      "source_sha256": "3abe750aafa7eceaf4feeacda9179d03a7e587551035f294f689003f70912317",
+      "sha256": "452eef03de7162d87023ffc0b7690743b057233817372044c83236e45f18c311"
+    },
+    {
+      "file": "lean/Spectral/Spectral/Intrinsic.lean",
+      "source_sha256": "6b845c37b5f39dc05dbb461c889d8469d2561cfeeac6eaf952067430f361b98d",
+      "sha256": "64578733c5d7700cd3f03ddcfb75c00774c82167f5664ab7b3808ab6e770716e"
+    },
+    {
+      "file": "lean/Spectral/Spectral/Polarization.lean",
+      "source_sha256": "32d5ba5bdf5b98cfb5a73a85f237e8c5ac5319190fb3f2b3bc251b500f840d1e",
+      "sha256": "69e24374f51af02dbad48ad6180dfd0b846af5cf210fb9b9f67ad1495168af01"
+    },
+    {
+      "file": "lean/Spectral/Spectral/Uniqueness.lean",
+      "source_sha256": "de260fed75867fe617e2978ae40e201a3484c044841386523aaec728af45957d",
+      "sha256": "4a2c8cf08687d753a6292e2fafb028df515ddb1216f97751906cedf52510effd"
+    },
+    {
+      "file": "lean/Spectral/Stone/Calculus.lean",
+      "source_sha256": "21684e7740d166a1f4e527f8992f1a227b8baf8c5fd1b6cb65bbc055850736a0",
+      "sha256": "85008ab37b40d5574f58176ab2a21a6fd41fb5857eee9d5ad6318782a1f925a3"
+    },
+    {
+      "file": "lean/Spectral/Stone/Generator.lean",
+      "source_sha256": "8646c9e00f27725231e861c9a53f9ef7676f8d3a350aa5c3288c7a2dcbc980ce",
+      "sha256": "c925620f1272d1740d8a03e2c088f8101205a9f9231d7a83ffb1b7d18d83156f"
+    },
+    {
+      "file": "lean/Spectral/Stone/Intrinsic.lean",
+      "source_sha256": "d28d7587cf1aad211423c67f2b5e9a17c752632a8e67d4bdc39c3c3540747375",
+      "sha256": "58f454e2148a778fafaf7ffc397829c2e3a05c4e8d53c751056d9f3d29bceae3"
+    },
+    {
+      "file": "lean/Spectral/Stone/Relative.lean",
+      "source_sha256": "dfdae75ac43c08b0301ab4755b49ca9a3b3fd0e8d675243d9181c1047faeadab",
+      "sha256": "93293f93c94c7307d2ec6738d97c3c414357058bae3b8b171b4879757ea806ac"
+    },
+    {
+      "file": "lean/Spectral/Stone/Representation.lean",
+      "source_sha256": "273ae5953826b309cec995bf07e73dcfe436ee20ac17c96b4a3609115a5a672e",
+      "sha256": "bbd123800cee7327b8f5f996e267741dc19450cd87e07508fa72995db591feab"
+    },
+    {
+      "file": "lean/Spectral/Stone/SelfAdjoint.lean",
+      "source_sha256": "a116dbc1ed8ac8743974ff0eb87056e066276eb9341d3f7fe4cec37c5e94a0f9",
+      "sha256": "8cb5895defe578da9c6dea7651e41c53201e43ff4d7e02d7e6b56147b2402822"
+    },
+    {
+      "file": "lean/Spectral/Stone/Theorem.lean",
+      "source_sha256": "6a42e9c111dc39642bc72ed59da3ae81fd2561c79113bcf3084aa468ee80b0f9",
+      "sha256": "05502d427053ef1c17d0443dcd5bb7685bd0813089df4acdb834408d9f48970c"
+    }
+  ]
+}

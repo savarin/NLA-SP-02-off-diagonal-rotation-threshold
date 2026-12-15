@@ -1,0 +1,133 @@
+{
+  "reviewer": "Codex based on GPT-6; exact runtime model unavailable",
+  "kind": "Fresh factual/static records audit",
+  "verdict": "PASS after repairs",
+  "original_report_sha256": "711b0b859a48cdbe3c121050f3ca71963328f91025b7e88a9fa9e190d008bec7",
+  "files": [
+    {
+      "path_label": "blueprint-support.md",
+      "frozen_file": "reviews/revisions/sha256-f899df18b34a9a82.md",
+      "sha256": "f899df18b34a9a821239b9f596b76e351a5fdea242358dd6dc51fb44096b8784",
+      "bytes": 3497
+    },
+    {
+      "path_label": "notes/block-2-map.md",
+      "frozen_file": "reviews/revisions/sha256-936fccd359f16092.md",
+      "sha256": "936fccd359f160920b0190f5b98933d00a045f1427c79046a210bbd448c2e2f8",
+      "bytes": 3457
+    },
+    {
+      "path_label": "notes/block-3-map.md",
+      "frozen_file": "reviews/revisions/sha256-496ca27a269a936f.md",
+      "sha256": "496ca27a269a936fdef8169fb22c063818c393a2f61cb194265aa5d876986cba",
+      "bytes": 3664
+    },
+    {
+      "path_label": "notes/operator-statement.md",
+      "frozen_file": "reviews/revisions/sha256-a16783b6aff33578.md",
+      "sha256": "a16783b6aff33578edea68966a0fa8453874d8fc79b8844a1dbc5c5cb8fba1ac",
+      "bytes": 3636
+    },
+    {
+      "path_label": "scripts/verification_inputs.py",
+      "frozen_file": "reviews/revisions/sha256-e949dd326c5cab70.py",
+      "sha256": "e949dd326c5cab709b975c53a0df2e288ec20017d7488bd27cab85636ff90078",
+      "bytes": 2398
+    },
+    {
+      "path_label": "notes/verification-inputs.json",
+      "frozen_file": "reviews/revisions/sha256-828b29cf4f3d9117.json",
+      "sha256": "828b29cf4f3d9117dde7c64ccac449b3d0ec564247ebaac4f20a6fc6d022bfc5",
+      "bytes": 25105
+    },
+    {
+      "path_label": "README.md",
+      "frozen_file": "reviews/revisions/sha256-a172250f464097e7.md",
+      "sha256": "a172250f464097e7cd8c82b405e7463cc1204d8f08df9bb4244e504e4ae5e6b2",
+      "bytes": 4551
+    },
+    {
+      "path_label": "formalization.yaml",
+      "frozen_file": "reviews/revisions/sha256-35f0e7a28a44814f.yaml",
+      "sha256": "35f0e7a28a44814f7a1ad4840805f6f2632dfae7190a9a36a40a467119f26639",
+      "bytes": 11074
+    },
+    {
+      "path_label": "BLUEPRINT.md",
+      "frozen_file": "reviews/revisions/sha256-5be293210d0ce5bf.md",
+      "sha256": "5be293210d0ce5bf555cb7b096517d10bc017291bb2bfac72d173447457c2a4b",
+      "bytes": 9602
+    },
+    {
+      "path_label": "reviews/README.md",
+      "frozen_file": "reviews/revisions/sha256-9993b8d71fac5501.md",
+      "sha256": "9993b8d71fac55017f8ea5eb311ce12c91e261254da32f5222b5908015bb8ede",
+      "bytes": 2346
+    },
+    {
+      "path_label": "paper/paper.tex",
+      "frozen_file": "reviews/revisions/sha256-c87c03ee6e8deb9d.tex",
+      "sha256": "c87c03ee6e8deb9dd00084e1eeb73f782c794efc2f16eb4c4b49a0beaa964674",
+      "bytes": 73797
+    },
+    {
+      "path_label": "paper/paper.pdf",
+      "frozen_file": "reviews/revisions/sha256-88129cdd7e5cbf55.pdf",
+      "sha256": "88129cdd7e5cbf551bab55eb1b9ccfbadbb7cbbf9b2837d9190f4eeb0492a9a3",
+      "bytes": 524118
+    },
+    {
+      "path_label": "reviews/2026-12-15-operator-statement-review.md",
+      "frozen_file": "reviews/revisions/sha256-434b6c9049a528c9.md",
+      "sha256": "434b6c9049a528c975a3b2482153d5fc858c1f5794890d5766b73fd68b8b2bda",
+      "bytes": 2120
+    },
+    {
+      "path_label": "reviews/2026-12-15-operator-assembly-review.md",
+      "frozen_file": "reviews/revisions/sha256-5a8d0e3fff5a9d8f.md",
+      "sha256": "5a8d0e3fff5a9d8fe276503674f5e649d9f417e8d5517be3a63e8e114d951f93",
+      "bytes": 2533
+    },
+    {
+      "path_label": "reviews/operator-statement-source-inputs.json",
+      "frozen_file": "reviews/revisions/sha256-9b4b9a4e2579b2ac.json",
+      "sha256": "9b4b9a4e2579b2ac2a4cfbca2934db29447607c6191bedfb733ba6acde6729e0",
+      "bytes": 586
+    },
+    {
+      "path_label": "reviews/operator-assembly-source-inputs.json",
+      "frozen_file": "reviews/revisions/sha256-2314ae624a406f95.json",
+      "sha256": "2314ae624a406f9572fa1bbf96f034a83f472a67890e4b55bd911cc5a7502bd6",
+      "bytes": 4329
+    }
+  ],
+  "lean_build_input_fingerprint": {
+    "count": 150,
+    "sha256": "fdecc56707ea04ccd0226e92cac7975a1338167b6fe123d8338d31339f81413d"
+  },
+  "repairs_rechecked": [
+    "Comparator JSON fingerprinting restricted to root; descriptive trees and environment paths excluded.",
+    "Stale counts/scope updated to 542 Proof theorems, six targets and six intentional Challenge holes.",
+    "External progress references replaced by existing public verification/review links.",
+    "Statement and assembly review records published with two and fourteen exact frozen inputs.",
+    "Unknown-runtime statement/assembly reviewer credits narrowed to the recorded Codex identity."
+  ],
+  "checks": {
+    "paper_revision_inputs_rehashed": 16,
+    "historical_inputs_rehashed": 90,
+    "matrix_source_inputs_rehashed": 82,
+    "statement_inputs_rehashed": 2,
+    "assembly_inputs_rehashed": 14,
+    "spectral_source_copy_pairs_checked": 28,
+    "generic_helper_source_copy_pairs_checked": 5,
+    "axiom_receipt_declarations_checked": 548,
+    "standard_axioms_only": true,
+    "permitted_narrative_placeholders_accepted": true
+  },
+  "exclusions": [
+    "No new mathematics review.",
+    "No Lean/Lake build, kernel, Comparator or final public-branch execution check.",
+    "No novelty or external provenance certification."
+  ],
+  "subsequent_changes": "Only this factual audit record and its index entry were added after the read snapshot."
+}

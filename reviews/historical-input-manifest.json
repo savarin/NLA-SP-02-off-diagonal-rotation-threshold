@@ -1,0 +1,804 @@
+{
+  "preserved_inputs": [
+    {
+      "historical_test": null,
+      "original_filename": "BLUEPRINT.txt",
+      "file": "reviews/revisions/matrix-source-inputs/BLUEPRINT.txt",
+      "sha256": "fdd7307db16b2bffc2eae60866cbb8bfc6215e0e48ac6fe3561350c63a7c0ffa",
+      "bytes": 4668,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "block-3-map.txt",
+      "file": "reviews/revisions/matrix-source-inputs/block-3-map.txt",
+      "sha256": "1626d6f2ff5f37577edc658a07d1e8d1068a80ab95089e1c580cf6e4584aa29c",
+      "bytes": 3567,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "finite-catalog-route.txt",
+      "file": "reviews/revisions/matrix-source-inputs/finite-catalog-route.txt",
+      "sha256": "3239c14603240069f7d21c2b31149c86f6da5047708844fcecaa59f6281fe5e7",
+      "bytes": 2670,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "AxiomAudit.lean",
+      "file": "reviews/revisions/matrix-source-inputs/AxiomAudit.lean",
+      "sha256": "7e2077cff2e87f035b4642a3dd39134c3a003b990d5a43ada0e7265b85725a65",
+      "bytes": 18649,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Cancellation.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Cancellation.lean",
+      "sha256": "04d87f9b574dbc996d011871f4e18bb0908c07060b5ec2feab7984ada7f50388",
+      "bytes": 2990,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "CanonicalDefect.lean",
+      "file": "reviews/revisions/matrix-source-inputs/CanonicalDefect.lean",
+      "sha256": "7f01638c70bc299afad82c76e5c3dd7dec5ac73a99a9c92d7a98804d15a37426",
+      "bytes": 8788,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "CanonicalDistribution.lean",
+      "file": "reviews/revisions/matrix-source-inputs/CanonicalDistribution.lean",
+      "sha256": "4583358eb5bc7181422febbe7a057cec2cf62a81ab4682be375869a1b118928a",
+      "bytes": 8261,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "CanonicalQuantCancellation.lean",
+      "file": "reviews/revisions/matrix-source-inputs/CanonicalQuantCancellation.lean",
+      "sha256": "8ed6a507b18866c38725399336bfaec62a7ff0c16e5d68219885b2d3edaebf48",
+      "bytes": 4752,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Challenge.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Challenge.lean",
+      "sha256": "56a50a14d1473a1c92c43491c03be40a3684cc78571a95d3ae4eacf690597643",
+      "bytes": 4216,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "CoefficientKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/CoefficientKernel.lean",
+      "sha256": "aa26c790df44dab359ff1db4c6b51851d8728f606972b91cbe17c326953badb2",
+      "bytes": 6231,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Defs.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Defs.lean",
+      "sha256": "70a46d5b4cffd8d30d83f6ec12e680cc507c63bf3048724c96f91443f2ea8aba",
+      "bytes": 1495,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "DirectionalSchur.lean",
+      "file": "reviews/revisions/matrix-source-inputs/DirectionalSchur.lean",
+      "sha256": "89e2fa81c763c90d2d74f45e494b48bc6c302f6fcb8df42aebe214cc56484b75",
+      "bytes": 6783,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "ExteriorKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/ExteriorKernel.lean",
+      "sha256": "8e3ce6b4362263dcd3099cbcf31489cd50802f035d34798b2c19b1e3c7ceb923",
+      "bytes": 8395,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "FiniteCancellation.lean",
+      "file": "reviews/revisions/matrix-source-inputs/FiniteCancellation.lean",
+      "sha256": "ac67a1d32038ee7a66c79f27016b6544093af86cc3bba29a6586972b0952614d",
+      "bytes": 3219,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "FourierKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/FourierKernel.lean",
+      "sha256": "a99246ab1b41e20f7257817e4ac14825608978c1b3ed2261502af0112f4c595d",
+      "bytes": 2253,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "FourierSeparation.lean",
+      "file": "reviews/revisions/matrix-source-inputs/FourierSeparation.lean",
+      "sha256": "162a10724a1c7aafe94c9f81dc5bb67155a4f46690920b43ad259c6438b459fd",
+      "bytes": 10868,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "FullKernelInequality.lean",
+      "file": "reviews/revisions/matrix-source-inputs/FullKernelInequality.lean",
+      "sha256": "fc79a1f038446e82f5e3bd217dfa547055e111d18eac50b460dbff290a73e1dd",
+      "bytes": 4017,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GeometricKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GeometricKernel.lean",
+      "sha256": "51f3e8e20076ef81d6dde3774e3a76707863904707c45e4d38e215f6b0d05d31",
+      "bytes": 3414,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GramEnergy.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GramEnergy.lean",
+      "sha256": "4d345672340fd53e3230cdd3549fa7f4f90ff5c369423b921c2dbbe7fd050a25",
+      "bytes": 7330,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GramMultiplier.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GramMultiplier.lean",
+      "sha256": "15182ff205cd56f29f07443646f5bf2a80797ce0b50a080da57d2b1eb3a446ea",
+      "bytes": 2902,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GramPairing.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GramPairing.lean",
+      "sha256": "f3a2b89ccac42879c770ef31280315312f9afeb5d3ca5060b35990ca5ce14375",
+      "bytes": 1571,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GroupBands.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GroupBands.lean",
+      "sha256": "a87b818f22dcf2091607d3881fa57aeaee79b5195ff777de6c1e3df31fd8cff8",
+      "bytes": 3140,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GroupCancellation.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GroupCancellation.lean",
+      "sha256": "09a01e57eb49b782bf3017fe566adaa6930ed6ea6e8f16800098876c80f51b12",
+      "bytes": 5341,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GroupDefect.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GroupDefect.lean",
+      "sha256": "586d4dd64767972f12e85d333a703f71abc9570577ab340a6811b89d7e4fc6a2",
+      "bytes": 3603,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GroupKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GroupKernel.lean",
+      "sha256": "fff2f0d262f2bd0579e48cb0232c6d479d315fee7fe291b282597f0ec3652a79",
+      "bytes": 5364,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GroupLocalization.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GroupLocalization.lean",
+      "sha256": "45d794d24f47733af7ec6401533569571b0b3a06625d972c6481c49d9584896d",
+      "bytes": 6166,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "GroupParameters.lean",
+      "file": "reviews/revisions/matrix-source-inputs/GroupParameters.lean",
+      "sha256": "2fd67cf927d2448b56e03469ccf99b00cd43bbbcffdc1d0f1da5bf686de86522",
+      "bytes": 4262,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "HardKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/HardKernel.lean",
+      "sha256": "33e25a5eef9b23721deb3d1e17ddb9022742adb3a5dfd7206ee00789ac6fe4a8",
+      "bytes": 5798,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "HardRangeConstants.lean",
+      "file": "reviews/revisions/matrix-source-inputs/HardRangeConstants.lean",
+      "sha256": "725d658bc0a42918efafe091c7d1c0577ac720532f05dcab26c78293f4854461",
+      "bytes": 4624,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "HardScalarBound.lean",
+      "file": "reviews/revisions/matrix-source-inputs/HardScalarBound.lean",
+      "sha256": "bafad5425a6175ca88fa479fbe282a44a74dd9bb0e392401b1b24bd07c1cbba9",
+      "bytes": 4647,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "IntervalReciprocal.lean",
+      "file": "reviews/revisions/matrix-source-inputs/IntervalReciprocal.lean",
+      "sha256": "1c6c51ed302236b2a606c1d8c962b8a7e4dd7e06e596612ca5cef428a17fd09c",
+      "bytes": 6906,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "KernelInequality.lean",
+      "file": "reviews/revisions/matrix-source-inputs/KernelInequality.lean",
+      "sha256": "c9d08ea79b059c9dad21dc82f59307ceac9df7f4d5a540f76c70cf00c5251deb",
+      "bytes": 3608,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "KernelPair.lean",
+      "file": "reviews/revisions/matrix-source-inputs/KernelPair.lean",
+      "sha256": "dd808f7209ae2a4e384d73fbeeb351fa479cb35d9f14c88caaed13d964a656d7",
+      "bytes": 3994,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "KernelPositivity.lean",
+      "file": "reviews/revisions/matrix-source-inputs/KernelPositivity.lean",
+      "sha256": "cd107df533eb4ca436e8cab270de1b638ce1461046a538c29470689ec258f561",
+      "bytes": 5257,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "KernelScalarBounds.lean",
+      "file": "reviews/revisions/matrix-source-inputs/KernelScalarBounds.lean",
+      "sha256": "ad4d70ae1f18261036826b5d9f76cacd01f7043f765f2999a50af4ebace80603",
+      "bytes": 8001,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "LaplaceKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/LaplaceKernel.lean",
+      "sha256": "62d0b83ccbd16d735b941211410f0eb1430629d387d5805d06e0f6894e7f30e5",
+      "bytes": 4144,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "LaplaceLowerBound.lean",
+      "file": "reviews/revisions/matrix-source-inputs/LaplaceLowerBound.lean",
+      "sha256": "e8fac775549a4df16cb51175bf371dcc5e3f0013e301cc39c2c9ff36e5bfe2c3",
+      "bytes": 6419,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "LocalizationScalar.lean",
+      "file": "reviews/revisions/matrix-source-inputs/LocalizationScalar.lean",
+      "sha256": "32295ea8113612c9b6fa14d3d856470a5df62466201fa567c6b66e9c97fcb5d8",
+      "bytes": 4044,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Main.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Main.lean",
+      "sha256": "00112be01ccdf19ee6125a5ed3c5727cf73ea527a5aa4f6b7a5cc7f667a3f456",
+      "bytes": 4647,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "MultiplierEstimate.lean",
+      "file": "reviews/revisions/matrix-source-inputs/MultiplierEstimate.lean",
+      "sha256": "993d11bef4feddef7f8cd3d518345593fb73292b7c36fda7726a25faf120bf15",
+      "bytes": 3934,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "NormAttainer.lean",
+      "file": "reviews/revisions/matrix-source-inputs/NormAttainer.lean",
+      "sha256": "101ca2ff0ca05b83d376bf2663a77a07e46efb0b9981c13f4fdcf40b430e2cf0",
+      "bytes": 1375,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "OffDiagonal.lean",
+      "file": "reviews/revisions/matrix-source-inputs/OffDiagonal.lean",
+      "sha256": "94d920fd6e68031743a0d1c8d92639976790b1f3fab4c892f36462eb54f9677b",
+      "bytes": 1314,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Penalty.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Penalty.lean",
+      "sha256": "d6bba7ff6e6679520f56f291a0a76067ac4fda52a6b0156d1bd0b63bd38cdad8",
+      "bytes": 3074,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "ProductCertificate.lean",
+      "file": "reviews/revisions/matrix-source-inputs/ProductCertificate.lean",
+      "sha256": "e7edf050055232b6a5859d461d4cd606073b428eabb5337e79eff0b9ebe42530",
+      "bytes": 1888,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "ProjectionGap.lean",
+      "file": "reviews/revisions/matrix-source-inputs/ProjectionGap.lean",
+      "sha256": "e4adc929ffad68219350f748bd790de22727b039edffc74adae60a504b57b405",
+      "bytes": 5178,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "ProjectionSingular.lean",
+      "file": "reviews/revisions/matrix-source-inputs/ProjectionSingular.lean",
+      "sha256": "f66377e23934350ef68721fd510287f3dae12abbcb52591685479aae5e87d9ff",
+      "bytes": 5562,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Proof.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Proof.lean",
+      "sha256": "2a21774b12d783ebb0bb70cc40f6a4d21649eb50be58c1f6036e8fc3edd9de1b",
+      "bytes": 1120,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "QuantitativePenalty.lean",
+      "file": "reviews/revisions/matrix-source-inputs/QuantitativePenalty.lean",
+      "sha256": "0e505939767010bcf328597f1d4bcc0ba6586977316547cec1148eec86ed4af7",
+      "bytes": 4521,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Rescale.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Rescale.lean",
+      "sha256": "3002191a3c5f7ca23181284f094e3399079cb30ec1e386e5c416fd5606ded9d1",
+      "bytes": 5646,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SchurKernel.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SchurKernel.lean",
+      "sha256": "1f282105bff4e90e30b69d852d7c867f639705c60e3ce321c00cda50f7d61df3",
+      "bytes": 1608,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SchurOperator.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SchurOperator.lean",
+      "sha256": "d84d6871c69627c7fe3c39d515a9b5124b0024a9c5d7a2ab0aa2ea1a6d2ad552",
+      "bytes": 2660,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SchurReduction.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SchurReduction.lean",
+      "sha256": "433212b25840aa45c7a01453f2e2cf21a8bab2ff6b6926bb9b0d917e390e114c",
+      "bytes": 5846,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SeparationFlow.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SeparationFlow.lean",
+      "sha256": "5380a47a91c35b4efcb6a31e6bb106394ec949c70cd9bda33e7d740721728d98",
+      "bytes": 4229,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Sharpness.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Sharpness.lean",
+      "sha256": "ae04c5a853aa10cce008538e9341572a760a19909d61a210af7484a3bf3e0ae2",
+      "bytes": 7269,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SingleGroupGain.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SingleGroupGain.lean",
+      "sha256": "7442cbc2ff0997662f2090fa08b4684e2f6273d26d94d933964a2c38b18d5e0b",
+      "bytes": 7284,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SingleGroupGram.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SingleGroupGram.lean",
+      "sha256": "d5f0ee1e2913456b3b4d7c44a14b7fac4b06299c8338e263c3de287606c4c280",
+      "bytes": 8453,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SingleGroupMoment.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SingleGroupMoment.lean",
+      "sha256": "9c82ebd1475fa1c621cfe460c4d71706a138c491667f3326b5312e91ca7f817f",
+      "bytes": 3236,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SingleGroupNorm.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SingleGroupNorm.lean",
+      "sha256": "ec86f4fb2712496d02728967e08b167d1cb2bc6323dda83f111e34d9811ea800",
+      "bytes": 7024,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "Solution.lean",
+      "file": "reviews/revisions/matrix-source-inputs/Solution.lean",
+      "sha256": "3cab5048bed3d32be857436c322bf72f04187874afb3b9e6a6764a54f336c4ba",
+      "bytes": 4320,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralBand.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralBand.lean",
+      "sha256": "b4f12075142db0ed88e4fc9749c6fa7efb71babfae42211719f6911d699f89a9",
+      "bytes": 1816,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralBounds.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralBounds.lean",
+      "sha256": "6ac7cf08efab07b9413addbf3bbab2cd9b571ef49eef519d401dcd704d0b391c",
+      "bytes": 6949,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralFamily.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralFamily.lean",
+      "sha256": "834725b30611d86c2a81472126d7412766eeb83810ff60bb6fbc6c192ac17d79",
+      "bytes": 3971,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralGram.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralGram.lean",
+      "sha256": "6d48ded8ec838c370015ae1a27acfda4b4a64726134bb0538dd01fc8eeea0ac3",
+      "bytes": 6439,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralGroups.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralGroups.lean",
+      "sha256": "e032f28a7173095aef8bf7b5aee671e1526853b85c9107aeebb8874ba8cbd526",
+      "bytes": 7263,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralLocalization.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralLocalization.lean",
+      "sha256": "79820fd4f2e0e14f89fa6a98eb2312c39921393a3255191aadf97b339e4d515a",
+      "bytes": 6687,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralMultiplier.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralMultiplier.lean",
+      "sha256": "8a5740b40f73f4d70109a17690ec47535fcb57666f51c09cfb781c8980c42ed6",
+      "bytes": 5327,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralProjection.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralProjection.lean",
+      "sha256": "527bdce4d11d84745838521f1c27683ba6abbc3304f7d227350d9de48d8df72f",
+      "bytes": 6941,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralRows.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralRows.lean",
+      "sha256": "5d22c54e2e4b451d62fb1dc018cdfb3e2c967e419c59b15b600f6e89008b9402",
+      "bytes": 5146,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralSigned.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralSigned.lean",
+      "sha256": "cc03081f34fb0bba4b4fe94171ef599df00d9a45732bbb913498016a81555257",
+      "bytes": 6597,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "SpectralTailMoments.lean",
+      "file": "reviews/revisions/matrix-source-inputs/SpectralTailMoments.lean",
+      "sha256": "31d5b9112f6b451159862231c003d3156ed9b9b80f9cd6452d1dbfda0e5be6b2",
+      "bytes": 7681,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "TailMoments.lean",
+      "file": "reviews/revisions/matrix-source-inputs/TailMoments.lean",
+      "sha256": "57e728aa939db42a233a7e853541ba94920b0133d87743fb1c778043f9db9dd3",
+      "bytes": 5071,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "UniformAssembly.lean",
+      "file": "reviews/revisions/matrix-source-inputs/UniformAssembly.lean",
+      "sha256": "327b4a693b298d42a45b1edc0a4bae11aa5197c031d7b29d49403b920f8c4caf",
+      "bytes": 9915,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "UniformMain.lean",
+      "file": "reviews/revisions/matrix-source-inputs/UniformMain.lean",
+      "sha256": "9fa3b45b116de74656564f9226595cb4ddf304ae702653a3960c0b99d47d2fc2",
+      "bytes": 8798,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "UniformMargin.lean",
+      "file": "reviews/revisions/matrix-source-inputs/UniformMargin.lean",
+      "sha256": "f1564e1e3e8ce698dadaeafce5d6ea2f891a579836582461b0f94d1712ff43ca",
+      "bytes": 8742,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "UniformNormalized.lean",
+      "file": "reviews/revisions/matrix-source-inputs/UniformNormalized.lean",
+      "sha256": "4b86ff8746c6012cde5da4626f3984119451301f22505b6e32f58973c2c75be7",
+      "bytes": 6518,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "UniformReciprocal.lean",
+      "file": "reviews/revisions/matrix-source-inputs/UniformReciprocal.lean",
+      "sha256": "4341f263e91debb5205b2a3952f3a8df9237616b005a1bd3e643cf4fa3acc4ac",
+      "bytes": 9790,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "UniformTails.lean",
+      "file": "reviews/revisions/matrix-source-inputs/UniformTails.lean",
+      "sha256": "4da57edd2c7ccdbaecbb593fc4d9de22eabdb6db2ef46f5284cfb393d78aa501",
+      "bytes": 12019,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "UniformWindowBudget.lean",
+      "file": "reviews/revisions/matrix-source-inputs/UniformWindowBudget.lean",
+      "sha256": "8c638683e1e9f3ca34dc7aeda3fce8398b8c644fef766f766501257b4b87ffd0",
+      "bytes": 6233,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "WeightedCancellation.lean",
+      "file": "reviews/revisions/matrix-source-inputs/WeightedCancellation.lean",
+      "sha256": "8d40ba3cf7806f25fe0c81b4e31c12d0eac3c031e1e803f44b35760a883eb133",
+      "bytes": 2679,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "WindowGeometry.lean",
+      "file": "reviews/revisions/matrix-source-inputs/WindowGeometry.lean",
+      "sha256": "c486e141a26821db003d66ff0cd6c6921c793de3b3a318157ffa0c04418d1639",
+      "bytes": 3741,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 1,
+      "original_filename": "changes.md",
+      "file": "reviews/revisions/sha256-3107143b9bd62a94.md",
+      "sha256": "3107143b9bd62a94ed513c8268936420cb41120793a760a8a9b527cf0d014082",
+      "bytes": 3617,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 2,
+      "original_filename": "changes.md",
+      "file": "reviews/revisions/sha256-a67099ee859c6195.md",
+      "sha256": "a67099ee859c61958e88e1154ce7bcb993673fdcc1f5b68f4e4fc32fa1e285e8",
+      "bytes": 5713,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 3,
+      "original_filename": "changes.md",
+      "file": "reviews/revisions/sha256-0c5615df250b5d1d.md",
+      "sha256": "0c5615df250b5d1dffc59b5314cf04dd2571508f529b5181ca793350a55eba7b",
+      "bytes": 7181,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "lean-correspondence.md",
+      "file": "reviews/revisions/sha256-c77b6c44e65ea7d9.md",
+      "sha256": "c77b6c44e65ea7d91e2667092b0bcf0c1f5f8fbc5d96f91c1d05019828236ee7",
+      "bytes": 4976,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "BLUEPRINT.md",
+      "file": "reviews/revisions/sha256-a29a9321d74d24d1.md",
+      "sha256": "a29a9321d74d24d1235b63594f7ee27da8003915aaf943d3e0a70766836dacd4",
+      "bytes": 2289,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "baseline-reader-4.tex",
+      "file": "reviews/revisions/sha256-21e95eb1c54c5e57.tex",
+      "sha256": "21e95eb1c54c5e57f3a95f3e8563759174faf233c177b7d00984a9f84ddfb089",
+      "bytes": 69232,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "changes-since-reader-4.diff",
+      "file": "reviews/revisions/sha256-2be1e90f16aff284.diff",
+      "sha256": "2be1e90f16aff2845d07038751949f9bdd41aa45962b88ead5678c8e3fdcd747",
+      "bytes": 13816,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "lean-blueprint.txt",
+      "file": "reviews/revisions/sha256-fdd7307db16b2bff.txt",
+      "sha256": "fdd7307db16b2bffc2eae60866cbb8bfc6215e0e48ac6fe3561350c63a7c0ffa",
+      "bytes": 4668,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "README.md",
+      "file": "reviews/revisions/matrix-source-inputs/README.md",
+      "sha256": "679376bc5279cfbd9268f6943cff04aec81a6089e4c34c515563e194d6acaec4",
+      "bytes": 793,
+      "preserved_byte_for_byte": true
+    },
+    {
+      "historical_test": null,
+      "original_filename": "hashes.txt",
+      "file": "reviews/revisions/matrix-source-inputs/hashes.txt",
+      "sha256": "b4a41683fbfa1a6944053c6812c2ec27c8696294256867e1377db551e80f609b",
+      "bytes": 8568,
+      "preserved_byte_for_byte": true
+    }
+  ],
+  "omitted_administrative_inputs": [
+    {
+      "historical_test": 1,
+      "original_filename": "reader-brief.md",
+      "sha256": "3bc8d75384e5dbead2b98d6c07d7ec9dfe6efbe9bd06f2d09b4008ebb6e8195b",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 2,
+      "original_filename": "reader-brief.md",
+      "sha256": "1892d43132b00bc0a7ece56ad9d142ffe9e71fb990bcd6d48c701154d4fdf5ba",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 3,
+      "original_filename": "reader-brief.md",
+      "sha256": "1892d43132b00bc0a7ece56ad9d142ffe9e71fb990bcd6d48c701154d4fdf5ba",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 3,
+      "original_filename": "changes.md",
+      "sha256": "7ad665349de93ed7b61f1b6f6ebaf30af9e0032da7f238826a0c8b63276ed0af",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 3,
+      "original_filename": "reader-brief.md",
+      "sha256": "1892d43132b00bc0a7ece56ad9d142ffe9e71fb990bcd6d48c701154d4fdf5ba",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 4,
+      "original_filename": "changes.md",
+      "sha256": "a6b7893c65ef5aea211d29a3522873efc8ffe719386e3d248da46819e6ef2e4e",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 4,
+      "original_filename": "reader-brief.md",
+      "sha256": "1892d43132b00bc0a7ece56ad9d142ffe9e71fb990bcd6d48c701154d4fdf5ba",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "changes.md",
+      "sha256": "d498255328fbc418b1b89ca69cd1faf3bff80c35702827b2e472881117045bef",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "reader-brief.md",
+      "sha256": "040b1896d9f0f619b15eae9170d398132c6c42bab4c95645764cf59f9546b3a9",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 4,
+      "original_filename": "configuration.txt",
+      "sha256": "e3a37ec4d608ec8e7de09f0ef7ba4c9903b02e5e55b93da2a96c8a0c72cb0195",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    },
+    {
+      "historical_test": 5,
+      "original_filename": "configuration.txt",
+      "sha256": "49b0f0bf0b0ce8da668726a43d23a544508436bb2980eb8318c745ee2b304c4f",
+      "preserved_byte_for_byte": false,
+      "reason": "Administrative instructions/configuration or private provenance metadata; original bytes retained outside the publication repository."
+    }
+  ],
+  "verification": "All 97 requested manifest entries rehash correctly; private administrative records do not supply mathematical premises."
+}

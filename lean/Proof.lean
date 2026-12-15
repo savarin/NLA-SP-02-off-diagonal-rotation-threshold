@@ -1,17 +1,50 @@
-/-
-Copyright (c) 2026 Ezzeri Esa. All rights reserved.
-Released under Apache 2.0 license as described in the file LICENSE.
-Authors: Ezzeri Esa
--/
-
 module
 
+public import Proof.Cancellation
+public import Proof.CoefficientKernel
 public import Proof.Defs
-public import Proof.ExampleLemma
+public import Proof.ExteriorKernel
+public import Proof.FullKernelInequality
+public import Proof.GeometricKernel
+public import Proof.GramEnergy
+public import Proof.GramMultiplier
+public import Proof.GramPairing
+public import Proof.GroupKernel
+public import Proof.GroupParameters
+public import Proof.HardKernel
+public import Proof.HardRangeConstants
+public import Proof.HardScalarBound
+public import Proof.KernelInequality
+public import Proof.KernelPositivity
+public import Proof.KernelScalarBounds
+public import Proof.LaplaceKernel
+public import Proof.LaplaceLowerBound
 public import Proof.Main
+public import Proof.MultiplierEstimate
+public import Proof.OffDiagonal
+public import Proof.Penalty
+public import Proof.ProjectionGap
+public import Proof.Sharpness
+public import Proof.SpectralProjection
+public import Proof.WeightedCancellation
 
-/-!
-# Proof library
-
-Root module: imports every file under `lean/Proof/`: `Defs`, one file per paper lemma, and `Main`.
--/
+public import Proof.CanonicalDistribution
+public import Proof.ProjectionSingular
+public import Proof.UniformTails
+public import Proof.TailMoments
+public import Proof.UniformMain
+public import Proof.OperatorSharpness
+public import Proof.OperatorLimits
+public import Proof.OperatorCalculusLimits
+public import Proof.OperatorCircleCalculus
+public import Proof.OperatorOnePointCalculus
+public import Proof.OperatorCutoffLimits
+public import Proof.OperatorBoundedCalculus
+public import Proof.OperatorSupport
+public import Proof.OperatorApproximation
+public import Proof.OperatorFiniteCompression
+public import Proof.OperatorSelector
+public import Proof.UniformFiniteCover
+public import Proof.OperatorSimpleSpectrum
+public import Proof.OperatorRestriction
+public import Proof.OperatorUniform

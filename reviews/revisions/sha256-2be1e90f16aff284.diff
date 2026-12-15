@@ -1,0 +1,271 @@
+--- reader-4 input/paper.tex
++++ block-3 candidate/paper.tex
+@@ -30,8 +30,6 @@
+ \newcommand{\kf}{\mathcal F}
+ \DeclareMathOperator{\diag}{diag}
+ \newcommand{\lean}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1}}\par}
+-\newcommand{\leanpending}{\par\nobreak\hfill{\footnotesize\upshape Lean: no file yet}\par}
+-\newcommand{\leanpartial}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1} (partial)}\par}
+ \allowdisplaybreaks[1]
+ \raggedbottom
+ \title{A uniform angle bound at the off-diagonal perturbation threshold}
+@@ -65,7 +63,7 @@
+ \[
+  \norm V<\frac{\sqrt3}{2}d\quad\Longrightarrow\quad\norm{P-Q}\le\theta.
+ \]
+-The threshold $\sqrt3/2$ cannot be increased. \lean{Solution.lean (matrix statement only)}
++The threshold $\sqrt3/2$ cannot be increased. \lean{Solution.lean (matrix case)}
+ \end{theorem}
+ 
+ \noindent\emph{The idea.}
+@@ -133,17 +131,14 @@
+ The only Fourier ingredient is a smooth averaging kernel, explained in Section~\ref{sec:uniform}.
+ The approximation for unbounded operators is given in Section~\ref{sec:operators}.
+ 
+-\subsection{What is formalized}
+-The accompanying Lean development concerns Hermitian matrices only and is in progress.
+-It does not yet prove Theorem~\ref{main}. The arbitrary-operator argument, including unbounded
+-operators and the endpoint limit, is a written proof.
+-A Lean line at the end of a statement names an existing file relevant to that statement;
+-``partial'' means that the file proves only some of its ingredients.
+-``No file yet'' records a missing formalization, rather than a missing written proof.
+-The matrix target statements are in \texttt{Solution.lean}, with proofs still pending.
+-The file annotations record a snapshot of this development; they do not certify its build or axioms.
+-For example, \texttt{Proof/GroupParameters.lean} proves scalar parameter identities,
+-whereas the full positive-kernel estimate below has no completed Lean proof.
++\subsection{Formal statements and proofs}
++The formal statements are in \texttt{lean/Challenge.lean}; \texttt{lean/Solution.lean} proves
++all three for Hermitian matrices: the catalog implication, one universal $\theta$, and the sharpness example
++for every $d>0$. The extension to arbitrary operators and the endpoint limit $Q_*$ are proved here on paper only.
++A Lean line identifies the file proving the corresponding finite-dimensional statement.
++The uniform matrix proof follows this paper, using finite coefficient and real-Gram representations.
++The catalog theorem uses a shorter finite-dimensional defect argument based on strict uncovered tails
++of finitely many windows. The scaled endpoint example is proved in \texttt{Proof/Sharpness.lean}.
+ 
+ \subsection{The finite-dimensional plan}
+ After dividing $A$ and $V$ by $d$, it suffices to work with gap one and window radius $1/2$.
+@@ -188,8 +183,11 @@
+  H=h+1,\quad L=2h+1,\quad b>0,\quad b(L+b)=\al,\quad a=h+b.
+ \end{equation}
+ Every eigenvalue within $\delta$ of that group satisfies $|\lambda-c|<a$.
+-Successive group hulls are at distance at least two. \leanpending
++Successive group hulls are at distance at least two.
++\lean{Proof/GroupLocalization.lean}
+ \end{lemma}
++The spectral inclusion is proved in \texttt{Proof/SpectralLocalization.lean},
++and the canonical group construction and spacing in \texttt{Proof/SpectralGroups.lean}.
+ For a singleton group $\{c\}$, $h=0,H=L=1,b=a=1/2$.
+ For example $\sigma=\{0,4,8\}$ and $\Sigma=\{1,3,5,7\}$ give two groups,
+ with hulls $[1,3]$ and $[5,7]$. The associated windows $[c-H,c+H]$ are $[0,4]$ and $[4,8]$.
+@@ -239,7 +237,11 @@
+ The upper-side product is at least $(H-t)(h+2-t)>\al$:
+ both factors exceed respectively $1/2$ and $3/2$ since $t<h+1/2$.
+ These $t$ miss the old spectrum. They therefore miss the new spectrum too.
+-Negating $t$ proves the other end of the group bound.
++For the other end reflect the entire labelled configuration:
++replace $A,V,\sigma,\Sigma,c$ by $-A,-V,-\sigma,-\Sigma,-c$.
++The reflected hull has the same $h,H,L,b,a$, and the perturbation norm is unchanged.
++The right exclusion just proved then excludes original eigenvalues with $\lambda-c\le-a$.
++This reflection assumes no symmetry of the original spectral sets.
+ If $a>h+\delta$ there is nothing to exclude. This covers all cases.
+ \end{proof}
+ 
+@@ -278,6 +280,7 @@
+ $g(0,0)=3/7$.
+ 
+ Before using these expressions we record their bounds and positivity.
++\begin{samepage}
+ \begin{lemma}[Group parameters and kernels]\label{parameters}
+ We have $0<b\le1/2$, $a\le L/2$, $p\le3b/2\le3/4$ and $Hp\le9/8$.
+ The kernels
+@@ -290,8 +293,9 @@
+  \ka+\kb=\kf,\quad \kb=\one+(1-p+\beta uw)\kf,\quad
+  \al\kb=\bigl(H^2-a^2(u^2+w^2)/2\bigr)\ka.
+ \end{equation}
+-\leanpartial{Proof/KernelPositivity.lean}
++\lean{Proof/KernelPositivity.lean}
+ \end{lemma}
++\end{samepage}
+ The scalar identities are in \texttt{Proof/GroupParameters.lean} and \texttt{Proof/GroupKernel.lean};
+ the named file supplies the positive-kernel ingredients.
+ \begin{proof}
+@@ -331,11 +335,11 @@
+ \end{equation}
+ For $|r|\ge h+2$ the right side can be increased by $\kf/100$ whenever
+ $L\ge\sqrt6$ or $|r|\ge h+3$.
+-\leanpartial{Proof/KernelInequality.lean}
++\lean{Proof/FullKernelInequality.lean}
+ \end{lemma}
+-The named file covers the interior and small-width exterior.
+-Further ingredients appear in \texttt{Proof/GramEnergy.lean} and \texttt{Proof/HardScalarBound.lean};
+-the full exterior argument with its strict gains remains unassembled in Lean.
++The named file assembles every interior and exterior case, including the strict gains.
++Lean expresses the multiplier bounds directly on finite Gram coefficients, implementing the same estimates
++without choosing a Gram realization; the relevant file is \texttt{Proof/GramEnergy.lean}.
+ \begin{proof}
+ Replacing $u,w$ by $-u,-w$ reduces to $r\ge0$.
+ Put $m=r^2-h^2$. Since $\ka+\one=\phi\kf$, subtracting the right side of \eqref{target} leaves
+@@ -363,6 +367,14 @@
+ \]
+ For the second inequality, $\beta h=abh/L\le a/4$, since $b\le1/2$ and $h/L\le1/2$.
+ A two-by-two symmetric matrix with these diagonal and determinant bounds is positive semidefinite.
++Here is the elementary criterion, including its degenerate case.
++For real $A,B,D$ with $A,D\ge0$ and $AD-B^2\ge0$, if $D>0$ then
++\[
++ A|x|^2+2B\Re(\overline xy)+D|y|^2
++ =D\left|y+\frac BDx\right|^2+\left(A-\frac{B^2}D\right)|x|^2\ge0.
++\]
++If $D=0$, the determinant bound forces $B=0$ and the form is $A|x|^2\ge0$.
++Apply this with $A=M_{00}$, $B=ar$, $D=M_{11}$.
+ Its quadratic kernel on $(1,u)$ is therefore positive. Multiplication by $\kf$ proves the interior case.
+ 
+ For $r\ge h+2$, $m\ge4H$ and $M_{11}>0$.
+@@ -490,12 +502,23 @@
+ and $M_{00}-r^2=hb-pm$.
+ For an invertible operator $T$, $\norm f=\norm{T^{-1}Tf}\le\norm{T^{-1}}\norm{Tf}$,
+ so an upper bound for $\norm{T^{-1}}^2$ gives the corresponding lower bound for $\norm{Tf}^2$.
++For the coefficient supplied by \eqref{mult}, the full substitution is
++\begin{align*}
++ \frac{a^2[2t(c^2-1)-1]}{t^2(p/b)(c^2+p/\beta)}
++ &=\frac{a^2(m-L-\al)/W}{a^2j(m+K)/(4W^2)}\\
++ &=\frac{4W(m-L-\al)}{j(m+K)}.
++\end{align*}
+ The inverse bound \eqref{mult} therefore bounds this form below by
+ \begin{align*}
+  \left[\frac{4W(m-L-\al)}{j(m+K)}-b(jm-h)\right]\norm f^2
+  &=\frac{WD(m)}{4j(m+K)}\norm f^2,\\
+  D(m)&=16(m-L-\al)-\frac{3j(jm-h)(m+K)}{W^2}.
+ \end{align*}
++Indeed $hb-pm=-b(jm-h)$, and taking the common factor $W/[4j(m+K)]$ leaves
++\[
++ 16(m-L-\al)-\frac{4b}{W}j(jm-h)(m+K)=D(m),
++\]
++because $bW=3/4$ makes $4b/W=3/W^2$. All these denominators are positive in \eqref{hard}.
+ We will show $D(m)\ge4L/25$.
+ Since $W\ge L$, $j\le3/2$, $K\le L^2$ and
+ $m+K\le2L^2+L\le5L^2/2$, this gives a coefficient at least $4/375>1/100$.
+@@ -570,12 +593,13 @@
+  \sum_{s\in\Sigma}(w(s)+e(s))\norm{E_sy}^2\le0,
+  \qquad \norm y\ge\tfrac12\norm z.
+ \end{equation}
+-\leanpartial{Proof/GramPairing.lean}
++\lean{Proof/SingleGroupGain.lean; Proof/SingleGroupNorm.lean}
+ \end{proposition}
+ For a singleton at $c=0$, $w(0)=-1/2$, $w(2)=3/2$ and $e(3)=1/225$.
+ Thus the negative weight in the group's own interval pays for positive weights elsewhere.
+-The named file supplies the scalar pairing identities, and \texttt{Proof/OffDiagonal.lean} supplies the block algebra;
+-the matrix Gram bounds and their full assembly remain unformalized.
++The named files prove both conclusions from the actual spectral rows.
++The Lean proof takes real parts of the complex Gram matrices before applying the same real kernels,
++preserving the norm identities and pairings used below.
+ 
+ \begin{proof}
+ Write the orthogonal spectral decomposition $z=\sum_i z_i$, with
+@@ -684,9 +708,10 @@
+  \ge(\tau_s+\eta_M\one_{\{d_s\le M\}})\norm{\sum_{i\ne k}\xi_i}^2.
+ \end{equation}
+ Here $\one_{\{d_s\le M\}}$ is one if $d_s\le M$ and zero otherwise.
+-\leanpartial{Proof/WeightedCancellation.lean}
++\lean{Proof/CanonicalQuantCancellation.lean}
+ \end{lemma}
+-The named file proves the weighted implication from a reciprocal budget; the interval geometry has no Lean file yet.
++The scalar reciprocal loss is in \texttt{Proof/UniformWindowBudget.lean};
++the named file applies it to the canonical spectral groups and proves the displayed vector inequality.
+ \begin{proof}
+ For $i\ne k$, direct integration gives
+ \[
+@@ -768,14 +793,13 @@
+ \begin{equation}\label{penalty}
+  \eta_M\sum_{d_s\le M}\norm{E_sy-\xi_s}^2\le2\sqrt{ZY}.
+ \end{equation}
+-\leanpartial{Proof/Penalty.lean}
++\lean{Proof/CanonicalDistribution.lean}
+ \end{lemma}
+ \end{samepage}
+ For example, $y=0$ would give $Y=0$. Taking $M$ larger than all the finitely many $d_s$
+ would then force every $\xi_s=0$, contradicting $Z\ge1/12$.
+ This already excludes complete cancellation in each fixed dimension; the next section makes the exclusion uniform.
+-The named file proves the weighted square-root estimate; \texttt{Proof/Cancellation.lean} proves the
+-conditional zero-budget consequence. Deriving the whole budget from $A,V$ remains open in Lean.
++The named file derives both the positive mass and the full quantitative penalty from the matrix hypotheses.
+ \begin{proof}
+ Sum \eqref{single} over groups. Own-group terms have $e_k(s)=0$ and $w_k(s)=-\tau_s$, so
+ \[
+@@ -823,8 +847,10 @@
+ \begin{equation}\label{arb}
+  \norm{E_A(I)E_B(J)}\le C_0\norm V/l.
+ \end{equation}
+-The same bound holds for the product in the reversed order. \leanpending
++The same bound holds for the product in the reversed order. \lean{Proof/FourierSeparation.lean}
+ \end{lemma}
++Lean uses the Fourier convention $e^{-2\pi it\xi}$ and rescales the unitary flows by $2\pi$,
++absorbing this factor into the absolute constant $C_0$.
+ \begin{proof}
+ Choose once and for all a smooth function $\psi$ vanishing for $|u|\ge1$, with $\psi(0)=1$.
+ For example, use $\psi(u)=\exp(1-1/(1-u^2))$ for $|u|<1$, and zero elsewhere.
+@@ -904,8 +930,10 @@
+  Y\le(1+16C_0^2)\rho^2,\quad Z\le1+36C_0^2,\quad
+  \sum_{d_s>M}\tau_s\norm{\xi_s}^2\le72C_0^2/M.
+ \end{equation}
+-\leanpending
++\lean{Proof/SpectralTailMoments.lean}
+ \end{lemma}
++The two tail estimates are proved in \texttt{Proof/UniformTails.lean}; the named file supplies their
++own-row interpretation and all three moment bounds.
+ \begin{proof}
+ Let $T_t=\{s:\dist(s,\sigma)\ge t\}$. The distance function is $1$-Lipschitz:
+ $|\dist(s,\sigma)-\dist(r,\sigma)|\le|s-r|$ by the triangle inequality.
+@@ -977,7 +1005,7 @@
+  \gamma=\min\left\{\frac1{2\sqrt{24M}},\frac{\eta_M}{192MD_*}\right\}>0.
+  \end{gathered}
+ \end{equation}
+-\lean{Solution.lean (matrix statement only)}
++\lean{Proof/UniformMain.lean}
+ \end{proposition}
+ \begin{proof}
+ The last term of \eqref{moments} is at most $1/24$.
+@@ -1030,7 +1058,6 @@
+ 
+ \begin{proposition}[Passage to operators]\label{operators}
+ The conclusion of Proposition~\ref{finite} holds for a possibly unbounded self-adjoint $A$ on a separable Hilbert space.
+-\leanpending
+ \end{proposition}
+ \begin{proof}
+ Keep gap one and $\norm V\le v<\sqrt3/2$, with the fixed $\delta<1/2$ used above.
+@@ -1215,7 +1242,6 @@
+  \norm{P-Q_*}\le\theta,\qquad
+  Q\le Q_*\le E_{A+V}(\{s:\dist(s,\sigma)\le d/2\}).
+ \]
+-\leanpending
+ \end{theorem}
+ In the example $A=\diag(0,1)$, the lower endpoint eigenvector is $(\sqrt3/2,-1/2)$.
+ Its projection is
+@@ -1354,8 +1380,15 @@
+ because their old spectral supports lie on opposite sides of $\lambda$.
+ 
+ \emph{Step 3: convergence on each pair, then on the whole space.}
+-Each pair has old diagonal entries one apart. Its two eigenvalues are simple for $0\le t\le1$,
+-and shift outwards from those entries by $(\sqrt{1+3t^2}-1)/2$.
++Each pair has old diagonal entries one apart. Write the ordered entries as $u,u+1$.
++Its characteristic polynomial in $\xi$ is
++\[
++ (u-\xi)(u+1-\xi)-\frac{3t^2}{4}
++ =\left(\xi-u-\frac12\right)^2-\frac{1+3t^2}{4}.
++\]
++Thus the eigenvalues are $\xi_\pm(t)=u+1/2\pm\sqrt{1+3t^2}/2$.
++Their gap is $\sqrt{1+3t^2}>0$ for $0\le t\le1$;
++the lower moves below $u$ and the upper above $u+1$, each by $(\sqrt{1+3t^2}-1)/2$.
+ For $t<1$ this is less than $1/2$. The branch starting at the $\sigma$ entry is inside $O$.
+ The branch from the $\Sigma$ entry has distance at least one minus this shift from the full $\sigma$ set,
+ so lies outside $O$. Thus $Q_t$ selects exactly the branch starting at the $\sigma$ entry,
+@@ -1408,8 +1441,8 @@
+ For $0\le r<\sqrt3/2$, what is the supremum of $\norm{P-Q}$ under $\norm V\le rd$?
+ Can the group argument give a useful explicit function of $r$?
+ \end{question}
+-The present proof does not settle either question. Completing the matrix formalization and extending
+-it to the operator approximation are also separate tasks.
++The present proof does not settle either question. Extending the completed matrix formalization
++to the operator approximation and the limiting endpoint projection remains a separate task.
+ 
+ \begin{thebibliography}{9}
+ \bibitem{seelmann2016}

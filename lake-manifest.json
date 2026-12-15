@@ -111,7 +111,7 @@
    "configFile": "lakefile.toml"
   }
  ],
- "name": "math",
+ "name": "«nla-sp-02»",
  "lakeDir": ".lake",
  "fixedToolchain": true
 }

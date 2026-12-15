@@ -1,0 +1,1209 @@
+            A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL
+                     PERTURBATION THRESHOLD
+
+        Abstract. Let the spectrum of a self-adjoint operator split into two closed sets at distance
+        d > 0. For bounded self-adjoint perturbations √ off-diagonal for this split, we prove an absolute
+        bound ∥P − Q∥ ≤ θ < 1 whenever ∥V ∥ < 3d/2. This answers the off-diagonal subspace-
+        rotation question, including unbounded operators and interlacing spectral sets. The proof
+        combines a positive kernel for each spectral group with a strict bound on cancellation between
+        groups. At equality the prescribed open spectral window can fail; a limiting projection still
+        satisfies the uniform bound.
+
+
+
+
+                                 1. The question and the answer
+   Let A be self-adjoint on a complex Hilbert space, with spec A = σ ∪ Σ, where the nonempty
+closed sets have distance d > 0. For Or (S) = {s ∈ R : dist(s, S) < r} put
+                        P = EA (σ),          B = A + V,          Q = EB (Od/2 (σ)).
+Here V is bounded self-adjoint, B has domain Dom A, and ET denotes the spectral measure.
+Assume P V P = (I − P )V (I − P ) = 0: V only couples the two old subspaces. For example,
+A = diag(0, 1) and V = ( v0 v0 ) have this form, with O1/2 ({0}) = (−1/2, 1/2).
+Theorem 1.1. There is an absolute 0 ≤ θ < 1, independent of A, V, d and the Hilbert space,
+such that                         √
+                                    3
+                           ∥V ∥ <     d =⇒ ∥P − Q∥ ≤ θ.
+             √                     2
+The threshold 3/2 cannot be increased.
+                                                                                     Lean: lean/Solution.lean
+
+The idea. Normalize d = 1 and first work with matrices. Group the points of Σ between
+successive points of σ. A vector in one perturbed group has a controlled old spectral distribution
+around its own interval. A positive kernel makes this statement quantitative, with a small strict
+gain outside that interval. Integrating 1/(x − s)2 over the disjoint intervals then bounds how
+much different groups can cancel. Tail estimates keep a fixed amount of mass where the gain is
+uniform, forcing the angle below π/2.
+                   σ: •                            Σ: ◦
+
+                                one group window            next group window
+                                                                                                       √
+A hand calculation. In the two-by-two example, det(B − λI) = λ2 − λ − v 2 . At v =                          3/2 its
+roots are −1/2 and 3/2. Both miss (−1/2, 1/2), so Q = 0 and ∥P − Q∥ = 1.
+  2020 Mathematics Subject Classification. 47A55, 15A42.
+  Key words and phrases. spectral subspace, off-diagonal perturbation, subspace rotation.
+
+
+
+
+                                                       1
+2        A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+1.1. Why the question arises. For projections, ∥P − Q∥ < 1 means that neither subspace
+has unit vectors arbitrarily close to being perpendicular to the other. More precisely,
+                          ∥P − Q∥ = max{∥P (I − Q)∥, ∥(I − P )Q∥}.
+                                                                                          √
+We prove this identity when we use it in Section 6. In the example above, for 0 ≤ v < 3/2
+the lower eigenvalue is selected, and
+                                             1           1
+                                                               
+                                         2
+                                 ∥P − Q∥ =      1− √              .
+                                             2         1 + 4v 2
+                                            √
+To see the distance directly, put λ± = (1 ± 1 + 4v 2 )/2 and ∆ = λ+ − λ− . The lower-eigenvalue
+projection is
+                   λ+ I − B               1
+              Q=              ,    Q11 = (1 + 1/∆),        (P − Q)2 = (1 − Q11 )I.
+                       ∆                  2
+For the last identity, use Q22 = 1 − Q11 and |Q12 |2 = Q11 (1 − Q11 ), consequences of Q2 = Q.
+The distance tends to 1/2 from below, then jumps to one when the open window loses its
+eigenvalue. Thus separation of eigenvalues and continuity of the prescribed projection at the
+boundary are different issues.
+Question 1.2 (The  √ off-diagonal subspace problem; see [1, 4]). For arbitrary separated spectral
+sets, does ∥V ∥ < 3d/2 always imply ∥P − Q∥ < 1?
+                                                                                            √
+   Seelmann’s formulation [1, Section 1] conjectures the optimal off-diagonal constant 3/2
+and reports a sufficient constant greater than 0.6940725. The catalog records the question
+as SP-02 [4]. The spectral components are already known to remain separated throughout
+the conjectured range; the question concerns their subspaces. A later extension [2] concerns
+indefinite and semidefinite perturbations. These are historical context from the catalog and its
+references; no claim about the current literature is needed here. We give the spectral inclusion
+we use in full. The interval integration in Lemma 5.1 adapts the supplied SP-01 argument [3].
+   Theorem 1.1 gives one θ for the entire open range. Its proof is intended for graduate students
+who know the spectral theorem and elementary real analysis. The only Fourier ingredient is a
+smooth averaging kernel, explained in Section 6. The approximation for unbounded operators
+is given in Section 7.
+1.2. Formal statements and proofs. The formal statements are in lean/Challenge.lean;
+lean/Solution.lean proves six results: the catalog implication, one universal θ, and the
+sharpness example for every d > 0, both for Hermitian matrices and for self-adjoint operators
+on arbitrary complex Hilbert spaces. Only the endpoint limit Q∗ remains a paper result.
+Lean permits any positive lower bound for the gap. A Lean line names the file proving the
+corresponding statement. The uniform matrix proof follows this paper, using finite coefficient
+and real-Gram representations. The catalog matrix theorem uses a shorter finite defect argument
+based on strict uncovered tails of finitely many windows. The operator proof uses the finite-set
+approximation and selector argument below. It chooses θ before the Hilbert space and tests
+every pair of spectral measures representing the operators; existence of those measures is a
+separate conclusion, and their Borel projections are unique. The spectral and Stone library is
+ported from savarin/lean-spectral-theory, revision d19e279, through the SP-01 repository,
+revision a793523, under its Apache-2.0 license.
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                              3
+
+1.3. The finite-dimensional plan. After dividing A and V by d, it suffices to work with gap
+one and window radius 1/2. In the finite argument we allow distance at least one, which is
+useful for approximation. Write
+                                             
+                                   0 C
+           A = A0 ⊕ A1 ,       V =      ,           B = A + V,         F = I − Q,       α = 3/4,
+                                   C∗ 0
+relative to P H ⊕ (I − P )H. Inner products are conjugate-linear in their first argument. The
+block norm is ∥C∥ = ∥C ∗ ∥ = ∥V ∥: V 2 = diag(CC ∗ , C ∗ C) and the spectral theorem gives
+∥V ∥2 = ∥V 2 ∥ = max(∥CC ∗ ∥, ∥C ∗ C∥) = ∥C∥2 . For nonzero blocks, the adjoint norm identity
+follows directly from the Hilbert dual norm:
+                   ∥C∥ =        sup      |⟨x, Cy⟩| =       sup     |⟨C ∗ x, y⟩| = ∥C ∗ ∥.
+                             ∥x∥=∥y∥=1                 ∥x∥=∥y∥=1
+
+Also ∥C∥2 = sup   ∥y∥=1   ⟨y, C ∗ Cy⟩ = ∥C ∗ C∥, since C ∗ C is positive; applying this to C ∗ gives
+∥CC ∗ ∥ = ∥C∥2 . If either block is zero, C = V = 0 and the identities √ hold directly. For
+A = diag(0, 1) these blocks are A0 = 0, A1 = 1, C = v. Fix ∥V ∥ ≤ v < 3/2 and set
+                               √
+                                 1 + 4v 2 − 1  1
+                          δ=                  < ,     δ(1 + δ) = v 2 .
+                                     2         2
+                                √
+For example v = 1/2 gives δ = ( 2 − 1)/2. We first localize the new eigenvalues, then estimate
+each group, then sum over groups.
+
+                               2. Locating the new eigenvalues
+  The off-diagonal block structure gives a sharper localization than the general bound ∥V ∥.
+For a closed set S write S [b] = {s : dist(s, S) ≤ b}; thus {0}[b] = [−b, b].
+Lemma 2.1 (Spectral groups). For matrices, spec B ⊂ σ [δ] ∪ Σ[δ] . Group the points of Σ by
+the components of R \ σ, omitting empty groups. For a group with hull [c − h, c + h], set
+(2.1)           H = h + 1,       L = 2h + 1,      b > 0,    b(L + b) = α,        a = h + b.
+Every eigenvalue within δ of that group satisfies |λ − c| < a. Successive group hulls are at
+distance at least two.
+                                                                 Lean: lean/Proof/GroupLocalization.lean
+
+  The spectral inclusion is proved in Proof/SpectralLocalization.lean, and the canonical
+group construction and spacing in Proof/SpectralGroups.lean. For a singleton group {c},
+h = 0, H = L = 1, b = a = 1/2. For example σ = {0, 4, 8} and Σ = {1, 3, 5, 7} give two groups,
+with hulls [1, 3] and [5, 7]. The associated windows [c − H, c + H] are [0, 4] and [4, 8].
+Proof. We first prove a resolvent test. For real t ∈  / spec A, let the distances to the nearest
+points of σ, Σ above t be a+ , e+ , when those points exist, and use a− , e− below. If a+ e+ > v 2
+and a− e− > v 2 , ignoring sides with a missing set, then t ∈
+                                                            / spec B. Eliminate the second block
+in (B − t)(x, y) = 0. It gives
+              y = −(A1 − t)−1 C ∗ x,         Sx = 0,       S = A0 − t − C(A1 − t)−1 C ∗ .
+On the upper spectral subspace of A0 − t,
+                                  ⟨x, Sx⟩ ≥ (a+ − v 2 /e+ )∥x∥2 > 0
+4         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+for x ̸= 0: the lower part of (A1 − t)−1 only helps. If the upper part of A1 − t is absent, the
+subtracted inverse is nonpositive and the same conclusion holds. On the lower subspace the
+upper part of the inverse helps, giving
+                           ⟨x, Sx⟩ ≤ (−a− + v 2 /e− )∥x∥2 < 0                 (x ̸= 0).
+If there is no lower A1 − t subspace, omit the last positive term. Write x = x+ + x− and
+Jx = x+ − x− . Since S = S ∗ , the cross terms in ℜ⟨Jx, Sx⟩ = ⟨x+ , Sx+ ⟩ − ⟨x− , Sx− ⟩ cancel.
+Thus Sx = 0 forces x = 0, then y = 0. In finite dimensions injectivity gives invertibility.
+   If t lies outside both closed δ-neighborhoods, each present distance exceeds δ. On either
+side the nearest points of opposite sets are at least one apart, so the larger distance exceeds
+1 + δ. Their product exceeds δ(1 + δ) = v 2 . This proves the inclusion and identifies F with the
+perturbed Σ component. A point within δ of σ lies in its open 1/2-window; a point within δ
+of Σ has distance at least 1 − δ > 1/2 from σ. These neighborhoods are disjoint since 2δ < 1.
+Also distinct Σ hulls are at least two apart, so their δ-neighborhoods are disjoint. Thus every
+F eigenvalue has exactly one group label, with no spectral remainder.
+   A point of σ between consecutive groups is at least one from each, proving the spacing.
+Translate c to zero. The old σ points lie outside (−H, H), and the other Σ points outside
+(−h − 2, h + 2). For a ≤ t ≤ h + δ, the lower-side product in the test is at least
+                         (t + H)(t − h) ≥ (a + H)b = b(L + b) = α > v 2 .
+The upper-side product is at least (H − t)(h + 2 − t) > α: both factors exceed respectively
+1/2 and 3/2 since t < h + 1/2. These t miss the old spectrum. They therefore miss the new
+spectrum too. For the other end reflect the entire labelled configuration: replace A, V, σ, Σ, c by
+−A, −V, −σ, −Σ, −c. The reflected hull has the same h, H, L, b, a, and the perturbation norm is
+unchanged. The right exclusion just proved then excludes original eigenvalues with λ − c ≤ −a.
+This reflection assumes no symmetry of the original spectral sets. If a > h + δ there is nothing
+to exclude. This covers all cases.                                                               □
+
+                              3. Positive kernels for one group
+  We next construct weights for combining all the eigenvectors in one new group at once.
+Scalar bounds on individual eigenvectors would lose their cross terms.
+3.1. Parameters and the meaning of positivity. A real symmetric kernel K(u, w), u, w ∈
+(−1, 1), is positive, written K ⪰ 0, if [K(ui , uj )] is positive semidefinite for every finite list ui .
+For example uw is positive because ij zi ui uj zj = | i ui zi |2 . The constant kernel 1(u, w) = 1
+                                        P                 P
+
+is another example. Each positive finite matrix is a Gram matrix: for K ⪰ 0, take fi = K 1/2 ei
+in finite coordinate space. If K(ui , uj ) = ⟨fi , fj ⟩ and G(ui , uj ) = ⟨gi , gj ⟩, form the vector hi
+with coordinates hi (a, b) = fi (a)gi (b). Direct summation gives
+                                       X
+                        ⟨hi , hj ⟩ =         fi (a)fj (a)gi (b)gj (b) = ⟨fi , fj ⟩⟨gi , gj ⟩.
+                                       a,b
+Thus the pointwise product is another Gram matrix, without requiring tensor-product notation.
+Thus products of positive kernels are positive.      Pointwise limits are positive too: on a fixed
+finite list, take the limit in the finite sum ij zi K(ui , uj )zj ≥ 0. Kernel inequalities below refer
+                                             P
+
+to this matrix order, rather than pointwise inequalities.
+   The parameters from (2.1) give
+              ab                             a2 b                                               α
+(3.1)    β=      ,   p = b + β,    t=             ,     ϕ = p − βuw,         g=                                .
+              L                              2α                                    H 2 + α − a2 (u2 + w2 )/2
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                           5
+
+Here t is a scalar parameter, unrelated to the path parameter used at the endpoint. For the
+singleton group, (β, p, t) = (1/4, 3/4, 1/12) and g(0, 0) = 3/7.
+   Before using these expressions we record their bounds and positivity.
+Lemma 3.1 (Group parameters and kernels). We have 0 < b ≤ 1/2, a ≤ L/2, p ≤ 3b/2 ≤ 3/4
+and Hp ≤ 9/8. The kernels
+(3.2)                   F = (ϕ − g)−1 ,         A = gF ,       B = (1 − g)F
+are well-defined and positive. Moreover
+(3.3) F ⪰ p−1 1,                                                    αB = H 2 − a2 (u2 + w2 )/2 A.
+                                                                                               
+                    A + B = F,     B = 1 + (1 − p + βuw)F ,
+                                                               Lean: lean/Proof/KernelPositivity.lean
+
+  The scalar identities are in Proof/GroupParameters.lean and Proof/GroupKernel.lean;
+the named file supplies the positive-kernel ingredients.
+Proof. Since L ≥ 1 and b(L + b) = 3/4, b > 1/2 would make the product greater than 3/4.
+Then a = h + b ≤ h + 1/2 = L/2, so β ≤ b/2 and p ≤ 3b/2. Also b = α/(L + b) ≤ α/H, giving
+Hp ≤ 9/8. The identity
+                        H 2 + α − a2 = L + α − 2hb − b2 = L + b = α/b
+uses α = bL + b2 and L − 2h = 1. It rewrites g as
+                                                  Z ∞
+                                  b                               2          2
+(3.4)         g=                2          2
+                                              = b     e−s e−st(1−u ) e−st(1−w ) ds.
+                    1 + t(1 − u ) + t(1 − w )      0
+                                                        √                 2
+The last formula is a Gram representation with feature b e−s/2−st(1−u ) in L2 (0, ∞), so g ⪰ 0.
+Its denominator is strictly larger than one because t > 0 and |u|, |w| < 1, giving 0 < g < b. As
+|βuw + g| < β + b = p, the geometric series gives
+                                          ∞ 
+                                              βuw + g n
+                                                     
+                                     −1
+                                                              ⪰ p−1 1.
+                                          X
+                               F =p
+                                          n=0
+                                                    p
+Each summand is positive by the product rule above. Hence A ⪰ 0. Since B = 1+(1−p+βuw)F
+and 1 − p ≥ 0, B ⪰ 0 too. The remaining identities are obtained by multiplying by ϕ − g and
+by the denominator of g. For the last one, α(1 − g) = (H 2 − a2 (u2 + w2 )/2)g.           □
+3.2. The quadratic part of the estimate. The following residual is the kernel that will
+remain after pairing the two block norm bounds.
+Lemma 3.2 (Kernel inequality). If |r| ≤ h or |r| ≥ h + 2, then
+(3.5)                [(r + au)(r + aw) − α]F + (H 2 − r2 )A ⪰ (r2 − H 2 )1.
+                                                                         √
+For |r| ≥ h + 2 the right side can be increased by F /100 whenever L ≥ 6 or |r| ≥ h + 3.
+                                                           Lean: lean/Proof/FullKernelInequality.lean
+
+   The named file assembles every interior and exterior case, including the strict gains. Lean
+expresses the multiplier bounds directly on finite Gram coefficients, implementing the same
+estimates without choosing a Gram realization; the relevant file is Proof/GramEnergy.lean.
+The residual matrices here are real symmetric. For such a matrix R, real coefficient vectors
+x, y, and z = x + iy,
+                                     z ∗ Rz = xT Rx + y T Ry,
+since the imaginary cross term is i(xT Ry − y T Rx) = 0. Thus positivity on real coefficients gives
+positivity on complex coefficients as well; the Gram norm expressions in the multiplier bounds
+split in exactly the same way.
+6          A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+Proof. Replacing u, w by −u, −w reduces to r ≥ 0. Put m = r2 − h2 . Since A + 1 = ϕF,
+subtracting the right side of (3.5) leaves
+(3.6)       [M00 + ar(u + w) + M11 uw]F,       M00 = ah + (1 − p)m,   M11 = ah + βm.
+Here r2 − H 2 = m − L. The coefficient identities are
+    h2 − α + Lp = h2 − b(L + b) + Lb + ab = h2 + b(a − b) = ah,       a2 − Lβ = a(a − b) = ah.
+They give the constant coefficient ah + (1 − p)m and the uw coefficient ah + βm in (3.6). In the
+determinant the constant terms cancel, the m2 coefficient is (1 − p)β, and the m coefficient is
+                            ah(β + 1 − p) − a2 = ah(1 − b) − a2 = −abH.
+Thus the determinant is
+(3.7)                         M00 M11 − a2 r2 = m((1 − p)βm − abH).
+For r ≤ h, m ≤ 0, so this determinant is nonnegative. The diagonal entries satisfy
+                         M00 ≥ h(a − h + ph) ≥ 0,      M11 ≥ h(a − βh) ≥ 0.
+For the second inequality, βh = abh/L ≤ a/4, since b ≤ 1/2 and h/L ≤ 1/2. A two-by-two
+symmetric matrix with these diagonal and determinant bounds is positive semidefinite. Here is
+the elementary criterion, including its degenerate case. For real A, B, D with A, D ≥ 0 and
+AD − B 2 ≥ 0, if D > 0 then
+                                                                       !
+                     2                    2   B 2      B2
+                 A|x| + 2Bℜ(xy) + D|y| = D y + x + A −                     |x|2 ≥ 0.
+                                              D        D
+If D = 0, the determinant bound forces B = 0 and the form is A|x|2 ≥ 0. Apply this with
+A = M00 , B = ar, D = M11 . Its quadratic kernel on (1, u) is therefore positive. Multiplication
+by F proves the interior case.
+   For r ≥ h + 2, m ≥ 4H and M11 > 0. Complete the square in the coefficient matrix:
+                                                        ar            ar
+                                                                      
+                M00 + ar(u + w) + M11 uw = M11 u +              w+          + λ,
+                                                       M11           M11
+where (3.7), divided by M11 = ab(m + hL/b)/L, gives
+                                              (1 − p)m − LH
+(3.8)                                  λ=                   .
+                                               1 + hL/(bm)
+Thus (3.6)√dominates λF .
+   If L ≤ 6, then a ≤ 1 by L2 = 4a(a+1)−2. For this identity substitute a = (L−1)/2+b; the
+difference 4a(a+1)−2−L2 becomes 4[b(L+b)−3/4] = 0. The identity L[4(1−p)−L] = 4h(1−a)
+follows because subtracting its right side gives 3 − 4b(L + b) = 0. Thus (1 − p)m − LH ≥
+H[4(1 − p) − L] ≥ 0 when a ≤ 1. If also r ≥ h + 3, then m ≥ 6h + 9 = 4H + 2h + 5.
+Thus the√numerator is at least 5(1 − p) ≥ 5/4. Here b ≥ 1/4 because b(L √   + b) = 3/4 and
+L + b ≤ 6 + 1/2 < 3. Also 4H − 2hL        = −L  2 + 3L + 2 > 0 for 1 ≤ L ≤    6: its concave
+                                       √
+quadratic has positive values 4 and 3 6 − 4 at the endpoints. Since m ≥ 4H ≥ 2hL, the
+                    √ 1 + 1/(2b) ≤ 3. This proves√a gain larger than 1/100.
+denominator is at most                                                           √
+   Suppose next L ≥ 6. Then b < 3/10, as (3/10)( 6 + 3/10) > 3/4 (equivalently 6 > 11/5,
+whose square is 6 > 121/25), and p ≤ 9/20. If m ≥ L(L + 1) = 2LH, then
+                (1 − p)m − LH ≥ m/20,           1 + hL/(bm) ≤ 1 + 1/(2b) ≤ 1 + L.
+          A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                             7
+
+The last inequality uses 1/(2b) = 2(L + b)/3 ≤ L, since 2b ≤ L. Consequently λ ≥ m/[20(1 +
+L)] ≥ L/20 > 1/100. The remaining range is
+                                √
+(3.9)                      L ≥ 6,       2(L + 1) ≤ m ≤ L(L + 1).
+Here a positive coefficient matrix alone is insufficient; we use more of F.
+A multiplier bound for the remaining range. Fix a finite list ui , and choose vectors
+fi with Gram matrix F(ui , uj ). Such vectors exist even for a singular Gram matrix: if
+G = [F(ui , uj )] ⪰ 0, take fi = G1/2 ei in coordinate space, where ei are its standard basis
+vectors. The identity pF = 1 + βuwF + gF implies
+                                       X                       X
+                                    β∥        zi ui fi ∥2 ≤ p∥           zi fi ∥2 .
+                                          i                      i
+It follows that U fi = ui fi defines an operator on their span: every linear dependence among
+the fi is preserved. It also gives ∥U ∥2 ≤ p/β. This operator need not be self-adjoint. Choose a
+basis from its spanning eigenvectors. In that basis c + U and c2 − U 2 are diagonal with nonzero
+entries for c > 1, so both are invertible. In particular Jc fi = fi /(c2 − u2i ) for Jc = (c2 − U 2 )−1 .
+                                                              2
+   For 2t(c2 − 1) > 1, the feature in (3.4) is e−s(1/2+t(1−u )) . Pair it in L2 (0, ∞) with q(s) =
+       2
+e−s(t(c −1)−1/2) . Their inner product is 1/[t(c2 − u2 )], and the latter feature has squared norm
+1/[2t(c2 − 1) − 1]. Projection onto this one vector gives the kernel bound
+                                          ν                   b[2t(c2 − 1) − 1]
+                     g(u, w) ⪰                       ,    ν =                   .
+                                (c2 − u2 )(c2 − w2 )                  t2
+                                       √                2
+Indeed, using the features φu (s) = b e−s(1/2+t(1−u )) and the displayed test vector q(s), the
+difference of these two kernels is the Gram kernel of (I −Pq )φu , where Pq is orthogonal projection
+onto the span of q. This establishes the inequality in positive-kernel    order for every finite list.
+Multiplying by F and using this formula for Jc fi gives, for f = i zi fi ,
+                                                                     P
+
+                                                                     2
+                                                          X
+                                      2             2
+                              ν∥Jc f ∥ ≤ p∥f ∥ −               zi        − β∥U f ∥2 .
+                                                           i
+Discard the squared scalar sum; then apply the same inequality to U f and discard its nonnegative
+scalar sum and β∥U 2 f ∥2 . We obtain
+                      ν∥Jc f ∥2 ≤ p∥f ∥2 − β∥U f ∥2 ,            ν∥Jc U f ∥2 ≤ p∥U f ∥2 .
+Add β/p times the second bound to the first. The identity (c + U )−1 = (c − U )Jc holds because
+U commutes with its rational functions. Cauchy–Schwarz in the weighted direct sum gives
+∥cx − y∥2 ≤ (c2 + p/β)(∥x∥2 + (β/p)∥y∥2 ); hence
+         ∥(c + U )−1 f ∥2 = ∥cJc f − Jc U f ∥2
+                          ≤ (c2 + p/β)(∥Jc f ∥2 + (β/p)∥Jc U f ∥2 ) ≤ (c2 + p/β)(p/ν)∥f ∥2 .
+In particular the weighted sum of the two bounds above is at most p∥f ∥2 /ν, since the terms
+−β∥U f ∥2 and +(β/p)p∥U f ∥2 cancel. Hence
+                                                        t2 (p/b)(c2 + p/β)
+(3.10)                           ∥(c + U )−1 ∥2 ≤                          .
+                                                          2t(c2 − 1) − 1
+8           A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+Finishing the remaining range. In (3.9) put
+      c = r/a,    W = L + b,    j = 1 + a/L,    K = h2 + a2 + aL = W 2 − 3L/2 + 1/2 − b.
+These are temporary scalar abbreviations; K here is a number, not a kernel. For example
+p = bj and t = a2 /(2W ). Substitution gives
+    r2 − a2 = m − α + b,    2t(c2 − 1) − 1 = (m − L − α)/W > 0,        c2 + p/β = (m + K)/a2 .
+For the substitutions, a2 − h2 = b(2h + b) = b(L + b) − b = 3/4 − b, a2 p/β = a2 + aL, and
+W 2 = L2 + 2Lb + b2 = L2 + 3/2 − b2 . These also give K = L2 − 3L/2 + 2 − b − b2 and the
+stated second
+           P
+              expression for K. Thus c > 1 and (3.10) applies. The Gram form of (3.6) on a
+vector f = i zi fi equals
+                      a2 ∥(c + U )f ∥2 + (hb − pm)∥f ∥2 + (M11 − a2 )∥U f ∥2 .
+Here M11 − a2 = ab(m/L − 1) ≥ 0. In the expansion the scalar coefficient of a2 ∥(c + U )f ∥2 is
+r2 , and M00 − r2 = hb − pm. For an invertible operator T , ∥f ∥ = ∥T −1 T f ∥ ≤ ∥T −1 ∥∥T f ∥, so
+an upper bound for ∥T −1 ∥2 gives the corresponding lower bound for ∥T f ∥2 . For the coefficient
+supplied by (3.10), the full substitution is
+                            a2 [2t(c2 − 1) − 1]    a2 (m − L − α)/W
+                                                =
+                            t2 (p/b)(c2 + p/β)    a2 j(m + K)/(4W 2 )
+                                                  4W (m − L − α)
+                                                =                 .
+                                                      j(m + K)
+The inverse bound (3.10) therefore bounds this form below by
+            4W (m − L − α)                      W D(m)
+                                       
+                           − b(jm − h) ∥f ∥2 =           ∥f ∥2 ,
+              j(m + K)                         4j(m + K)
+                                                                   3j(jm − h)(m + K)
+                                         D(m) = 16(m − L − α) −                         .
+                                                                            W2
+Indeed hb − pm = −b(jm − h), and taking the common factor W/[4j(m + K)] leaves
+                                          4b
+                         16(m − L − α) −     j(jm − h)(m + K) = D(m),
+                                          W
+because bW = 3/4 makes 4b/W = 3/W 2 . All these denominators are positive in (3.9). We will
+show D(m) ≥ 4L/25. Since W ≥ L, j ≤ 3/2, K ≤ L2 and m+K ≤ 2L2 +L ≤ 5L2 /2, this gives a
+coefficient√at least 4/375 > 1/100. The bound K ≤ L2 follows also from K = L2 −3L/2+2−b−b2
+and L ≥ 6 > 12/5.
+   For completeness, the scalar estimate has just two endpoint calculations. Since b < 3/10,
+j = 3/2 + (b − 1/2)/L ≤ J = 3/2 − 1/(5L) and W 2 = L2 + 3/2 − b2 ≥ L2 + 7/5. Also
+m − 3L/2 + 1/2 > 0 in (3.9). To compare the subtracted products, put T = m − 3L/2 + 1/2 > 0.
+Then
+                               m+K           T −b            T
+                                      =1+         ≤1+ 2            .
+                                W2            W2         L + 7/5
+Here T − b > 0, and jm − h > 0 because j ≥ 1, m ≥ 2L + 2 and h = (L − 1)/2. Thus replacing
+j by J in both positive factors and enlarging the last ratio gives
+                                                                     m − 3L/2 + 1/2
+                                                                                   
+           D(m) ≥ D0 (m) = 16(m − L − 3/4) − 3J(Jm − h) 1 +                           .
+                                                                        L2 + 7/5
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                       9
+
+This quadratic is concave, since its m2 coefficient is −3J 2 /(L2 + 7/5) < 0. It is enough to
+bound its values at the two ends of (3.9). Expansion, using h = (L − 1)/2, gives
+                 1000L2 (L2 + 7/5)D0 (2L + 2) = 4750L5 + 1925L4 − 24040L3
+                                                      − 18965L2 + 14154L − 936,
+                  1000L(L2 + 7/5)D0 (L2 + L) = 2500L5 − 2025L4 − 2815L3
+                                                      − 4335L2 − 18543L + 342.
+Each polynomial exceeds 200L5 . Indeed, after division by L5 , the first is bounded below by
+                 4750 − 24040/6 + (1925 − 18965/6) 5/12 = 16445/72 > 200.
+Here 14154/L4 − 936/L5 > 0 is dropped, L2 ≥ 6 is used first, and the negative coefficient of
+1/L is then bounded using 1/L < 5/12. For the second a lower bound is
+           2500 − 2025(5/12) − 2815/6 − 4335(5/72) − 18543/36 = 8903/24 > 200.
+Use 1/L3 < (5/12)/6 = 5/72 and 1/L4 ≤ 1/36, and drop 342/L5 . Finally L2 + 7/5 ≤
+5L2 /4. The first endpoint is at least 4L/25 after division by its prefactor; the second is
+at least 4L2 /25 ≥ 4L/25. The two divisions are respectively 200L5 /(1250L4 ) = 4L/25 and
+200L5 /(1250L3 ) = 4L2 /25. For a concave function, its value at (1 − λ)x + λy is at least
+(1 − λ)D0 (x) + λD0 (y) ≥ min(D0 (x), D0 (y)) for 0 ≤ λ ≤ 1. Thus the endpoint bounds prove
+the estimate throughout (3.9), and hence the lemma.                                      □
+
+                 4. The old spectral distribution of one new group
+  We now turn the kernel inequality into a statement about vectors. Its role is to bound the
+mass outside the old group, retaining a strict gain where possible.
+Proposition 4.1 (One-group bound). Let z be supported for B within δ of a group with hull
+[c − h, c + h], and put y = (I − P )z. For s ∈ Σ, let Es = EA ({s}) and set
+                                    (                                  √
+          (s − c)2 − H 2              1/225, |s − c| ≥ h + 2 and (L ≥ 6 or |s − c| ≥ h + 3),
+ w(s) =                  ,   e(s) =
+               2H                     0,       otherwise.
+Then
+                         X
+(4.1)                        (w(s) + e(s))∥Es y∥2 ≤ 0,          ∥y∥ ≥ 12 ∥z∥.
+                         s∈Σ
+                               Lean: lean/Proof/SingleGroupGain.lean; Proof/SingleGroupNorm.lean
+
+  For a singleton at c = 0, w(0) = −1/2, w(2) = 3/2 and e(3) = 1/225. Thus the negative
+weight in the group’s own interval pays for positive weights elsewhere. The named files prove
+both conclusions from the actual spectral rows. The Lean proof takes real parts of the complex
+Gram matrices before applying the same real kernels, preserving the norm identities and pairings
+used below. For Gij = ⟨vi , vj ⟩ and real coefficients xi ,
+                                                X
+                                   xT (ℜG)x = ∥        xi vi ∥2 ≥ 0.
+                                                  i
+Also, for real symmetric K, ij Kij Gij = ij Kij ℜGij : imaginary parts cancel in transposed
+                               P           P
+
+pairs. Real parts commute with finite sums and multiplication on either side by real diagonal
+matrices, so the two inequalities and signed identityP
+                                                     below retain the same kernel pairings. For
+an orthonormal eigenbasis Aej = sj ej , ∥Es y∥2 = j:sj =s |⟨ej , y⟩|2 ; thus the coefficient rows
+also recover masses at repeated eigenvalues.
+10        A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+                                                                         P
+Proof. Write the orthogonal spectral decomposition z = i zi , with Bzi = (c + aui )zi and
+|ui | < 1 by Lemma 2.1. For each old spectral point define a Gram matrix and a diagonal
+matrix,
+                       Gs = [⟨Es zi , Es zj ⟩]ij , Ds = diag(c + aui − s).
+                                                2
+For example [1, Gs ] := ij (Gs )ij = ∥Es z∥ . The equation Es V zi = (c + aui − s)Es zi gives
+                        P
+                                       X                    X
+(4.2)                                        Ds Gs Ds ⪯ α         Gs ,
+                                       s∈σ                  s∈Σ
+                                       X                    X
+(4.3)                                        Ds Gs Ds ⪯ α         Gs .
+                                      s∈Σ                   s∈σ
+
+Indeed, on any combination x = i ai zi , the corresponding quadratic forms are ∥P V x∥2 ≤
+                                      P
+
+v 2 ∥(I − P )x∥2 and ∥(I − P )V x∥2 ≤ v 2 ∥P x∥2 , and v 2 < α. There is also an equality of matrices.
+With χs = 1 on σ and −1 on Σ,
+                                     X
+(4.4)                                     χs (Ds Gs + Gs Ds ) = 0.
+                                      s
+Its (i, j) entry is ⟨V zi , (2P − I)zj ⟩ + ⟨(2P − I)zi , V zj ⟩, which is zero because V (2P − I) + (2P −
+I)V = 0.
+   For real symmetric K, set [K, G] = ij K(ui , uj )Gij . If K, G ⪰ 0, this is nonnegative:
+                                                P
+
+it
+P
+   is tr(KG), which
+                 P
+                         equals the trace of the positive matrix K 1/2 GK 1/2 . Indeed tr(KG) =
+   ij Kij Gji =     ij Kij Gij after interchanging indices and using Kij = Kji . This also covers
+complex Hermitian G. Pair the left side minus right side of (4.2) with A, and of (4.3) with B.
+Both pairings are nonpositive. Add the zero pairing of (4.4) with −a(u + w)A/2. That last
+kernel need not be positive, since it multiplies an equality.
+   Put r = c − s. For s ∈ σ the resulting coefficient kernel is
+                     [(r + au)(r + aw) − a(u + w)(2r + a(u + w))/2]A − αB
+                      = [r2 − a2 (u2 + w2 )/2]A − αB = (r2 − H 2 )A ⪰ 0,
+because |r| ≥ H and (3.3) holds. For s ∈ Σ it is
+                     (r + au)(r + aw)B + [a(u + w)(2r + a(u + w))/2 − α]A
+                      = [(r + au)(r + aw) − α]F + (H 2 − r2 )A.
+Here |r| ≤ h in the group’s own hull, and |r| ≥ h + 2 in every other group. Lemma 3.2 bounds
+this from below by (r2 − H 2 )1, with F/100 added wherever e(s) > 0. Discard the nonnegative
+σ terms and divide by 2H. The added kernel satisfies
+                                         F         1        1
+                                              ⪰         ⪰
+                                       200H     200Hp     225
+by Hp ≤ 9/8. Pairing with Gs proves the first assertion.
+   For the second let q be the norm of P restricted to this new group subspace. If the subspace is
+zero the assertion is empty; if q = 0 it is immediate. Otherwise take a unit z attaining ∥P z∥ = q,
+which exists in finite dimensions. The group subspace reduces B and R∥B − c∥ on it is at most
+a. On the old σ subspace the spectral theorem gives ∥(A0 − c)x∥2 = |s − c|2 ⟨x, EA (ds)x⟩ ≥
+H 2 ∥x∥2 . Consequently
+                                                                             q
+                Hq ≤ ∥(A0 − c)P z∥ ≤ ∥P (B − c)z∥ + ∥P V z∥ ≤ aq + v 1 − q 2 .
+          A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                           11
+
+In the last step P has norm q on the group, including on (B − c)z. Since H − a = 1 − b ≥ 1/2,
+squaring gives q 2 /4 ≤ v 2 (1 − q 2 ) ≤ (3/4)(1 − q 2 ), hence q 2 ≤ 3/4. Thus every vector in the
+group has (I − P ) component of norm at least half its norm.                                     □
+
+                       5. How much can different groups cancel?
+   Take a unit vector z ∈ ran F and split it orthogonally as z = i zi by new groups. P
+                                                                               P
+                                                                                              From
+now on i indexes groups, rather than individual eigenvalues. Put yi = (I − P )zi , y = i yi ,
+and attach the subscript i to each group’s parameters. The windows [li , ri ] = [ci − Hi , ci + Hi ]
+have disjoint interiors by Lemma 2.1. Indeed, if successive hulls are [a, b] and [a′ , b′ ], then
+a′ − b ≥ 2; their enlarged windows end and begin at b + 1 ≤ a′ − 1. No σ point enters an
+enlarged open window: none lies inside the group’s component, and each is at least one from
+any hull endpoint on its side. The vectors zi are orthogonal; the vectors yi need not be, and
+that is the cancellation we must control.
+   Fix s ∈ Σ, and let k = k(s) be its old group. Define
+                                      (s − lk )(rk − s)
+(5.1)                  τs = −wk (s) =                   ,   ds = dist(s, σ).
+                                          rk − lk
+For example, in the window [0, 4] at s = 1, τs = 3/4 and ds = 1 if the adjacent σ points are 0, 4.
+Write as = s − lk ≥ 1 and bs = rk − s ≥ 1. Then
+              1              1
+                 ≤ τs =              ≤ min(as , bs ) ≤ ds ,    wi (s) ≥ 1 (i ̸= k).
+              2         1/as + 1/bs
+For the last inequality, s is at least one from the other window, so |s − ci | ≥ Hi + 1, giving
+wi (s) ≥ 1 + 1/(2Hi ). The inequality min(as , bs ) ≤ ds holds because no point of σ is inside the
+open own window.
+   The next lemma says that cancellation has a cost slightly larger than the negative own-group
+weight.
+Lemma 5.1 (Reciprocal gain). For every M ≥ 1 there is ηM > 0, depending only on M , such
+that for any vectors ξi in a common Hilbert space,
+                      X                                                    X
+(5.2)                        (wi (s) + ei (s))∥ξi ∥2 ≥ (τs + ηM 1{ds ≤M } )∥          ξi ∥ 2 .
+                      i̸=k                                                     i̸=k
+Here 1{ds ≤M } is one if ds ≤ M and zero otherwise.
+                                                       Lean: lean/Proof/CanonicalQuantCancellation.lean
+
+   The scalar reciprocal loss is in Proof/UniformWindowBudget.lean; the named file applies
+it to the canonical spectral groups and proves the displayed vector inequality.
+Proof. For i ̸= k, direct integration gives
+                             Z ri
+                                    dx           ri − li            1
+                                         2
+                                           =                    =        .
+                              li (x − s)     (s − li )(s − ri )   wi (s)
+For instance, the window [4, 8] and s = 1 give 1/3 − 1/7 = 4/21 = 1/wi (s). Since the windows
+have disjoint interiors and avoid (lk , rk ),
+                         X         1            X 1         1         1    1
+(5.3)             Ss :=                       ≤         ≤        +        = .
+                             w (s) + ei (s) i̸=k wi (s)
+                         i̸=k i
+                                                          s − lk   rk − s  τs
+12       A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+Weighted Cauchy–Schwarz gives ∥                             2                          2
+                                                   i̸=k ξi ∥ ≤ Ss  i̸=k (wi + ei )∥ξi ∥ . For completeness, with
+                                                 P                P
+
+vi = wi + ei > 0,
+                                                               1/2         1/2
+                          X               X               X           X
+                      ∥          ξi ∥ ≤          ∥ξi ∥ ≤  1/vi   vi ∥ξi ∥2  .
+                          i̸=k            i̸=k           i̸=k            i̸=k
+This proves the assertion without the gain, including the empty-sum case.
+   Suppose now ds ≤ M . Use the nearer end of the own window, reflecting the line if needed so
+that it is the right end. Set t = rk − s ∈ [1, M ]. We find a fixed positive loss from the right-hand
+integral in (5.3). If the first window on the right is absent or starts at distance at least t + 1
+from s, the missing interval contributes a loss at least 1/t − 1/(t + 1) ≥ 1/M − 1/(M + 1).
+   Otherwise its near end is at distance less than M + 1. If that window√has ei (s) = 1/225,
+keep this improved term. If ei (s) = 0, its length 2Hi = Li +√    1 is less than 6 + 1 < 4, because
+s is external to it and the definition of ei then forces Li < 6. Its length is also at least two,
+and its far end is at distance less than M + 5. If no next window follows within one unit, the
+ensuing missing interval costs at least 1/(M + 5) − 1/(M + 6). Otherwise the next window
+begins at distance u ≤ M + 6 from s. It also has u ≥ 3: the first near end is at least one away
+and the first window has length at least two. For this next window, |s − ci | = Hi + u ≥ hi + 4,
+so ei (s) = 1/225.
+   In either improved-term case the near end has distance u ≤ M + 6 and Hi ≥ 1, so
+                      wi (s) = u + u2 /(2Hi ) ≤ D := M + 6 + (M + 6)2 /2.
+Its reciprocal drops by
+                    1      1                 1                1
+                       −          =                    ≥             .
+                    wi wi + 1/225   225wi (wi + 1/225)   225D(D + 1)
+The first missing-interval loss also exceeds 1/[(M + 5)(M + 6)], since 1/[M (M + 1)] ≥ 1/[(M +
+5)(M + 6)]. More generally, a unit gap beginning at distance u contributes 1/u − 1/(u + 1) =
+1/[u(u + 1)], a decreasing function of u > 0. This justifies using the farthest allowed gap in
+each lower bound above. All cases therefore give Ss ≤ 1/τs − κM , where
+                                        1         1           1
+                                                                    
+                        κM = min            −         ,                > 0.
+                                      M + 5 M + 6 225D(D + 1)
+If Ss > 0, its reciprocal is at least
+                                   τs
+                                          ≥ τs + κM τs2 ≥ τs + κM /4.
+                               1 − κM τs
+The denominator is positive because Ss > 0; the middle inequality is 1/(1 − x) ≥ 1 + x for
+0 ≤ x < 1. If Ss = 0 there are no other windows and the conclusion is immediate. Thus
+ηM = κM /4 works.                                                                           □
+  We apply this cost at each old spectral point and collect the budget supplied by the one-group
+bound.
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                                     13
+
+Lemma 5.2 (Cancellation budget). Set ξs = Es yk(s) and
+                                    X                               X
+                            Z=            τs ∥ξs ∥2 ,      Y =            τs ∥Es y∥2 .
+                                    s∈Σ                             s∈Σ
+Then Z ≥ 1/12 and, for every M ≥ 1,
+                                          X                       √
+(5.4)                               ηM           ∥Es y − ξs ∥2 ≤ 2 ZY .
+                                         ds ≤M
+                                                                   Lean: lean/Proof/CanonicalDistribution.lean
+
+   For example, y = 0 would give Y = 0. Taking M larger than all the finitely many ds would
+then force every ξs = 0, contradicting Z ≥ 1/12. This already excludes complete cancellation
+in each fixed dimension; the next section makes the exclusion uniform. The named file derives
+both the positive mass and the full quantitative penalty from the matrix hypotheses.
+Proof. Sum (4.1) over groups. Own-group terms have ek (s) = 0 and wk (s) = −τs , so
+                                      X X
+                              Z≥                   (wi (s) + ei (s))∥Es yi ∥2 .
+                                         s i̸=k(s)
+
+Since wi (s) ≥ 1 for i ̸= k and τs ≥ 1/2, the total squared mass of the other-group terms is at
+most Z, and the own-group mass is at most 2Z. By orthogonality of the old spectral projections
+and of the zi ,
+                                           X                   X
+(5.5)                             3Z ≥           ∥yi ∥2 ≥ 41        ∥zi ∥2 = 14 .
+                                             i                 i
+Apply Lemma 5.1 to Es yi , whose sum over i ̸= k is Es y − ξs . It follows that the left side of
+(5.4) is at most
+                             X                                     X
+                        Z−          τs ∥Es y − ξs ∥2 = 2ℜ               τs ⟨ξs , Es y⟩ − Y
+                              s                                     s
+                                                           √          √
+                                                        ≤ 2 ZY − Y ≤ 2 ZY .
+The first inequality is Cauchy–Schwarz in the direct sum with weights τs .                                    □
+
+                            6. A uniform bound for matrices
+   Excluding exact cancellation is not enough: the dimension may grow while the angle tends
+to π/2. We choose a worst vector and show that its mass cannot escape to spectral points far
+from the other old set.
+   Assume both old spectral sets are nonempty and ran F ̸= 0. Choose    p       a unit z ∈ ran F
+                                                                              2
+minimizing ρ = ∥(I − P )z∥, and put y = (I − P )z, q = ∥P z∥ = 1 − ρ . For instance in
+the two-by-two example ρ is the overlap of the upper √     new eigenvector with the old second
+coordinate. It suffices to handle ρ ≤ 1/2; then q ≥ 3/2. The Rayleigh quotient of F (I − P )F
+on ran F is ⟨z, F (I − P )F z⟩ = ∥(I − P )z∥2 for unit z. The finite-dimensional spectral theorem
+therefore makes a minimizer a lowest eigenvector, giving
+(6.1)         F (I − P )z = ρ2 z,     F P z = q 2 z,       (I − P )Qy = q 2 y,           ∥Qy∥ = qρ.
+For the third identity use Qy = y − ρ2 z; then apply I − P . Also ∥Qy∥2 = ⟨y, Qy⟩ = q 2 ρ2 . All
+these formulas hold when ρ = 0.
+                                                                        Lean: lean/Proof/ProjectionSingular.lean
+  The next estimate controls overlaps of spectral sets separated on the real line, even when
+they interlace.
+14           A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+Lemma 6.1 (Separated spectral supports). There is an absolute C0 ≥ 1 such that for matrices
+A, B = A + V and sets I, J at distance at least l > 0,
+(6.2)                                      ∥EA (I)EB (J)∥ ≤ C0 ∥V ∥/l.
+The same bound holds for the product in the reversed order.
+                                                                        Lean: lean/Proof/FourierSeparation.lean
+
+   Lean uses the Fourier convention e−2πitξ and rescales the unitary flows by 2π, absorbing this
+factor into the absolute constant C0 .
+Proof. Choose once and for all a smooth function ψ vanishing for |u| ≥ 1, with ψ(0) = 1. For
+example, use ψ(u) = exp(1 − 1/(1 − u2 )) for |u| < 1, and zero elsewhere. Let
+                                             1
+                                                Z
+                                   k(t) =          ψ(u)eitu du.
+                                            2π R
+The bump is smooth at ±1: each derivative is a polynomial in u and (1 − u2 )−1 times the
+exponential. In fact, with z = (1 − u2 )−1 , differentiating P (u, z)ψ(u) gives
+                                       [∂u P + 2uz 2 ∂z P − 2uz 2 P ]ψ(u),
+another expression of the same form. Since |u| ≤ 1 and x−m e−1/x → 0 as x ↓ 0, every derivative
+tends to zero at both ends, as required for the extension by zero. Three integrations by parts,
+with zero boundary terms, give
+                           ∥ψ ′′′ ∥L1                       ∥ψ∥L1
+                  |k(t)| ≤         3
+                                      (|t| ≥ 1),   |k(t)| ≤         (|t| ≤ 1).
+                            2π|t|                            2π
+Thus both k and tk are integrable. We verify the required Fourier identity directly. For ε > 0,
+Fubini’s theorem and the Gaussian integral give
+                                                                              2
+                                                                    e−(u−ξ) /(4ε)
+                            Z                                 Z
+                                          −itξ −εt2
+                                  k(t)e         e       dt =   ψ(u)    √          du.
+                              R                              R           4πε
+                                            2
+For completeness, G(a) = e−εt eiat dt satisfies G′ (a) = −aG(a)/(2ε): differentiation is
+                                   R
+                     2                                       2
+dominated by |t|e−εt , and integration by parts gives te−εt eiat dt = iaG(a)/(2ε). The base
+                                                      R
+
+value follows by squaring the positive Gaussian integral and using polar coordinates,
+                                   Z                                  Z ∞
+                                                    2   2                         2
+                        G(0)2 =           e−ε(x +y ) dx dy = 2π             re−εr dr = π/ε.
+                                    R2                                 0
+                               2
+                         π/εe−a /(4ε) , the identity used above. The Gaussian density on the right
+                       p
+Therefore G(a) =
+has integral one and its mass outside any fixed neighborhood of ξ tends to zero, by rescaling
+          √                                                                     2
+u − ξ = 2 ε r. Explicitly its mass outside |u − ξ| < η is π −1/2 |r|≥η/(2√ε) e−r dr → 0. Uniform
+                                                                R
+
+continuity of ψ Rtherefore makes the right side tend to ψ(ξ). RDominated convergence by |k| on
+the left proves k(t)e−itξ dt = ψ(ξ); at ξ = 0 this also gives k = 1.
+   Put X = EA (I)EB (J) and T (t) = e−itA/l XeitB/l . In the finite spectral expansion, every
+term of T has frequency (a − b)/l with |a − b|/l ≥ 1. Explicitly,
+                                                              e−it(a−b)/l EA ({a})EB ({b}).
+                                       X                X
+                        T (t) =
+                                  a∈spec A∩I b∈spec B∩J
+        R
+Thus        k(t)T (t) dt = 0, because ψ vanishes at all these frequencies. Moreover
+               AX − XB = −EA (I)V EB (J),                   T ′ (t) = (−i/l)e−itA/l (AX − XB)eitB/l ,
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                                                15
+
+so ∥T (t) − X∥ ≤ |t|∥V ∥/l. Subtracting the zero average from X gives
+                                       Z                                       Z                     
+                       ∥X∥ = ∥             k(t)(X − T (t)) dt∥ ≤                       |tk(t)| dt ∥V ∥/l.
+               R
+Take C0 = 1 + |tk(t)| dt. Adjointing gives the reversed product.                                                         □
+  We now apply separation twice: to the minimizing vector and to its individual group pieces.
+Lemma 6.2 (Uniform tails and moments). With ds = dist(s, σ) and ξs as above, for t ≥ 1,
+                                          1/2                                               1/2
+                       X                                                       X
+(6.3)                         ∥Es y∥2               ≤ 4C0 ρ/t,                      ∥ξs ∥2            ≤ 6C0 /t.
+                       ds ≥t                                                   ds ≥t
+Consequently, for M ≥ 1,
+                                                                                 X
+(6.4)           Y ≤ (1 + 16C02 )ρ2 ,                  Z ≤ 1 + 36C02 ,                       τs ∥ξs ∥2 ≤ 72C02 /M.
+                                                                                ds >M
+                                                                                Lean: lean/Proof/SpectralTailMoments.lean
+
+  The two tail estimates are proved in Proof/UniformTails.lean; the named file supplies
+their own-row interpretation and all three moment bounds.
+Proof. Let Tt = {s : dist(s, σ) ≥ t}. The distance function is 1-Lipschitz: | dist(s, σ) −
+dist(r, σ)| ≤ |s − r| by the triangle inequality. Since EA (Tt ) commutes with I − P , (6.1) gives
+EA (Tt )y = q −2 (I − P )EA (Tt )Qy. The support of Q is within δ of σ, so Lemma 6.1 gives
+                                                  C0
+                              ∥EA (Tt )y∥ ≤ q −2     ∥Qy∥ ≤ 4C0 ρ/t.
+                                                 t−δ
+                                                √
+We used ∥V ∥ < 1, t − δ ≥ t/2, and q −1 ≤ 2/ 3 < 2. Similarly EB (Tt/2 )z = q −2 F EB (Tt/2 )P z,
+and the support of P in σ gives
+                                  ∥EB (Tt/2 )z∥ ≤ q −2 (2C0 /t)∥P z∥ ≤ 4C0 /t.
+Here F commutes with EB (Tt/2 ), so it can be discarded from the norm bound.
+  Split each zi into EB (Tt/2 )zi and its complement. The first pieces are orthogonal across
+groups, with squared norms summing to at most (4C0 /t)2 . Applying        the old projection need
+not preserve that orthogonality; we only use its contraction bound i ∥EA (Tt )EB (Tt/2 )zi ∥2 ≤
+                                                                        P
+                   2
+  i ∥EB (Tt/2 )zi ∥ . The second pieces have B-spectral support where the distance to σ is less
+P
+
+than t/2, at distance at least t/2 from Tt by the Lipschitz inequality. Lemma 6.1 bounds EA (Tt )
+on each second piece by 2C0 /t. The triangle inequality in the direct sum over groups now gives
+                                               !1/2                                                   !1/2
+                   X                                                                   X
+                                           2                                                      2
+                       ∥EA (Tt )zi ∥                  ≤ 4C0 /t + (2C0 /t)                    ∥zi ∥           = 6C0 /t.
+                   i                                                                    i
+For each s, ξs = Es zk(s) is one of these old spectral components, so its squared tail is bounded
+by that sum. This proves (6.3). Explicitly, if Σi is the old group indexed by i, then
+                               X                      X X
+                                   ∥ξs ∥2 =                        ∥Es zi ∥2
+                               ds ≥t                   i s∈Σi
+                                                         ds ≥t
+                                                      XX                        X
+                                                 ≤             ∥Es zi ∥2 =             ∥EA (Tt )zi ∥2 .
+                                                       i   s∈Σ                    i
+                                                           ds ≥t
+
+The last equality uses old spectral orthogonality and Tt ∩ σ = ∅ for t ≥ 1.
+16         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+     For nonnegative masses ms at distances ds ≥ 1, the elementary layer identity is
+                                 X                   X           Z ∞ X
+                                         ds ms =          ms +                ms dt.
+                                     s                s           1   ds >t
+
+It follows by writing ds = 1 + 1ds dt and interchanging a finite sum and integral. The two total
+                                     R
+
+masses are Rs ∥Es y∥2 = ρ2 and s ∥ξs ∥2 ≤ i ∥yi ∥2 ≤ i ∥zi ∥2 = 1. Use τs ≤ ds , these mass
+             P                    P           P          P
+
+bounds, and 1∞ t−2 dt = 1 to obtain the first two bounds in (6.4). For the restricted moment,
+              X                          X                Z ∞ X
+                     ds ∥ξs ∥2 = M           ∥ξs ∥2 +              ∥ξs ∥2 dt ≤ 36C02 /M + 36C02 /M.
+             ds >M                   ds >M                M d >t
+                                                             s
+
+This proves the third bound.                                                                                      □
+                                                                                                         √
+   All constants are now independent of the dimension and of how close v is to                               3/2. We
+assemble them to obtain a fixed positive overlap.
+Proposition 6.3 (The uniform matrix bound). Theorem 1.1 holds for matrices    p with spectral
+separation at least one and window radius 1/2. One permissible constant is θ = 1 − γ 2 , where
+                                                            q
+                            M = 1728C02 ,            D∗ =    (1 + 16C02 )(1 + 36C02 ),
+(6.5)                                      1
+                                                 
+                                                   ηM
+                                                                              
+                                 γ = min       ,     √                            > 0.
+                                         2 24M   192M D∗
+                                                                                   Lean: lean/Proof/UniformMain.lean
+
+Proof. The last term of (6.4) is at most 1/24. Since Z ≥ 1/12, at least 1/24 of its weighted
+mass lies at ds ≤ M . There τs ≤ M , giving
+                                              X
+                                                     ∥ξs ∥2 ≥ 1/(24M ).
+                                             ds ≤M
+                                                                           √
+The vector with components Es y on this set has norm at most ρ. If ρ ≤ 1/(2 24M ), the
+reverse triangle inequality yields
+                                          X
+                                                 ∥Es y − ξs ∥2 ≥ 1/(96M ).
+                                         ds ≤M
+
+Insert this in (5.4) and use the first two moment bounds:
+                                                √
+                                  ηM /(96M ) ≤ 2 ZY ≤ 2D∗ ρ.
+If that assumption on ρ fails, ρ already exceeds the first term in (6.5). The initially omitted
+case ρ > 1/2 also exceeds it, since M ≥ 1728. Thus every unit vector in ran F has (I − P )
+component of norm at least γ. Here the conclusion for the chosen minimizing
+                                                                       p      vector applies to
+every other unit vector by minimality. By Pythagoras, ∥P (I − Q)∥ ≤ 1 − γ 2 = θ.
+   Exchange σ and Σ and repeat. Lemma 2.1 makes the two new projections complementary,
+so ∥(I − P )Q∥ ≤ θ too. For completeness write T = P (I − Q), S = (I − P )Q. Their ranges are
+orthogonal and their initial spaces lie in the orthogonal spaces ran(I − Q) and ran Q. Hence
+for every x,
+           ∥(P − Q)x∥2 = ∥T x∥2 + ∥Sx∥2 ≤ max(∥T ∥2 , ∥S∥2 )(∥(I − Q)x∥2 + ∥Qx∥2 ).
+Restriction to each initial space gives the reverse inequality, proving the identity stated in
+Section 1 and the desired bound. If an old block is empty, V = 0; if ran F = 0, its directed
+term vanishes. These cases are covered directly or by the exchanged argument.               □
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                        17
+
+Remark 6.4 (What the estimate gives). The threshold enters the proof in the group localization
+and in v 2 ≤ 3/4 in the paired block estimates. The strict kernel gain then yields one absolute
+angle bound throughout the open range. The constants in (6.5) are deliberately conservative:
+they prove a positive margin, but do not determine the best θ, give an asymptotically sharp
+small-v estimate, or show that 1/2, the limiting distance in the two-by-two example, is the
+worst possible distance.
+
+                           7. Arbitrary self-adjoint operators
+  We preserve both old spectral labels and use one continuous selector for all approximations.
+Finite sets of test vectors replace a countable dense sequence, so separability of the Hilbert
+space is unnecessary.
+Proposition 7.1 (Passage to operators). The conclusion of Proposition 6.3 holds for a possibly
+unbounded self-adjoint A on any complex Hilbert space.
+                                                              Lean: lean/Proof/OperatorUniform.lean
+                                        √                   √
+Proof. Keep gap one and ∥V ∥ ≤ v < 3/2, with δ = ( 1 + 4v 2 − 1)/2 < 1/2. The bounded
+perturbation B = A + V is self-adjoint on Dom A. Indeed x ∈ Dom((A + V )∗ ) exactly when
+u 7→ ⟨x, (A + V )u⟩ is bounded on Dom A in the Hilbert norm. Subtracting the bounded
+functional ⟨V ∗ x, u⟩ gives precisely x ∈ Dom A∗ , and the representing vector is A∗ x + V ∗ x. Thus
+(A + V )∗ = A∗ + V ∗ = A + V , on the original domain.
+   Step 1: finite approximations with old labels. Choose s0 ∈ σ and t0 ∈ Σ. Each old set, being
+a subset of R, has a countable dense sequence; this does not require a separable Hilbert space.
+Let Dσ,n consist of s0 and the first n points of that sequence, and define DΣ,n similarly. For
+s ∈ σ, choose an (s) to be a nearest point of Dσ,n . For s ∈  / σ, choose a nearest point of DΣ,n ;
+break ties by a fixed index rule. Finite comparisons of continuous distance functions make
+each choice Borel measurable. Each an has finite range, preserves the two labels on σ ∪ Σ, and
+a−1
+  n (σ) = σ. Density gives an (s) → s on that union, while inclusion of the fixed representatives
+gives
+               |an (s) − s| ≤ |s − s0 | (s ∈ σ),     |an (s) − s| ≤ |s − t0 | (s ∈ Σ).
+If R = max(|s0 |, |t0 |), the squared error is bounded there by 2|s|2 + 2R2 . Set An = an (A),
+a bounded self-adjoint finite-spectrum operator. Its spectral measure is the pushforward
+EAn (H) = EA (a−1  n (H)), so EAn (σ) = P . For x ∈ Dom A, the spectral theorem gives
+                                         Z
+                       ∥(An − A)x∥2 =        |an (s) − s|2 ⟨x, EA (ds)x⟩ −→ 0.
+Indeed the scalar measure is finite and has finite second moment, so the displayed error bound
+gives dominated convergence. The construction in Lean uses SimpleFunc.approxOn, which
+supplies this nearest-point construction.
+                                                        Lean: lean/Proof/OperatorApproximation.lean
+   Step 2: finite reducing compressions. Use the directed set of pairs ι = (n, F ), where n ∈ N
+and F is a finite subset of H, ordered by increasing n and inclusion of F . Let Rι project onto the
+span of all vectors EA (a−1
+                          n ({a}))x, with a ∈ ran an and x ∈ F . This span is finite-dimensional,
+reduces An and P , and contains F because the finitely many piece projections sum to I. The
+reduction follows directly: each generator is an An eigenvector in one old labelled subspace; self-
+adjointness also makes the orthogonal complement invariant. Consequently Rι x = x eventually
+for every fixed x. Set Bι = An + Rι V Rι . Compression preserves the two zero diagonal blocks
+and has norm at most v. Once F contains x and V x, it even gives Rι V Rι x = V x exactly.
+   Put Sn = (ran an ) ∩ σ and Tn = (ran an ) ∩ Σ. Both are nonempty finite sets at distance at
+least one; EAn (Sn ) = P . On ran Rι the matrix bound and localization apply. If one old label is
+18        A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+absent from that block, its off-diagonal perturbation is zero and the projection difference is zero.
+Otherwise apply the matrix result to its actual two old spectral parts. A new eigenvalue near
+an old Sn value lies in O1/2 (Sn ); one near Tn has distance at least 1 − δ > 1/2 from Sn and lies
+outside. Thus the finite cover Sn , Tn makes the same selection even if it includes unused old
+points. On ker Rι the perturbation is zero, so the finite-window projection equals P there. The
+full norm of the projection difference is bounded by the same finite-block norm: for an operator
+L vanishing on the complement, Lx = LRι x and ∥Rι x∥ ≤ ∥x∥. We have therefore proved
+(7.1)                         Qι = EBι (O1/2 (Sn )),          ∥P − Qι ∥ ≤ θ.
+All reductions concern bounded An ; no preservation√ of Dom A by Rι is used. For an arbitrary2
+positive gap, the common
+                       √  physical radius is ρ = (  d2 + 4v 2 − d)/2; it satisfies ρ(d + ρ) = v
+and ρ < d/2 when v < 3d/2. The compressed norms only decrease, so the same radius works
+on every block.
+                                                          Lean: lean/Proof/OperatorCompressionBound.lean
+  Step 3: continuous functional calculus along the net. For x ∈ Dom A = Dom B, the preceding
+exactness gives Bι x → Bx. For either sign,
+                       (Bι ± i)−1 (B ± i)x − x = (Bι ± i)−1 (B − Bι )x −→ 0.
+Both inverses have norm at most one and (B ± i) Dom A = H, so the resolvents converge
+strongly everywhere. Products converge strongly when the left factors have a common norm
+bound:
+                       ∥Sι Tι x − ST x∥ ≤ ∥Sι ∥∥(Tι − T )x∥ + ∥(Sι − S)T x∥.
+   We need uniform approximation by the algebra generated by 1, (s + i)−1 , (s − i)−1 on the
+one-point compactification R ∪ {∞}. Here is the elementary circle argument for this particular
+algebra. The map z(s) = (s − i)/(s + i) = 1 − 2i/(s + i) is a continuous bijection from this
+compactification to the unit circle, with z(∞) = 1. Its inverse is continuous by compactness.
+For real s, |z(s)| = 1 and z(s) − 1 = −2i/(s + i) → 0 as |s| → ∞. For |z| = 1, z ̸= 1, the
+inverse is s = i(1 + z)/(1 − z); at z = eiθ it is − cot(θ/2), which is real. This verifies the claimed
+bijection, including the point at infinity. Also z(s) = 1 + 2i/(s − i). Thus a continuous function
+on the compactification corresponds to a continuous 2π-periodic function g(θ). For integers
+n ≥ 1 set
+                              2
+                 1 n−1
+                                                                                Z π
+                   X                  X                                     1
+        Φn (u) =       eiju       =       (1 − |j|/n)eiju ,     gn (θ) =              g(θ − u)Φn (u) du.
+                 n j=0                |j|<n
+                                                                           2π    −π
+
+To obtain the first expansion, multiply the two finite geometric sums: for each |j| < n there are
+n − |j| pairs of indices with difference j. Substituting v = θ − u in each term gives the finite
+expansion
+                                                               1 π
+                                                                 Z
+                                                                     g(v)e−ijv dv.
+                          X
+                                               ijθ
+                gn (θ) =      (1 − |j|/n)g (j)e ,
+                                         b            g (j) =
+                                                      b
+                         |j|<n
+                                                              2π  −π
+
+The changed integral has length 2π; periodicity of g(v)e−ijv permits using [−π, π] again. Thus gn
+is a trigonometric polynomial. Also Φn ≥ 0 and its average is one, since only the constant term
+has nonzero integral. For ε ≤ |u| ≤ π, the finite geometric sum gives Φn (u) ≤ 1/[n sin2 (ε/2)].
+Indeed | n−1     iju | = |(1 − einu )/(1 − eiu )| ≤ 1/| sin(u/2)|. If ω (ε) = sup
+                                                                                  |u|≤ε,θ |g(θ − u) − g(θ)|,
+          P
+           j=0 e                                                       g
+then splitting the integral at |u| = ε gives
+                                                                2∥g∥∞
+                                      ∥gn − g∥∞ ≤ ωg (ε) +                 .
+                                                              n sin2 (ε/2)
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                         19
+
+Uniform continuity makes the first term tend to zero with ε; for fixed ε the second tends to
+zero with n. The trigonometric polynomials are polynomials in z and z, so their pullbacks
+belong to the resolvent algebra. This proves the needed uniform density without an additional
+approximation theorem. Uniform approximation and the spectral norm bound ∥f (T )∥ ≤ ∥f ∥∞
+show that f (Bι ) → f (B) strongly for every continuous f vanishing at infinity. For a precise
+estimate, choose a single algebra element p with ∥f − p∥∞ < ε. Then
+                       ∥(f (Bι ) − f (B))x∥ ≤ 2ε∥x∥ + ∥(p(Bι ) − p(B))x∥.
+Let ι → ∞ first, then ε ↓ 0. The same convergence holds for every bounded continuous f , even
+when it has no limit at infinity. For j ≥ 0, use the continuous cutoffs
+                                                             !j+1
+                                                      s2
+                                    ηj (s) = 1 −                    .
+                                                    1 + s2
+They satisfy 0 ≤ ηj ≤ 1, vanish at infinity, and tend pointwise to one. If M = ∥f ∥∞ , then f ηj
+vanishes at infinity too, since |f ηj | ≤ M ηj . For fixed j, the preceding calculus convergence
+applies to ηj and f ηj . Writing f (T ) = (f ηj )(T ) + f (T )(I − ηj (T )) gives
+                ∥(f (Bι ) − f (B))x∥ ≤ ∥((f ηj )(Bι ) − (f ηj )(B))x∥
+                                       + M ∥(I − ηj (Bι ))x∥ + M ∥(I − ηj (B))x∥.
+The first term tends to zero; the middle remainder vector converges strongly to the last one.
+Thus the upper limit is at most 2M ∥(I − ηj (B))x∥. This tends to zero as j → ∞ by dominated
+convergence for the fixed spectral measure of B. This argument uses no countable dense set in
+H and works for the directed net. Lean obtains the scalar uniform density by Stone–Weierstrass
+on the one-point compactification, with the same resolvent algebra; the displayed estimates
+then give the same operator convergence.
+                                                       Lean: lean/Proof/OperatorBoundedCalculus.lean
+   Step 4: identify the full-set window by scalar idempotence. Choose the continuous function
+g(s) of r = dist(s, σ) which is one for r ≤ δ, linear from one to zero on [δ, 1 − δ], and zero for
+r ≥ 1 − δ. On the perturbed finite block, localization gives g(Bι ) = Qι : near Sn it is one, while
+near Tn its distance from the full σ is at least 1 − δ. On the complementary old pieces the
+same assertion follows by evaluating at their unchanged old eigenvalues. Thus this equality
+holds on the whole space, although the selector uses full σ and Qι uses finite Sn . The bounded
+continuous calculus gives Qι → G = g(B) strongly. Since ∥Qι ∥ ≤ 1 and Q2ι = Qι , the product
+estimate gives G2 = G. Multiplicativity of the spectral integral yields (g 2 − g)(B) = 0. For
+every vector x, its norm-square identity gives
+                                              Z
+                             2            2
+                     0 = ∥(g − g)(B)x∥ =           |g(s)2 − g(s)|2 ⟨x, EB (ds)x⟩.
+
+Consequently g(s) ∈ {0, 1} almost everywhere for this scalar measure. The strict affine transition
+has value one only where dist(s, σ) ≤ δ < 1/2, and value zero only where dist(s, σ) ≥ 1−δ > 1/2.
+At every such point it therefore equals 1O1/2 (σ) (s). Equality of the integrals on each vector
+proves G = EB (O1/2 (σ)) = Q. No common null set over all vectors, or separate limiting
+spectrum-containment assertion, is required. Passing to the limit in ∥(P − Qι )x∥ ≤ θ∥x∥ proves
+the operator bound. Scaling by d gives Theorem 1.1; the constant was chosen in the matrix
+theorem before any Hilbert space or approximation. Uniqueness of the spectral measure on
+Borel sets makes the conclusion valid for every representing pair.
+                                                        Lean: lean/Proof/OperatorSelectorLimits.lean
+                                                                                                  □
+20         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+
+                           8. The limiting projection at equality
+   The first example shows why the open-window projection itself need not satisfy the bound
+at equality. There is nevertheless a natural projection that does.
+                                            √
+Theorem 8.1 (Endpoint limit). If ∥V ∥ = 3d/2, the strong limit
+                                    Q∗ = s−lim EA+tV (Od/2 (σ))
+                                           t↑1
+exists, reduces A + V , and satisfies
+                   ∥P − Q∗ ∥ ≤ θ,       Q ≤ Q∗ ≤ EA+V ({s : dist(s, σ) ≤ d/2}).
+                                                                       √
+                        diag(0, 1), the lower endpoint eigenvector is ( 3/2, −1/2). Its projection
+     In theexample A = 
+                  √
+             3/4 − 3/4
+is Q∗ =      √
+            − 3/4 1/4
+                          , so ∥P − Q∗ ∥ = 1/2, whereas Q = 0.
+
+Proof. Normalize d = 1, write Bt = A + tV , B = B1 , O = O1/2 (σ) and D = {s : dist(s, σ) =
+1/2}. The set D is countable. Indeed the open complement of σ has countably many interval
+components (each contains a distinct rational), and the distance on each is the distance to its
+nearer finite endpoint. There are at most two points of D in each component. For example
+σ = {0} gives D = {−1/2, 1/2}.
+  Step 1: vectors with no boundary mass. The resolvent identity gives norm resolvent conver-
+gence Bt → B:
+                      (Bt − i)−1 − (B − i)−1 = (Bt − i)−1 (B − Bt )(B − i)−1 ,
+whose norm is at most (1 − t)∥V ∥. The continuous-calculus argument of Section 7 applies.
+Choose continuous ramps 0 ≤ f− ≤ 1O ≤ f+ ≤ 1 that agree with 1O where | dist(s, σ)−1/2| ≥ ε.
+Explicitly, with r = dist(s, σ), the lower ramp is one for r ≤ 1/2 − ε, linear down to zero at
+r = 1/2, and zero thereafter. The upper ramp is one for r ≤ 1/2, linear down to zero at 1/2 + ε,
+and zero thereafter. The scalar inequality (1O − f− )2 ≤ f+ − f− gives
+                            ∥(Qt − f− (Bt ))x∥2 ≤ ⟨x, (f+ − f− )(Bt )x⟩.
+For fixed ε the right side converges to its value for B. If EB (D)x = 0, that value tends to
+zero as ε ↓ 0 by dominated convergence. The same estimate for B shows that f− (B)x → Qx.
+Together with f− (Bt )x → f− (B)x this proves Qt x → Qx on ker EB (D). More explicitly, at
+fixed 0 < ε < 1/2 the triangle inequality gives
+                 lim sup∥(Qt − Q)x∥ ≤ ⟨x, (f+ − f− )(B)x⟩1/2 + ∥(f− (B) − Q)x∥.
+                   t↑1
+
+Both terms tend to zero with ε when EB (D)x = 0; the order of limits is t first, then ε.
+   Step 2: a boundary eigenvector forces two-dimensional pairs. Since D is countable, its spectral
+subspace is the orthogonal sum of the eigenspaces at its points. Fix λ ∈ D and B(x, y) = λ(x, y)
+in the old blocks. Both old sets are at distance at least 1/2 from λ: the triangle inequality and
+the unit gap give this for Σ once it is known for σ. Indeed a nearest point a ∈ σ exists, since a
+minimizing sequence is bounded and σ is closed. It satisfies |λ − a| = 1/2, and every s ∈ Σ
+obeys |s − λ| ≥ |s − a| − |a − λ| ≥ 1/2. Thus
+                y = −(A1 − λ)−1 C ∗ x,   Sx = 0,    S = A0 − λ − C(A1 − λ)−1 C ∗ .
+The inverse has norm at most two and maps into Dom A1 : on its spectral support, |s|/|s − λ| ≤
+1 + 2|λ|. The operator S is self-adjoint on Dom A0 because its inverse term is bounded self-
+adjoint, and x ∈ Dom A0 . Decompose x = x+ + x− by the upper and lower spectral subspaces
+         A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                      21
+
+of A0 − λ; both preserve its domain. Indeed, for the scalar spectral measure µx of A0 ,
+                                Z                      Z
+                                        s2 dµx (s) ≤       s2 dµx (s) < ∞,
+                                {s>λ}                  R
+and the same holds for s < λ. Thus x+ , x− and x+ − x− all belong to Dom A0 .
+   Let a+ , e+ be the distances to the nearest upper points of σ, Σ, when present. They are
+at least 1/2, and |a+ − e+ | ≥ 1. Writing r = min(a+ , e+ ) gives a+ e+ ≥ r(r + 1) ≥ 3/4, with
+equality only for {a+ , e+ } = {1/2, 3/2}. As in the resolvent test,
+                            ⟨x+ , Sx+ ⟩ ≥ (a+ − (3/4)/e+ )∥x+ ∥2 ≥ 0.
+If there is no upper Σ point, omit the fraction; if no upper σ point, x+ = 0. The analogous
+lower-side bound is −⟨x− , Sx− ⟩ ≥ 0. Taking ℜ⟨x+ − x− , Sx⟩ = 0 cancels the cross terms as
+before, so both nonnegative forms vanish.
+   If x+ ̸= 0, equality forces both upper points to exist and {a+ , e+ } = {1/2, 3/2}. An absent
+upper Σ part would make the upper form strictly positive. Otherwise its zero value gives
+a+ − (3/4)/e+ ≤ 0 after division by ∥x+ ∥2 . Hence a+ e+ ≤ 3/4, and the opposite inequality
+just proved forces equality. More explicitly all the inequalities in
+                                                                      ∥C ∗ x+ ∥2   3∥x+ ∥2
+       a+ ∥x+ ∥2 ≤ ⟨x+ , (A0 − λ)x+ ⟩ = ⟨C ∗ x+ , (A1 − λ)−1 C ∗ x+ ⟩ ≤          ≤
+                                                                         e+          4e+
+are equalities, since their first and last terms agree. The spectral theorem then gives
+            A0 x+ = (λ + a+ )x+ ,   A1 C ∗ x+ = (λ + e+ )C ∗ x+ ,       CC ∗ x+ = (3/4)x+ .
+For the middle conclusion the inverse function 1/(s − λ) has maximum 1/e+ only at s = λ + e+ ;
+all other spectral mass must vanish in an equality case. In detail the integrals of s − λ − a+ on
+the upper A0 support and of 1/e+ − 1/(s − λ) on the A1 support of C ∗ x+ are nonnegative and
+zero. Their zero sets are the two stated singletons, so both scalar spectral measures concentrate
+there. In particular C ∗ x+ ∈ Dom A1 , since concentration at a finite point gives a finite second
+moment. For the last conclusion use positivity of (3/4)I − CC ∗ and its zero quadratic form on
+x+ . More explicitly, set D = (3/4)I − CC ∗ ⪰ 0. The spectral theorem gives its positive square
+root, so 0 = ⟨x+ , Dx+ ⟩ = ∥D1/2 x+ ∥2 implies Dx+ = 0. These identities show that (x+ , 0) and
+(0, C ∗ x+ ) span a reducing two-dimensional subspace for A, V and every Bt . Indeed, put
+                                                                 √
+                       e = (x+ /∥x+ ∥, 0),     f = (0, C ∗ x+ /(( 3/2)∥x+ ∥)).
+                                                                      √                    √
+These are orthonormal old eigenvectors in Dom A, with V e = ( 3/2)f and V f = ( 3/2)e.
+Their finite span is invariant, and its orthogonal complement is invariant on the domain by
+self-adjointness. The finite-rank projection onto this span maps Dom A into the span, hence
+into Dom A. For w ∈ Dom A perpendicular to it, ⟨Aw, e⟩ = ⟨w, Ae⟩ = 0 and likewise for f .
+This verifies domain reduction, as well as the corresponding bounded assertion for V . Thus it
+reduces A and V . In this basis the block is
+                                                    √      !
+                                           λ√
+                                            + a+ t 3/2
+                                                             .
+                                           t 3/2 λ + e+
+Negating A, V, λ proves the identical assertion for x− . In original coordinates the reflected
+identities are
+                        {a− , e− } = {1/2, 3/2},           A0 x− = (λ − a− )x− ,
+                            ∗                   ∗
+                       A1 C x− = (λ − e− )C x− ,             CC ∗ x− = (3/4)x− .
+22       A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD
+           √
+With ν = 3/2 the normalized basis ee = (x− /∥x− ∥, 0) and fe = (0, C ∗ x− /(ν∥x− ∥)) gives the
+original-coordinate block
+                                        λ − a−
+                                                        
+                                                     tν
+                                                           .
+                                          tν     λ − e−
+In particular its contribution to y is +C ∗ x− /e− , with the opposite sign from the upper side.
+There are at most two such pairs for this vector, and they are orthogonal when both occur,
+because their old spectral supports lie on opposite sides of λ.
+   Step 3: convergence on each pair, then on the whole space. Each pair has old diagonal entries
+one apart. Write the ordered entries as u, u + 1. Its characteristic polynomial in ξ is
+                                            3t2              1 2 1 + 3t2
+                                                                 
+                      (u − ξ)(u + 1 − ξ) −      = ξ−u−            −           .
+                                             4               2           4
+                                            √                           √
+Thus the eigenvalues are ξ± (t) = u + 1/2 ± 1 + 3t2 /2. Their gap √  is    1 + 3t2 > 0 for 0 ≤ t ≤ 1;
+the lower moves below u and the upper above u + 1, each by ( 1 + 3t2 − 1)/2. For t < 1 this
+is less than 1/2. The branch starting at the σ entry is inside O. The branch from the Σ entry
+has distance at least one minus this shift from the full σ set, so lies outside O. Thus Qt selects
+exactly the branch starting at the σ entry, even in the presence of other old spectral points.
+Its projection is continuous up to t = 1: for eigenvalues λ− (t) < λ+ (t), the lower projection
+√ (λ+ (t)I − Bt )/(λ+ (t) − λ− (t)), and the upper one is its complement. The denominator is
+is
+   1 + 3t2 > 0. The equation for y shows that the original boundary eigenvector (x, y) is a
+sum of vectors in these pairs. Explicitly, let e− denote the positive distance of the lower A1
+eigenvalue from λ. Omitting a zero side, the decomposition is
+                           (x, y) = (x+ , −C ∗ x+ /e+ ) + (x− , C ∗ x− /e− ).
+The two signs follow from (A1 − λ)C ∗ x+ = e+ C ∗ x+ and (A1 − λ)C ∗ x− = −e− C ∗ x− . If x = 0,
+the inverse equation also forces y = 0. Thus Qt converges on every boundary eigenvector, then on
+their closed span: for a finite sum w approximating x, ∥Qt x − Qu x∥ ≤ 2∥x − w∥ + ∥Qt w − Qu w∥.
+This proves the strong Cauchy property and hence convergence there. Together with Step 1
+this proves strong convergence everywhere.
+   Call the limit Q∗ . Strong convergence preserves self-adjointness by taking inner products.
+Also Q2t x → Q2∗ x because ∥Qt ∥ ≤ 1, so Q2∗ = Q∗ . To see that it reduces B, pass to the
+limit in Qt (Bt − i)−1 = (Bt − i)−1 Qt , using norm resolvent convergence. The same holds
+at −i. If x = (B − i)−1 y ∈ Dom B, commutation gives Q∗ x = (B − i)−1 Q∗ y ∈ Dom B and
+BQ∗ x = Q∗ Bx. Thus the range and kernel of Q∗ reduce B. It agrees with Q on ker EB (D),
+and preserves EB (D)H because it reduces B. For the latter assertion directly, Bx = λx implies
+BQ∗ x = λQ∗ x, so Q∗ preserves each boundary eigenspace. Countability, boundedness and
+self-adjointness then give invariance of their closed span and its orthogonal complement. On
+D the open-window projection is zero and the closed-window projection is the identity. This
+proves the two projection inequalities in the statement. Equivalently, in this decomposition
+Q∗ = Q ⊕ R for a projection 0 ≤ R ≤ I on the boundary subspace. Finally ∥(P − Qt )x∥ ≤ θ∥x∥
+for t < 1 by Theorem 1.1; the strong limit gives the same bound for Q∗ . Rescale by d.         □
+
+                              9. Questions left by the bound
+  The estimates deliberately sacrifice numerical sharpness to keep a uniform positive margin.
+Two quantitative questions remain.
+Question 9.1. What is the smallest universal value of θ in Theorem 1.1? In particular, is the
+two-by-two limiting value 1/2 optimal over the whole open range?
+          A UNIFORM ANGLE BOUND AT THE OFF-DIAGONAL PERTURBATION THRESHOLD                                    23
+                                  √
+Question 9.2. For 0 ≤ r < 3/2, what is the supremum of ∥P − Q∥ under ∥V ∥ ≤ rd? Can
+the group argument give a useful explicit function of r?
+  The present proof does not settle either question. The matrix and operator open-range
+theorems, including the approximation and the scaled sharpness examples, are formalized in
+Lean. The limiting endpoint projection Q∗ remains a paper result.
+
+                                                References
+[1] A. Seelmann, Notes on the subspace perturbation problem for off-diagonal perturbations, Proc. Amer. Math.
+    Soc. 144 (2016), 3825–3832. doi:10.1090/proc/13118.
+[2] A. Seelmann, Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation
+    problem, Operators and Matrices 15 (2021), 1181–1188.
+[3] The half-gap theorem for spectral subspaces, supplied manuscript and Lean formalization, SP-01 repository,
+    revision a793523.
+[4] Open Problems in Numerical Linear Algebra, problem SP-02, catalog repository, entry dated November 28,
+    2026.
+
+                                              AI disclosure
+  GPT 6.3 Astra constructs the proof. GPT 6.1 Sol formalizes it in Lean. The author directs
+the research, verification and exposition. The proof has not been examined in depth by human
+experts; the novelty of its ideas has not been established.
+

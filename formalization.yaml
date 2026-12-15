@@ -1,23 +1,17 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
-# Palomar reads this file. Every value below is a placeholder: replace the text, keep the structure.
+# Complete formalization of the paper's open-range theorems; the endpoint theorem is paper only.
 version: "v0.4"
 
 project:
-  name: "One plus one is two"
-  # The registry abstract, shown word for word: one paragraph, about 100 words.
-  #   1. "Let A be ...": the objects in one sentence, no result yet.
-  #   2. "Then ...": the result. Use notation only for the claim itself, naming
-  #      each symbol in the same clause; say everything else in words.
-  #   3. One example a reader can check in their head: a 2 × 2 matrix, or
-  #      concrete values of the parameters.
-  #   4. Context: who asked, and the best earlier result.
-  #   Stay faithful to two sources: take symbols and terms from the problem as
-  #   posed, and claim exactly what the Lean statement proves. Spend a few words
-  #   on accuracy rather than round off; where the two sources differ, say how.
-  #   State the result only, not the paper or the proof method. While Lean steps
-  #   are open, add one sentence saying how many. Unicode, not LaTeX; no diagrams.
+  name: "The sharp off-diagonal threshold for spectral-subspace rotation"
   description: >-
-    Placeholder: the abstract, following the comment above.
+    Let A be a self-adjoint operator, possibly unbounded, on a complex Hilbert space, whose spectrum splits
+    into two nonempty closed parts at distance at least d > 0, and let V be a bounded self-adjoint operator
+    that maps each part's spectral subspace into the other's. Then ‖V‖ < √3d/2 implies ‖P − Q‖ ≤ θ, where P
+    is the spectral projection of A for one part, Q is that of A + V for the points within d/2 of it, and θ
+    < 1 is one constant independent of A, V, d and the space. The constant √3/2 is sharp: for A = diag(0, d)
+    and V with off-diagonal entries √3d/2, A + V has eigenvalues −d/2 and 3d/2, so Q = 0 and ‖P − Q‖ = 1.
+    Seelmann conjectured √3/2; the best earlier proved constant was just above 0.694.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
@@ -25,44 +19,108 @@ project:
   license: "Apache-2.0"
 
 classification:
-  arxiv: ["math.GM"]
-  msc2020: ["00A05"]
+  arxiv: ["math.FA", "math.SP"]
+  msc2020: ["47A55", "15A42"]
 
 sources:
-  # Palomar's origin rule: either an original-proof entry for our own proof (its relationship
-  # "other", and every other source "background" or "other"), or, with no original-proof entry,
-  # at least one source the Lean "formalizes", "adapts" or "independently-proves".
-  - title: "Placeholder: the paper's title"
-    authors:
-      - "Ezzeri Esa"
-    type: "original-proof"
-    id: "Placeholder: this repository's GitHub URL"
-    location: "paper/paper.pdf and the Lean proof in this repository"
-    relationship: "other"
+  # Source relationships follow the paper's Context paragraph. No original-proof entry is used.
+  - title: "A uniform angle bound at the off-diagonal perturbation threshold"
+    authors: ["Ezzeri Esa"]
+    type: "manuscript"
+    id: "https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold"
+    location: "paper/paper.tex and paper/paper.pdf; matrix and operator open-range theorems"
+    relationship: "formalizes"
     author_endorsement: "participated"
     note: >-
-      Placeholder: what the paper proves and what the Lean formalizes, then the AI disclosure.
-  - title: "Principia Mathematica, Volume 1"
-    authors:
-      - "Alfred North Whitehead"
-      - "Bertrand Russell"
-    type: "other"
-    id: "Placeholder: an arXiv, DOI or catalog identifier"
-    location: "Proposition *54.43"
+      The Lean proves catalog, uniform and sharpness statements for matrices and arbitrary complex
+      Hilbert spaces, including unbounded self-adjoint operators. Only the limiting endpoint projection
+      theorem remains a paper result.
+  - title: "The half-gap theorem for spectral subspaces"
+    authors: ["Ezzeri Esa"]
+    type: "manuscript"
+    id: "https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold"
+    location: "Supplied SP-01 interval-integration argument; operator library at a793523"
+    relationship: "adapts"
+    author_endorsement: "participated"
+    note: >-
+      The interval integration in the paper's reciprocal-gain lemma adapts the supplied SP-01 argument.
+      Generic partial-operator, bounded-perturbation, matrix and spectral-support helpers are reused
+      with their Apache-2.0 notices. Per-file provenance is recorded in notes/operator-foundation-sources.json.
+  - title: "Notes on the subspace perturbation problem for off-diagonal perturbations"
+    authors: ["Albrecht Seelmann"]
+    type: "paper"
+    id: "https://doi.org/10.1090/proc/13118"
+    location: "Proc. Amer. Math. Soc. 144 (2016), 3825-3832; Section 1"
     relationship: "background"
     author_endorsement: "not-contacted"
     note: >-
-      Placeholder: where the problem was posed, and how this source relates
-      to the formal statement.
+      The paper's Context paragraph records the conjectured sqrt(3)/2 threshold and the reported
+      sufficient constant greater than 0.6940725. No current-literature or novelty certification is claimed.
+  - title: "Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation problem"
+    authors: ["Albrecht Seelmann"]
+    type: "paper"
+    id: "Operators and Matrices 15 (2021), 1181-1188"
+    location: "Historical context in the paper's Context paragraph"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "The cited later extension concerns indefinite and semidefinite perturbations."
+  - title: "SP-02: The off-diagonal subspace-rotation problem"
+    authors: ["OpenProblemsInNLA contributors"]
+    type: "other"
+    id: "https://github.com/ajt60gaibb/OpenProblemsInNLA/tree/main/eigenvalues-and-inverse-problems/SP-02"
+    location: "Catalog question, open d/2-neighborhood and sqrt(3)/2 threshold"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: "The formalization uses a positive lower bound for the separation and retains the prescribed open window."
+  - title: "The unbounded spectral theorem and Stone theorem"
+    authors: ["Ezzeri Esa"]
+    type: "other"
+    id: "https://github.com/savarin/lean-spectral-theory/tree/d19e279f0ab244657f02ce678e8d67fa69e2f407"
+    location: "lean/Spectral.lean and lean/Spectral/; port through SP-01 a793523"
+    relationship: "other"
+    author_endorsement: "not-contacted"
+    note: >-
+      Apache-2.0 library, with copyright and author notices retained, on Lean 4.37.0-rc1 and Mathlib
+      31ce06ea. The port moves module to the first line and includes SP-01's spectral extensions.
+      Source and copied hashes are in notes/spectral-port-hashes.json. No library theorem assumes SP-02.
 
 status:
   scope: >-
-    Placeholder: exactly what is proved, and what remains open.
+    All six public catalog, uniform and sharpness statements are proved: Hermitian matrices and arbitrary
+    complex Hilbert spaces with possibly unbounded self-adjoint A, every positive gap and every representing
+    PVM pair. The universal theta precedes the Hilbert space and all data. Sharpness includes both zero blocks,
+    Q=0 and gap one at every scaled threshold. Challenge has six intentional theorem holes; Solution, Proof
+    and Spectral have zero holes. Only the limiting endpoint projection Q_* theorem remains outside Lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
   main_results:
-    - declaration: "Result.main_theorem"
+    - declaration: "NLA.SP02.off_diagonal_threshold"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP02.off_diagonal_threshold_uniform"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP02.off_diagonal_threshold_sharp"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP02.operator_off_diagonal_threshold"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP02.operator_off_diagonal_threshold_uniform"
+      file: "lean/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "NLA.SP02.operator_off_diagonal_threshold_sharp"
       file: "lean/Solution.lean"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
@@ -71,34 +129,80 @@ status:
 automation:
   methods:
     - method: "agent"
-      models: ["Placeholder: model names"]
-      framework: "Placeholder: the agent framework"
+      models: ["GPT 6.3 Astra", "Claude Opus 5.5"]
+      framework: "Codex and Claude Code"
       tool_setup: >-
-        Placeholder: the tools the agents used.
+        GPT 6.3 Astra constructed the proof and wrote the manuscript. Claude Opus 5.5 checked the Lean
+        statements against the catalog and wrote the README, the registry abstract and the review index.
       prompting_notes: >-
-        Placeholder: what the agents were given.
+        The agents were given the catalog problem, the reviewed proof sources and this repository's
+        conventions.
+    - method: "agent"
+      models: ["GPT 6.1 Sol"]
+      framework: "Codex"
+      tool_setup: >-
+        Local Lean 4.37.0-rc1, pinned Mathlib 31ce06ea, Comparator with NanoDa and Lean default kernel.
+        Builds ran under the task-provided two-hour / eight-GiB process-group guard. No remote service was used.
+      prompting_notes: >-
+        Supplied SP-02 manuscript and catalog statement, completed matrix formalization, and licensed SP-01
+        spectral/Stone library; local proof, fresh-reader and publication-preparation instructions.
   notes: >-
-    Placeholder: who did what, human and AI.
+    GPT 6.3 Astra constructs the proof. GPT 6.1 Sol formalizes it in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas has not been established.
+    GPT 6.3 Astra constructed the proof. GPT 6.1 Sol wrote the Lean statements and proof, the paper and the
+    factual records, and fresh GPT 6.1 Sol agents audited the paper and the Lean source. Claude Opus 5.5 checked
+    the statements and wrote the README, the registry abstract and the review index.
 
 fidelity:
   divergences: >-
-    Placeholder: every way the Lean statement differs from the source
-    statement, or "none".
+    Separation is at least d rather than exactly d. No Hilbert-space separability assumption is needed.
+    The catalog matrix implication has a finite defect proof; the uniform matrix theorem follows the paper
+    through finite coefficient and real-Gram representations. Operators use nearest-point simple approximants,
+    a finite-set net, bounded continuous calculus and scalar selector idempotence. Stone-Weierstrass supplies
+    the same resolvent-algebra density for which the paper gives an explicit Fejer argument. The endpoint
+    open-window failure is formalized; the limiting projection Q_* theorem is not.
 
 review:
   status: "agent-reviewed"
-  # The reviewers named in reviews/, each once, and no one else.
-  reviewers:
-    - "Placeholder"
+  reviewers: ["GPT 6.1 Sol"]
   notes: >-
-    Placeholder: what was reviewed, by whom, and which checks passed.
+    Nine audits, each by a fresh GPT 6.1 Sol agent that did not write what it checked: five reader tests of
+    earlier paper revisions, a reader test of the final 23-page paper and every changed passage (no gap found),
+    source-level reviews of the operator statements and of the assembled operator proof (both correct), and an
+    audit of the factual records (correct after repairs). The runtime told the readers only that they were
+    based on GPT-6; Codex's session logs record GPT 6.1 Sol for all nine. Separately, all six targets passed
+    local Comparator with NanoDa and Lean's default kernel, and the six targets and 542 named Proof theorems use
+    only the standard three axioms. No human review or protected remote check is claimed. See reviews/.
 
 alignment:
-  namespace: "Result"
+  namespace: "NLA.SP02"
   statements:
-    - source: "Placeholder: the source statement"
-      lean: "Result.main_theorem"
+    - source: "Catalog matrix implication"
+      lean: "NLA.SP02.off_diagonal_threshold"
       module: "Solution"
       status: "proved"
-      note: >-
-        Placeholder: how the Lean theorem matches the source.
+      note: "Every dimension and d>0; operator norm, prescribed open window, two zero blocks."
+    - source: "Uniform matrix theorem"
+      lean: "NLA.SP02.off_diagonal_threshold_uniform"
+      module: "Solution"
+      status: "proved"
+      note: "One nonnegative theta below one precedes dimension, operators, split and positive gap."
+    - source: "Scaled matrix sharpness"
+      lean: "NLA.SP02.off_diagonal_threshold_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "Every d>0; norm sqrt(3)d/2, both zero blocks, Q=0 and projection gap one."
+    - source: "Catalog operator implication"
+      lean: "NLA.SP02.operator_off_diagonal_threshold"
+      module: "Solution"
+      status: "proved"
+      note: "Arbitrary complex Hilbert space, unbounded self-adjoint A, original domain, existence and every representing pair."
+    - source: "Uniform operator theorem"
+      lean: "NLA.SP02.operator_off_diagonal_threshold_uniform"
+      module: "Solution"
+      status: "proved"
+      note: "One nonnegative theta below one precedes the universe-polymorphic Hilbert space and all data."
+    - source: "Scaled operator sharpness"
+      lean: "NLA.SP02.operator_off_diagonal_threshold_sharp"
+      module: "Solution"
+      status: "proved"
+      note: "Every d>0 on complex Euclidean dimension two, for every representing PVM pair."

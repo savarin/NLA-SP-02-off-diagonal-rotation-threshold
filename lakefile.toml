@@ -1,10 +1,10 @@
-name = "math"
+name = "nla-sp-02"
 version = "0.1.0"
 fixedToolchain = true
 keywords = ["math"]
 # Every Lean source file lives under lean/; module names do not include the folder.
 srcDir = "lean"
-defaultTargets = ["Proof", "Challenge", "Solution"]
+defaultTargets = ["Proof", "Challenge", "Solution", "Spectral"]
 
 [leanOptions]
 weak.linter.mathlibStandardSet = true
@@ -28,3 +28,7 @@ name = "Challenge"
 # The same statement, proved from the library.
 [[lean_lib]]
 name = "Solution"
+
+# Licensed spectral and Stone library for unbounded self-adjoint operators.
+[[lean_lib]]
+name = "Spectral"

@@ -1,0 +1,98 @@
+[
+  {
+    "revision": "historical-test-1",
+    "file": "reviews/revisions/sha256-acb510808eb4f4aa.tex",
+    "sha256": "acb510808eb4f4aa6e72108a07b5f9108a58317a348a898ff5c5fed61a39f5bc",
+    "bytes": 50994
+  },
+  {
+    "revision": "historical-test-1",
+    "file": "reviews/revisions/sha256-8af257403c4ad6bd.pdf",
+    "sha256": "8af257403c4ad6bd789f551a821785d3273b83686f7c65cc982ed8e678acc393",
+    "bytes": 456014
+  },
+  {
+    "revision": "historical-test-2",
+    "file": "reviews/revisions/sha256-622ca62aba715586.tex",
+    "sha256": "622ca62aba7155864d7bef41c74294dbf04f2d6608acd720628b897e454e7708",
+    "bytes": 58081
+  },
+  {
+    "revision": "historical-test-2",
+    "file": "reviews/revisions/sha256-fa0b963ac42a515b.pdf",
+    "sha256": "fa0b963ac42a515be7a62db3ddd9af41d21fa4656d33b56968f184b09324b2a6",
+    "bytes": 474543
+  },
+  {
+    "revision": "historical-test-3",
+    "file": "reviews/revisions/sha256-a2665fe811ec75f0.tex",
+    "sha256": "a2665fe811ec75f0ed4537a15cf76fa45d6710ae86a5e0917174209818d636df",
+    "bytes": 65736
+  },
+  {
+    "revision": "historical-test-3",
+    "file": "reviews/revisions/sha256-5d0054b999d8efd0.pdf",
+    "sha256": "5d0054b999d8efd0fbe646413da90c5eb5433c3e45eeec51d24844c6acfb68a2",
+    "bytes": 490927
+  },
+  {
+    "revision": "historical-test-3-completed",
+    "file": "reviews/revisions/sha256-9ab853cfe22d1c5c.tex",
+    "sha256": "9ab853cfe22d1c5c402a04f60c416bff78566f7897b980683682c9416336df51",
+    "bytes": 66500
+  },
+  {
+    "revision": "historical-test-3-completed",
+    "file": "reviews/revisions/sha256-80c3bd8c8e91b83f.pdf",
+    "sha256": "80c3bd8c8e91b83f2ec8f77f5ecb0d7a82113874b97ff2be7dcb581747a08296",
+    "bytes": 494629
+  },
+  {
+    "revision": "historical-test-4",
+    "file": "reviews/revisions/sha256-21e95eb1c54c5e57.tex",
+    "sha256": "21e95eb1c54c5e57f3a95f3e8563759174faf233c177b7d00984a9f84ddfb089",
+    "bytes": 69232
+  },
+  {
+    "revision": "historical-test-4",
+    "file": "reviews/revisions/sha256-afa98c185563d2ef.pdf",
+    "sha256": "afa98c185563d2ef0afe5fd080152fa6e2b09fe5c5ec0645b030016aea9c6f45",
+    "bytes": 499441
+  },
+  {
+    "revision": "historical-test-5",
+    "file": "reviews/revisions/sha256-f5e883675f591845.tex",
+    "sha256": "f5e883675f59184513bb38c122b181d0074e678dc3e1a4bbdf0c72baf4671174",
+    "bytes": 70900
+  },
+  {
+    "revision": "historical-test-5",
+    "file": "reviews/revisions/sha256-786e6b52389e46aa.pdf",
+    "sha256": "786e6b52389e46aa2168a06e958670ef26b14c8a57926b4b050efcd190e776c8",
+    "bytes": 504525
+  },
+  {
+    "revision": "operator-paper-reader-test",
+    "file": "reviews/revisions/sha256-c87c03ee6e8deb9d.tex",
+    "sha256": "c87c03ee6e8deb9dd00084e1eeb73f782c794efc2f16eb4c4b49a0beaa964674",
+    "bytes": 73797
+  },
+  {
+    "revision": "operator-paper-reader-test",
+    "file": "reviews/revisions/sha256-88129cdd7e5cbf55.pdf",
+    "sha256": "88129cdd7e5cbf551bab55eb1b9ccfbadbb7cbbf9b2837d9190f4eeb0492a9a3",
+    "bytes": 524118
+  },
+  {
+    "revision": "supplied-final-paper-before-operator-edits",
+    "file": "reviews/revisions/sha256-c6a2194f85179bab.tex",
+    "sha256": "c6a2194f85179bab9c047d9a8e10ef5a0708f1de9e66cd116fa60323726daa9d",
+    "bytes": 71888
+  },
+  {
+    "revision": "supplied-final-paper-before-operator-edits",
+    "file": "reviews/revisions/sha256-93b9b5193c5b3f86.pdf",
+    "sha256": "93b9b5193c5b3f8647279a6f0e5454f7b053bea396dde56588f02f99a9808954",
+    "bytes": 517012
+  }
+]

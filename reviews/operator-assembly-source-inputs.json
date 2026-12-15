@@ -1,0 +1,108 @@
+{
+  "description": "Exact source snapshot read for the completed operator assembly; later Solution change is introductory comment only.",
+  "aggregation_algorithm": "In the listed order, concatenate UTF-8 encoded path label, one NUL byte, raw file bytes, and one NUL byte; SHA-256 the concatenation.",
+  "sha256": "7f1c75905e128c408d97755790743ae8cbb0ab2312bcfc6176fec71f4be017b3",
+  "files": [
+    {
+      "order": 1,
+      "path_label": "lean/Proof/OperatorFiniteBlock.lean",
+      "frozen_file": "reviews/revisions/sha256-f0c40846d24e7197.lean",
+      "sha256": "f0c40846d24e71970faa89e9b2b7c694e5e14017630f70701f556eed966945b9",
+      "bytes": 9411
+    },
+    {
+      "order": 2,
+      "path_label": "lean/Proof/FiniteCoverLocalization.lean",
+      "frozen_file": "reviews/revisions/sha256-3a6155f5a3132046.lean",
+      "sha256": "3a6155f5a31320461dcb3d9c768ddd0b193575efff2ee8d60d27ef5dfd1527ff",
+      "bytes": 4809
+    },
+    {
+      "order": 3,
+      "path_label": "lean/Proof/OperatorCompressionComplement.lean",
+      "frozen_file": "reviews/revisions/sha256-a3a350c0f5147524.lean",
+      "sha256": "a3a350c0f5147524df966f61d3932d1841059e57140fe169b90413c80564a891",
+      "bytes": 4223
+    },
+    {
+      "order": 4,
+      "path_label": "lean/Proof/OperatorCompressionLabels.lean",
+      "frozen_file": "reviews/revisions/sha256-cce9d7a72fe387ae.lean",
+      "sha256": "cce9d7a72fe387ae6ce95003c6997a2709a846960ef271c978703b6bd5f525f9",
+      "bytes": 4845
+    },
+    {
+      "order": 5,
+      "path_label": "lean/Proof/OperatorCompressionBound.lean",
+      "frozen_file": "reviews/revisions/sha256-43c0bfe186058857.lean",
+      "sha256": "43c0bfe186058857313ceca6bd0555a9f79a14dea2db66c213e40b60aa1ea2e1",
+      "bytes": 4174
+    },
+    {
+      "order": 6,
+      "path_label": "lean/Proof/OperatorCompressionSelector.lean",
+      "frozen_file": "reviews/revisions/sha256-4ef3d5f67316d711.lean",
+      "sha256": "4ef3d5f67316d7116080d67c7d9dfa84aa6854f9c83e1bb0efbab73e26c056fd",
+      "bytes": 5387
+    },
+    {
+      "order": 7,
+      "path_label": "lean/Proof/OperatorEigenCalculus.lean",
+      "frozen_file": "reviews/revisions/sha256-36a4896872108350.lean",
+      "sha256": "36a48968721083500c4ce940b33b27b9ffc471e75567a3aa28c5f8f78bde045c",
+      "bytes": 2753
+    },
+    {
+      "order": 8,
+      "path_label": "lean/Proof/OperatorBlockSelector.lean",
+      "frozen_file": "reviews/revisions/sha256-0c66f1d0e87011ea.lean",
+      "sha256": "0c66f1d0e87011ead747a84815ed2ae6e83d441dd62ac84f750872b960bac9a6",
+      "bytes": 3500
+    },
+    {
+      "order": 9,
+      "path_label": "lean/Proof/OperatorUniform.lean",
+      "frozen_file": "reviews/revisions/sha256-26f7a0a1bcf342f2.lean",
+      "sha256": "26f7a0a1bcf342f2db221043bb1d892d68b511134ea6dcbc42bb35e1024b3211",
+      "bytes": 6665
+    },
+    {
+      "order": 10,
+      "path_label": "lean/Proof/OperatorRestriction.lean",
+      "frozen_file": "reviews/revisions/sha256-f1795020bf0951e4.lean",
+      "sha256": "f1795020bf0951e46d3e082279ca59932bc4fb22d8bc5cfef0a8951fe44c7651",
+      "bytes": 5808
+    },
+    {
+      "order": 11,
+      "path_label": "lean/Proof/OperatorSelector.lean",
+      "frozen_file": "reviews/revisions/sha256-56666be9f295fc64.lean",
+      "sha256": "56666be9f295fc646d285b09cb580de42c7862c8c4f05b93f888f47a597cc189",
+      "bytes": 5076
+    },
+    {
+      "order": 12,
+      "path_label": "lean/Proof/OperatorSimpleSpectrum.lean",
+      "frozen_file": "reviews/revisions/sha256-54b8b8de13e2067a.lean",
+      "sha256": "54b8b8de13e2067a46970e4cefd2da802ca40eb242229a27519478acde42acdf",
+      "bytes": 4417
+    },
+    {
+      "order": 13,
+      "path_label": "lean/Proof.lean",
+      "frozen_file": "reviews/revisions/sha256-c00115798f41440e.lean",
+      "sha256": "c00115798f41440e564824fbe250b1adbcf644e79fc5446afc76eba2968f8c11",
+      "bytes": 1728
+    },
+    {
+      "order": 14,
+      "path_label": "lean/Solution.lean",
+      "frozen_file": "reviews/revisions/sha256-23efc27dfd0b83af.lean",
+      "sha256": "23efc27dfd0b83af07e3ffee1dd3b4b4edeabe0d999cd32986cec4060ad8e19c",
+      "bytes": 13440
+    }
+  ],
+  "reviewer_model": "Codex; exact runtime model unavailable",
+  "did_write_checked_Lean": false,
+  "validation_boundary": "Source-level mathematical and statement-scope review; no reader build, kernel or axiom run."
+}

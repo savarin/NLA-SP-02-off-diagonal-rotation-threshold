@@ -1,0 +1,18 @@
+{
+  "files": [
+    {
+      "path_label": "lean/Challenge.lean",
+      "frozen_file": "reviews/revisions/sha256-afb5b6c096743c15.lean",
+      "sha256": "afb5b6c096743c15cbaffc1ae472c915c9df229d66a37a33ec415b9fd9538e24",
+      "bytes": 10157
+    },
+    {
+      "path_label": "notes/operator-statement.md",
+      "frozen_file": "reviews/revisions/sha256-3e13dd6bf69db6b1.md",
+      "sha256": "3e13dd6bf69db6b1c223c10abfbb2f7a74f6f6009c5fe215d9dcf07a35cc7201",
+      "bytes": 3329
+    }
+  ],
+  "reviewer_model": "Codex; exact runtime model unavailable",
+  "did_write_checked_Lean": false
+}

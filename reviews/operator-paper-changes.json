@@ -1,0 +1,82 @@
+{
+  "input_revision": "supplied-final-paper-before-operator-edits",
+  "output_source_sha256": "c87c03ee6e8deb9dd00084e1eeb73f782c794efc2f16eb4c4b49a0beaa964674",
+  "output_pdf_sha256": "88129cdd7e5cbf551bab55eb1b9ccfbadbb7cbbf9b2837d9190f4eeb0492a9a3",
+  "changes": [
+    {
+      "passage": "setup and main theorem",
+      "change": "Remove separability; full operator theorem and sharpness Lean tag."
+    },
+    {
+      "passage": "context and references",
+      "change": "Record the interval-integration adaptation from SP-01; add the source reference."
+    },
+    {
+      "passage": "formal scope",
+      "change": "Six matrix/operator results, every positive gap, existence and every representing pair; only endpoint-limit theorem is outside Lean."
+    },
+    {
+      "passage": "Section 6 singular equations",
+      "change": "Add ProjectionSingular Lean tag."
+    },
+    {
+      "passage": "operator Step 1",
+      "change": "Per-label nearest old-point simple approximants and explicit L2 domination replace interval grids."
+    },
+    {
+      "passage": "operator Step 2",
+      "change": "Use N times Finset(H) net; prove reduction, containment, eventual exactness, unused/absent-label selection, block/complement norm and common arbitrary-gap radius."
+    },
+    {
+      "passage": "operator Step 3",
+      "change": "Core/resolvent and functional calculus along the net; explicit powers cutoff estimate; record Stone-Weierstrass versus Fejer representation choice."
+    },
+    {
+      "passage": "operator Step 4",
+      "change": "Common full-set continuous selector equals finite-label projections; strong-product and scalar idempotence identify the limiting full-set open window."
+    },
+    {
+      "passage": "scope at the end",
+      "change": "Only limiting endpoint projection Q_* remains outside the formalization."
+    },
+    {
+      "passage": "disclosure",
+      "change": "GPT 6.1 Sol is the sole SP-02 Lean formalizer; exact required four sentences supplied."
+    }
+  ],
+  "fresh_reader": {
+    "verdict": "No mathematical gap found.",
+    "scope": "Complete source, all 23 PDF pages as text, diff from previous historical reader, C35 and every changed mathematical passage.",
+    "record": "reviews/2026-12-15-operator-paper-reader-test.md"
+  },
+  "layout": {
+    "pages": 23,
+    "latex_warnings": [],
+    "writer_rendered_and_inspected_pages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23
+    ]
+  },
+  "later_paper_changes": []
+}

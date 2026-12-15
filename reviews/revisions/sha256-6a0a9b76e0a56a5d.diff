@@ -1,0 +1,394 @@
+--- previous-reader-revision/paper.tex
++++ operator-revision/paper.tex
+@@ -47,7 +47,7 @@
+ \end{abstract}
+ \maketitle
+ \section{The question and the answer}
+-Let $A$ be self-adjoint on a separable complex Hilbert space, with
++Let $A$ be self-adjoint on a complex Hilbert space, with
+ $\spec A=\sigma\cup\Sigma$, where the nonempty closed sets have distance $d>0$.
+ For $O_r(S)=\{s\in\R:\dist(s,S)<r\}$ put
+ \[
+@@ -63,7 +63,7 @@
+ \[
+  \norm V<\frac{\sqrt3}{2}d\quad\Longrightarrow\quad\norm{P-Q}\le\theta.
+ \]
+-The threshold $\sqrt3/2$ cannot be increased. \lean{Solution.lean (matrix case)}
++The threshold $\sqrt3/2$ cannot be increased. \lean{Solution.lean}
+ \end{theorem}
+ 
+ \noindent\emph{The idea.}
+@@ -125,6 +125,7 @@
+ the question concerns their subspaces. A later extension~\cite{seelmann2021} concerns indefinite
+ and semidefinite perturbations. These are historical context from the catalog and its references;
+ no claim about the current literature is needed here. We give the spectral inclusion we use in full.
++The interval integration in Lemma~\ref{tel} adapts the supplied SP-01 argument~\cite{sp01}.
+ 
+ Theorem~\ref{main} gives one $\theta$ for the entire open range.
+ Its proof is intended for graduate students who know the spectral theorem and elementary real analysis.
+@@ -133,12 +134,17 @@
+ 
+ \subsection{Formal statements and proofs}
+ The formal statements are in \texttt{lean/Challenge.lean}; \texttt{lean/Solution.lean} proves
+-all three for Hermitian matrices: the catalog implication, one universal $\theta$, and the sharpness example
+-for every $d>0$. The extension to arbitrary operators and the endpoint limit $Q_*$ are proved here on paper only.
+-A Lean line identifies the file proving the corresponding finite-dimensional statement.
++six results: the catalog implication, one universal $\theta$, and the sharpness example for every $d>0$,
++both for Hermitian matrices and for self-adjoint operators on arbitrary complex Hilbert spaces.
++Only the endpoint limit $Q_*$ remains a paper result. Lean permits any positive lower bound for the gap.
++A Lean line names the file proving the corresponding statement.
+ The uniform matrix proof follows this paper, using finite coefficient and real-Gram representations.
+-The catalog theorem uses a shorter finite-dimensional defect argument based on strict uncovered tails
+-of finitely many windows. The scaled endpoint example is proved in \texttt{Proof/Sharpness.lean}.
++The catalog matrix theorem uses a shorter finite defect argument based on strict uncovered tails
++of finitely many windows. The operator proof uses the finite-set approximation and selector argument below.
++It chooses $\theta$ before the Hilbert space and tests every pair of spectral measures representing the operators;
++existence of those measures is a separate conclusion, and their Borel projections are unique.
++The spectral and Stone library is ported from \texttt{savarin/lean-spectral-theory}, revision \texttt{d19e279},
++through the SP-01 repository, revision \texttt{a793523}, under its Apache-2.0 license.
+ 
+ \subsection{The finite-dimensional plan}
+ After dividing $A$ and $V$ by $d$, it suffices to work with gap one and window radius $1/2$.
+@@ -340,6 +346,13 @@
+ The named file assembles every interior and exterior case, including the strict gains.
+ Lean expresses the multiplier bounds directly on finite Gram coefficients, implementing the same estimates
+ without choosing a Gram realization; the relevant file is \texttt{Proof/GramEnergy.lean}.
++The residual matrices here are real symmetric. For such a matrix $R$, real coefficient vectors $x,y$, and $z=x+iy$,
++\[
++ z^*Rz=x^{\mathsf T}Rx+y^{\mathsf T}Ry,
++\]
++since the imaginary cross term is $i(x^{\mathsf T}Ry-y^{\mathsf T}Rx)=0$.
++Thus positivity on real coefficients gives positivity on complex coefficients as well;
++the Gram norm expressions in the multiplier bounds split in exactly the same way.
+ \begin{proof}
+ Replacing $u,w$ by $-u,-w$ reduces to $r\ge0$.
+ Put $m=r^2-h^2$. Since $\ka+\one=\phi\kf$, subtracting the right side of \eqref{target} leaves
+@@ -600,6 +613,17 @@
+ The named files prove both conclusions from the actual spectral rows.
+ The Lean proof takes real parts of the complex Gram matrices before applying the same real kernels,
+ preserving the norm identities and pairings used below.
++For $G_{ij}=\ip{v_i}{v_j}$ and real coefficients $x_i$,
++\[
++ x^{\mathsf T}(\Re G)x=\norm{\sum_i x_i v_i}^2\ge0.
++\]
++Also, for real symmetric $K$,
++$\sum_{ij}K_{ij}G_{ij}=\sum_{ij}K_{ij}\Re G_{ij}$: imaginary parts cancel in transposed pairs.
++Real parts commute with finite sums and multiplication on either side by real diagonal matrices,
++so the two inequalities and signed identity below retain the same kernel pairings.
++For an orthonormal eigenbasis $Ae_j=s_je_j$,
++$\norm{E_s y}^2=\sum_{j:s_j=s}|\ip{e_j}{y}|^2$;
++thus the coefficient rows also recover masses at repeated eigenvalues.
+ 
+ \begin{proof}
+ Write the orthogonal spectral decomposition $z=\sum_i z_i$, with
+@@ -839,7 +863,7 @@
+ \end{equation}
+ For the third identity use $Qy=y-\rho^2z$; then apply $I-P$.
+ Also $\norm{Qy}^2=\ip{y}{Qy}=q^2\rho^2$.
+-All these formulas hold when $\rho=0$.
++All these formulas hold when $\rho=0$. \lean{Proof/ProjectionSingular.lean}
+ 
+ The next estimate controls overlaps of spectral sets separated on the real line, even when they interlace.
+ \begin{lemma}[Separated spectral supports]\label{separation}
+@@ -1053,86 +1077,88 @@
+ \end{remark}
+ 
+ \section{Arbitrary self-adjoint operators}\label{sec:operators}
+-The constant from the matrix proof is uniform, so it survives strong limits.
+-We give the approximation explicitly to preserve both old spectral labels and the prescribed new window.
++We preserve both old spectral labels and use one continuous selector for all approximations.
++Finite sets of test vectors replace a countable dense sequence, so separability of the Hilbert space is unnecessary.
+ 
+ \begin{proposition}[Passage to operators]\label{operators}
+-The conclusion of Proposition~\ref{finite} holds for a possibly unbounded self-adjoint $A$ on a separable Hilbert space.
++The conclusion of Proposition~\ref{finite} holds for a possibly unbounded self-adjoint $A$
++on any complex Hilbert space. \lean{Proof/OperatorUniform.lean}
+ \end{proposition}
+ \begin{proof}
+-Keep gap one and $\norm V\le v<\sqrt3/2$, with the fixed $\delta<1/2$ used above.
++Keep gap one and $\norm V\le v<\sqrt3/2$, with $\delta=(\sqrt{1+4v^2}-1)/2<1/2$.
+ The bounded perturbation $B=A+V$ is self-adjoint on $\dom A$.
+-Indeed the definition of the adjoint gives
+-$(A+V)^*=A^*+V^*=A+V$ with domain $\dom A^*=\dom A$:
+-subtracting the bounded functional contributed by $V$ does not change the adjoint domain.
+-Explicitly, $x$ belongs to $\dom((A+V)^*)$ exactly when
+-$u\mapsto\ip{x}{(A+V)u}$ on $\dom A$ is bounded in $\norm u$.
+-Subtract $\ip{V^*x}{u}$ to obtain precisely the criterion for $x\in\dom A^*$;
+-the representing vector is then $A^*x+V^*x$.
+-
+-\emph{Step 1: approximate with old spectral points.}
+-Partition $[-N,N]$ into finitely many disjoint Borel intervals of length at most $1/N$.
+-Intersect each with $\sigma$ and $\Sigma$, keeping the labels separate.
+-In each nonempty piece choose a representative from that same old set.
+-On its $A$-spectral subspace let $A^{(N)}$ be that scalar.
+-On the part of each old set outside $[-N,N]$ use one fixed point of that set, chosen once for all $N$.
+-For example, points in $\sigma\cap[2,2+1/N)$ are all replaced by one point of that intersection;
+-they are never replaced by a point of $\Sigma$.
+-This defines a bounded finite-spectrum self-adjoint operator with
+-$E_{A^{(N)}}(\sigma)=P$.
+-
+-For $x\in\dom A$ the spectral theorem gives $A^{(N)}x\to Ax$.
+-On $[-N,N]$ the scalar error is at most $1/N$.
+-If the absolute values of the fixed tail representatives are at most $R$, the squared error on the tails
+-is at most $2|s|^2+2R^2$, a fixed multiple of $1+|s|^2$,
+-whose integral against $\ip{x}{E_A(\dd s)x}$ is finite because $x\in\dom A$.
+-Dominated convergence handles those tails.
+-
+-\emph{Step 2: make the perturbation finite-dimensional.}
+-Choose a fixed dense sequence $x_1,x_2,\ldots$.
+-Let $R_N$ project onto the span of all spectral-piece components of $x_1,\ldots,x_N$
+-in the preceding finite decomposition, including the tails.
+-Each generator is an eigenvector of $A^{(N)}$ and belongs to one old labelled subspace,
+-so the span is invariant under $A^{(N)}$ and $P$.
+-Both are bounded self-adjoint, so its orthogonal complement is invariant too; the span is reducing.
+-It contains $x_k$ for $k\le N$ because the finitely many piece components sum to $x_k$.
+-Thus $R_N\to I$ strongly: first check the dense sequence, then use $\norm{R_N}\le1$.
+-Set
+-\[
+- B^{(N)}=A^{(N)}+R_NVR_N.
+-\]
+-The compressed perturbation remains off-diagonal, since $R_N$ commutes with $P$, and its norm is at most $v$.
+-On $\ran R_N$ the matrix proof applies with old spectral points drawn from $\sigma$ and $\Sigma$,
+-still at distance at least one. On $\ker R_N$ the perturbation is zero.
+-Both spaces reduce $A^{(N)},P,B^{(N)}$.
+-On the complement $B^{(N)}=A^{(N)}$: its $\sigma$ values lie in the open window,
+-and its $\Sigma$ values are at distance at least one from $\sigma$.
+-Hence the prescribed $Q^{(N)}$ equals $P$ there.
+-The full norm of their difference is the maximum of the finite-block norm and zero;
+-the spectral inclusion similarly combines the perturbed finite spectrum with unchanged old values.
+-All these reductions concern bounded $A^{(N)}$; no preservation of $\dom A$ by $R_N$ is used.
+-Consequently
++Indeed $x\in\dom((A+V)^*)$ exactly when $u\mapsto\ip{x}{(A+V)u}$ is bounded on $\dom A$
++in the Hilbert norm. Subtracting the bounded functional $\ip{V^*x}{u}$ gives precisely
++$x\in\dom A^*$, and the representing vector is $A^*x+V^*x$.
++Thus $(A+V)^*=A^*+V^*=A+V$, on the original domain.
++
++\emph{Step 1: finite approximations with old labels.}
++Choose $s_0\in\sigma$ and $t_0\in\Sigma$.
++Each old set, being a subset of $\R$, has a countable dense sequence; this does not require a separable Hilbert space.
++Let $D_{\sigma,n}$ consist of $s_0$ and the first $n$ points of that sequence, and define $D_{\Sigma,n}$ similarly.
++For $s\in\sigma$, choose $a_n(s)$ to be a nearest point of $D_{\sigma,n}$.
++For $s\notin\sigma$, choose a nearest point of $D_{\Sigma,n}$; break ties by a fixed index rule.
++Finite comparisons of continuous distance functions make each choice Borel measurable.
++Each $a_n$ has finite range, preserves the two labels on $\sigma\cup\Sigma$, and $a_n^{-1}(\sigma)=\sigma$.
++Density gives $a_n(s)\to s$ on that union, while inclusion of the fixed representatives gives
++\[
++ |a_n(s)-s|\le |s-s_0|\quad(s\in\sigma),\qquad
++ |a_n(s)-s|\le |s-t_0|\quad(s\in\Sigma).
++\]
++If $R=\max(|s_0|,|t_0|)$, the squared error is bounded there by $2|s|^2+2R^2$.
++Set $A_n=a_n(A)$, a bounded self-adjoint finite-spectrum operator.
++Its spectral measure is the pushforward $E_{A_n}(H)=E_A(a_n^{-1}(H))$, so $E_{A_n}(\sigma)=P$.
++For $x\in\dom A$, the spectral theorem gives
++\[
++ \norm{(A_n-A)x}^2=\int|a_n(s)-s|^2\,\ip{x}{E_A(\dd s)x}\longrightarrow0.
++\]
++Indeed the scalar measure is finite and has finite second moment, so the displayed error bound gives dominated convergence.
++The construction in Lean uses \texttt{SimpleFunc.approxOn}, which supplies this nearest-point construction. \lean{Proof/OperatorApproximation.lean}
++
++\emph{Step 2: finite reducing compressions.}
++Use the directed set of pairs $\iota=(n,F)$, where $n\in\mathbb N$ and $F$ is a finite subset of $\Hh$,
++ordered by increasing $n$ and inclusion of $F$.
++Let $R_{\iota}$ project onto the span of all vectors $E_A(a_n^{-1}(\{a\}))x$, with $a\in\ran a_n$ and $x\in F$.
++This span is finite-dimensional, reduces $A_n$ and $P$, and contains $F$ because the finitely many piece projections sum to $I$.
++The reduction follows directly: each generator is an $A_n$ eigenvector in one old labelled subspace;
++self-adjointness also makes the orthogonal complement invariant.
++Consequently $R_{\iota}x=x$ eventually for every fixed $x$.
++Set $B_{\iota}=A_n+R_{\iota}VR_{\iota}$. Compression preserves the two zero diagonal blocks and has norm at most $v$.
++Once $F$ contains $x$ and $Vx$, it even gives $R_{\iota}VR_{\iota}x=Vx$ exactly.
++
++Put $S_n=(\ran a_n)\cap\sigma$ and $T_n=(\ran a_n)\cap\Sigma$.
++Both are nonempty finite sets at distance at least one; $E_{A_n}(S_n)=P$.
++On $\ran R_{\iota}$ the matrix bound and localization apply.
++If one old label is absent from that block, its off-diagonal perturbation is zero and the projection difference is zero.
++Otherwise apply the matrix result to its actual two old spectral parts.
++A new eigenvalue near an old $S_n$ value lies in $O_{1/2}(S_n)$;
++one near $T_n$ has distance at least $1-\delta>1/2$ from $S_n$ and lies outside.
++Thus the finite cover $S_n,T_n$ makes the same selection even if it includes unused old points.
++On $\ker R_{\iota}$ the perturbation is zero, so the finite-window projection equals $P$ there.
++The full norm of the projection difference is bounded by the same finite-block norm:
++for an operator $L$ vanishing on the complement, $Lx=LR_{\iota}x$ and $\norm{R_{\iota}x}\le\norm x$.
++We have therefore proved
+ \begin{equation}\label{approxbounds}
+- \spec B^{(N)}\subset\sigma^{[\delta]}\cup\Sigma^{[\delta]},\qquad
+- \norm{P-Q^{(N)}}\le\theta,\quad
+- Q^{(N)}=E_{B^{(N)}}(O_{1/2}(\sigma)).
+-\end{equation}
+-To justify the last window on the finite block, a new eigenvalue near a selected $\sigma$ point
+-belongs to the full $\sigma$ window; one near a selected $\Sigma$ point has distance at least
+-$1-\delta>1/2$ from the full $\sigma$ set. Thus the full-set window makes the same selection as the finite-set window.
+-
+-\emph{Step 3: pass from resolvents to continuous functions.}
+-For $x\in\dom A$, $B^{(N)}x\to Bx$, because
+-$R_NVR_Nx-Vx=R_NV(R_Nx-x)+(R_N-I)Vx\to0$.
++ Q_{\iota}=E_{B_{\iota}}(O_{1/2}(S_n)),\qquad \norm{P-Q_{\iota}}\le\theta.
++\end{equation}
++All reductions concern bounded $A_n$; no preservation of $\dom A$ by $R_{\iota}$ is used.
++For an arbitrary positive gap, the common physical radius is
++$\rho=(\sqrt{d^2+4v^2}-d)/2$; it satisfies $\rho(d+\rho)=v^2$ and $\rho<d/2$ when $v<\sqrt3d/2$.
++The compressed norms only decrease, so the same radius works on every block.
++\lean{Proof/OperatorCompressionBound.lean}
++
++\emph{Step 3: continuous functional calculus along the net.}
++For $x\in\dom A=\dom B$, the preceding exactness gives $B_{\iota}x\to Bx$.
+ For either sign,
+ \[
+- (B^{(N)}\pm i)^{-1}(B\pm i)x-x
+- =(B^{(N)}\pm i)^{-1}(B-B^{(N)})x\longrightarrow0.
+-\]
+-Both inverses have norm at most one, and $(B\pm i)\dom A=\Hh$,
+-so the resolvents converge strongly on every vector.
+-Products of these uniformly bounded operators converge strongly too: if $S_N\to S$ and $T_N\to T$ strongly,
+-$\norm{S_NT_Nx-STx}\le\norm{S_N}\norm{(T_N-T)x}+\norm{(S_N-S)Tx}\to0$.
++ (B_{\iota}\pm i)^{-1}(B\pm i)x-x
++ =(B_{\iota}\pm i)^{-1}(B-B_{\iota})x\longrightarrow0.
++\]
++Both inverses have norm at most one and $(B\pm i)\dom A=\Hh$, so the resolvents converge strongly everywhere.
++Products converge strongly when the left factors have a common norm bound:
++\[
++ \norm{S_{\iota}T_{\iota}x-STx}\le\norm{S_{\iota}}\norm{(T_{\iota}-T)x}+\norm{(S_{\iota}-S)Tx}.
++\]
+ 
+ We need uniform approximation by the algebra generated by $1,(s+i)^{-1},(s-i)^{-1}$
+ on the one-point compactification $\R\cup\{\infty\}$.
+@@ -1174,58 +1200,61 @@
+ The trigonometric polynomials are polynomials in $z$ and $\overline z$, so their pullbacks belong to the resolvent algebra.
+ This proves the needed uniform density without an additional approximation theorem.
+ Uniform approximation and the spectral norm bound $\norm{f(T)}\le\norm f_\infty$
+-show that $f(B^{(N)})\to f(B)$ strongly for every continuous $f$ vanishing at infinity.
++show that $f(B_{\iota})\to f(B)$ strongly for every continuous $f$ vanishing at infinity.
+ For a precise estimate, choose a single algebra element $p$ with $\norm{f-p}_\infty<\varepsilon$.
+ Then
+ \[
+- \norm{(f(B^{(N)})-f(B))x}
+- \le2\varepsilon\norm x+\norm{(p(B^{(N)})-p(B))x}.
+-\]
+-Let $N\to\infty$ first, then $\varepsilon\downarrow0$.
+-In particular, continuous functions compactly supported outside
+-$K=\sigma^{[\delta]}\cup\Sigma^{[\delta]}$ vanish on $B$.
+-Use all rational intervals $(a,b)$ with $[a,b]\subset\R\setminus K$; they countably cover that open set.
+-Let $f_{a,b}(s)=(s-a)(b-s)$ on $[a,b]$ and zero elsewhere.
+-This is continuous, compactly supported outside $K$, and positive on $(a,b)$.
+-Since $f_{a,b}(B)=0$, for every vector $x$,
+-\[
+- \int|f_{a,b}(s)|^2\,\ip{x}{E_B(\dd s)x}=0.
+-\]
+-The sets where $f_{a,b}\ge1/m$, $m\ge1$, exhaust $(a,b)$, so that interval has zero spectral measure.
+-Countable union gives $E_B(\R\setminus K)=0$.
+-If $\lambda\notin K$, its distance $e$ from the closed set $K$ is positive.
+-The function $1/(s-\lambda)$ on $K$ is bounded, with $|s|/|s-\lambda|\le1+|\lambda|/e$.
+-Its calculus therefore maps into $\dom B$ and inverts $B-\lambda$ on both sides.
+-Thus $\spec B\subset K$, including when $B$ is unbounded.
+-
++ \norm{(f(B_{\iota})-f(B))x}
++ \le2\varepsilon\norm x+\norm{(p(B_{\iota})-p(B))x}.
++\]
++Let $\iota\to\infty$ first, then $\varepsilon\downarrow0$.
+ The same convergence holds for every bounded continuous $f$, even when it has no limit at infinity.
+-Take continuous cutoffs $0\le\eta_j\le1$, equal to one on $[-j,j]$ and zero outside $[-2j,2j]$.
+-For fixed $j$, $(1-\eta_j)(B^{(N)})x\to(1-\eta_j)(B)x$.
+-This uses only the already established compact-support calculus:
+-$(1-\eta_j)(B^{(N)})=I-\eta_j(B^{(N)})$, and $\eta_j$ has compact support.
+-The latter norm tends to zero as $j\to\infty$ by the spectral theorem.
+-Multiplying these remainder vectors by $f(B^{(N)})$ or $f(B)$ costs at most $\norm f_\infty$,
+-while $f\eta_j$ has compact support. More explicitly,
+-\[
+- \limsup_N\norm{(f(B^{(N)})-f(B))x}
+- \le2\norm f_\infty\norm{(1-\eta_j)(B)x}.
+-\]
+-This follows by writing $f(T)=(f\eta_j)(T)+f(T)(1-\eta_j)(T)$ for each operator $T$.
+-The compact-support difference tends to zero, and the two remainder norms each cost at most $\norm f_\infty$.
+-Letting $j\to\infty$ proves the assertion.
+-
+-\emph{Step 4: use one continuous selector.}
+-Choose a continuous function of $\dist(s,\sigma)$ which is one up to $\delta$,
+-linear from one to zero on $[\delta,1-\delta]$, and zero thereafter.
+-On the common spectral support $K$ it equals the indicator of $O_{1/2}(\sigma)$.
+-For example, if $\delta=1/4$, its transition interval is $[1/4,3/4]$.
+-The bounded continuous calculus just proved gives $Q^{(N)}x\to Qx$.
+-Here the selector is one on $\sigma^{[\delta]}$ and zero on $\Sigma^{[\delta]}$,
+-since the latter has distance at least $1-\delta$ from $\sigma$.
+-Thus it agrees with the prescribed open-window indicator on the entire common spectral support,
+-including the closed-neighborhood endpoints.
+-Pass to the limit in $\norm{(P-Q^{(N)})x}\le\theta\norm x$ for each vector $x$.
+-This proves the operator bound; scaling by $d$ proves Theorem~\ref{main}.
++For $j\ge0$, use the continuous cutoffs
++\[
++ \eta_j(s)=1-\left(\frac{s^2}{1+s^2}\right)^{j+1}.
++\]
++They satisfy $0\le\eta_j\le1$, vanish at infinity, and tend pointwise to one.
++If $M=\norm f_\infty$, then $f\eta_j$ vanishes at infinity too, since $|f\eta_j|\le M\eta_j$.
++For fixed $j$, the preceding calculus convergence applies to $\eta_j$ and $f\eta_j$.
++Writing $f(T)=(f\eta_j)(T)+f(T)(I-\eta_j(T))$ gives
++\begin{align*}
++ \norm{(f(B_{\iota})-f(B))x}
++ &\le\norm{((f\eta_j)(B_{\iota})-(f\eta_j)(B))x}\\
++ &\quad+M\norm{(I-\eta_j(B_{\iota}))x}+M\norm{(I-\eta_j(B))x}.
++\end{align*}
++The first term tends to zero; the middle remainder vector converges strongly to the last one.
++Thus the upper limit is at most $2M\norm{(I-\eta_j(B))x}$.
++This tends to zero as $j\to\infty$ by dominated convergence for the fixed spectral measure of $B$.
++This argument uses no countable dense set in $\Hh$ and works for the directed net.
++Lean obtains the scalar uniform density by Stone--Weierstrass on the one-point compactification,
++with the same resolvent algebra; the displayed estimates then give the same operator convergence.
++\lean{Proof/OperatorBoundedCalculus.lean}
++
++\emph{Step 4: identify the full-set window by scalar idempotence.}
++Choose the continuous function $g(s)$ of $r=\dist(s,\sigma)$ which is one for $r\le\delta$,
++linear from one to zero on $[\delta,1-\delta]$, and zero for $r\ge1-\delta$.
++On the perturbed finite block, localization gives $g(B_{\iota})=Q_{\iota}$:
++near $S_n$ it is one, while near $T_n$ its distance from the full $\sigma$ is at least $1-\delta$.
++On the complementary old pieces the same assertion follows by evaluating at their unchanged old eigenvalues.
++Thus this equality holds on the whole space, although the selector uses full $\sigma$ and $Q_{\iota}$ uses finite $S_n$.
++The bounded continuous calculus gives $Q_{\iota}\to G=g(B)$ strongly.
++Since $\norm{Q_{\iota}}\le1$ and $Q_{\iota}^2=Q_{\iota}$, the product estimate gives $G^2=G$.
++Multiplicativity of the spectral integral yields $(g^2-g)(B)=0$.
++For every vector $x$, its norm-square identity gives
++\[
++ 0=\norm{(g^2-g)(B)x}^2
++   =\int|g(s)^2-g(s)|^2\,\ip{x}{E_B(\dd s)x}.
++\]
++Consequently $g(s)\in\{0,1\}$ almost everywhere for this scalar measure.
++The strict affine transition has value one only where $\dist(s,\sigma)\le\delta<1/2$,
++and value zero only where $\dist(s,\sigma)\ge1-\delta>1/2$.
++At every such point it therefore equals $\one_{O_{1/2}(\sigma)}(s)$.
++Equality of the integrals on each vector proves $G=E_B(O_{1/2}(\sigma))=Q$.
++No common null set over all vectors, or separate limiting spectrum-containment assertion, is required.
++Passing to the limit in $\norm{(P-Q_{\iota})x}\le\theta\norm x$ proves the operator bound.
++Scaling by $d$ gives Theorem~\ref{main}; the constant was chosen in the matrix theorem before any Hilbert space or approximation.
++Uniqueness of the spectral measure on Borel sets makes the conclusion valid for every representing pair.
++\lean{Proof/OperatorSelectorLimits.lean}
+ \end{proof}
+ 
+ \section{The limiting projection at equality}\label{sec:end}
+@@ -1441,8 +1470,9 @@
+ For $0\le r<\sqrt3/2$, what is the supremum of $\norm{P-Q}$ under $\norm V\le rd$?
+ Can the group argument give a useful explicit function of $r$?
+ \end{question}
+-The present proof does not settle either question. Extending the completed matrix formalization
+-to the operator approximation and the limiting endpoint projection remains a separate task.
++The present proof does not settle either question. The matrix and operator open-range theorems,
++including the approximation and the scaled sharpness examples, are formalized in Lean.
++The limiting endpoint projection $Q_*$ remains a paper result.
+ 
+ \begin{thebibliography}{9}
+ \bibitem{seelmann2016}
+@@ -1452,6 +1482,9 @@
+ \bibitem{seelmann2021}
+ A. Seelmann, \emph{Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation problem},
+ Operators and Matrices \textbf{15} (2021), 1181--1188.
++\bibitem{sp01}
++\emph{The half-gap theorem for spectral subspaces}, supplied manuscript and Lean formalization,
++\href{https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold}{SP-01 repository}, revision \texttt{a793523}.
+ \bibitem{catalog}
+ \emph{Open Problems in Numerical Linear Algebra}, problem SP-02,
+ \href{https://github.com/ajt60gaibb/OpenProblemsInNLA}{catalog repository},
+@@ -1459,7 +1492,7 @@
+ \end{thebibliography}
+ 
+ \section*{AI disclosure}
+-GPT 6.3 Astra constructs the proof. Claude Opus 5.5 formalizes it in Lean.
++GPT 6.3 Astra constructs the proof. GPT 6.1 Sol formalizes it in Lean.
+ The author directs the research, verification and exposition. The proof has not been examined in depth by human
+ experts; the novelty of its ideas has not been established.
+ \end{document}

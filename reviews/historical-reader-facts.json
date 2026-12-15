@@ -1,0 +1,265 @@
+[
+  {
+    "test": 1,
+    "model": "GPT-6 (exact model not recorded)",
+    "verdict": "No substantive obstruction to the open-range theorem or endpoint limit after checked reconstructions; C14 has a minor support-set wording error.",
+    "tex": "reviews/revisions/sha256-acb510808eb4f4aa.tex",
+    "pdf": "reviews/revisions/sha256-8af257403c4ad6bd.pdf",
+    "tex_sha256": "acb510808eb4f4aa6e72108a07b5f9108a58317a348a898ff5c5fed61a39f5bc",
+    "pdf_sha256": "8af257403c4ad6bd789f551a821785d3273b83686f7c65cc982ed8e678acc393",
+    "original_report_sha256": "a0081f8c2bd96a403aca619efb1bda0c71073f99aa36c7818b11a37d8a91f019",
+    "checked_scope": [
+      "Entire 1106-line TeX",
+      "All 16 PDF pages as text",
+      "PDF page 1 and diagram visually",
+      "C01-C17 and all mathematical stages, including the then-separable operator passage and endpoint limit"
+    ],
+    "methods": [
+      "Written derivations and reconstructed domain/kernel/inequality/constant steps in marks.txt",
+      "Exact symbolic/rational cross-checks of parameter identities, endpoint polynomials and constants; not a formal proof",
+      "Page-one theorem/idea/picture/hand-example check"
+    ],
+    "change_verdicts": {
+      "C01": "correct",
+      "C02": "correct",
+      "C03": "correct",
+      "C04": "correct",
+      "C05": "correct",
+      "C06": "correct",
+      "C07": "correct",
+      "C08": "correct",
+      "C09": "correct",
+      "C10": "correct",
+      "C11": "correct",
+      "C12": "correct",
+      "C13": "correct",
+      "C14": "minor error: bump support is [-1,1], not contained in (-1,1); vanishing at |u|>=1 suffices",
+      "C15": "correct",
+      "C16": "correct",
+      "C17": "correct"
+    },
+    "open_marks": "M01-M23 are exposition reconstruction requests with checked completions; M16 includes the minor support error, M23 typography.",
+    "later_changes": [
+      "Coordinator repairs C18-C25 informed by the marks; reader 1 did not independently read these later insertions."
+    ],
+    "exclusions": [
+      "No novelty/literature certification.",
+      "No independent Lean build, kernel, or axiom verification.",
+      "No verdict transfers to later repairs or revisions.",
+      "No older manuscript/audit/review, external references or Lean files consulted."
+    ],
+    "did_write_checked_text": false
+  },
+  {
+    "test": 2,
+    "model": "GPT-6 (exact model not recorded)",
+    "verdict": "No theorem-level gap or incorrect constant after reconstructions; local derivative-description wording error R13/C21 has an immediate repair.",
+    "tex": "reviews/revisions/sha256-622ca62aba715586.tex",
+    "pdf": "reviews/revisions/sha256-fa0b963ac42a515b.pdf",
+    "tex_sha256": "622ca62aba7155864d7bef41c74294dbf04f2d6608acd720628b897e454e7708",
+    "pdf_sha256": "fa0b963ac42a515be7a62db3ddd9af41d21fa4656d33b56968f184b09324b2a6",
+    "original_report_sha256": "e1319c40c7b54882917889719cf3ff22514282f4818118fdff533fe32d86581e",
+    "checked_scope": [
+      "Entire 1241-line TeX",
+      "All 18 PDF pages as extracted text",
+      "C01-C25; operator passage and endpoint limit included"
+    ],
+    "methods": [
+      "Written derivations and R01-R33 reconstructions in marks.txt",
+      "Exact rational/symbolic polynomial, determinant, coefficient and constant checks",
+      "Page-one source/text content check; no visual PDF layout check"
+    ],
+    "change_verdicts": {
+      "C01": "correct",
+      "C02": "correct",
+      "C03": "correct",
+      "C04": "correct",
+      "C05": "correct",
+      "C06": "correct",
+      "C07": "correct",
+      "C08": "correct",
+      "C09": "correct",
+      "C10": "correct",
+      "C11": "correct",
+      "C12": "correct",
+      "C13": "correct",
+      "C14": "correct",
+      "C15": "correct",
+      "C16": "correct",
+      "C17": "correct",
+      "C18": "correct",
+      "C19": "correct",
+      "C20": "correct",
+      "C21": "local wording error: odd bump derivatives depend on u as well as (1-u^2)^(-1)",
+      "C22": "correct",
+      "C23": "correct",
+      "C24": "correct",
+      "C25": "correct"
+    },
+    "open_marks": "R01-R33 exposition requests with checked reconstructions; R13 is the literal derivative-description error.",
+    "later_changes": [
+      "Coordinator repairs C26-C29 informed by the marks; reader 2 did not independently check the later inserted text."
+    ],
+    "exclusions": [
+      "No novelty/literature certification.",
+      "No independent Lean build, kernel, or axiom verification.",
+      "No verdict transfers to later repairs or revisions.",
+      "No older manuscript/review/live paper/source snapshot/Lean file/external literature accessed."
+    ],
+    "did_write_checked_text": false
+  },
+  {
+    "test": 3,
+    "model": "GPT-6 (exact model not recorded)",
+    "verdict": "No mathematical error in written uniform matrix proof, its then-separable unbounded-operator passage or endpoint strong limit; C01-C29 correct; C30 external provenance unclear.",
+    "tex": "reviews/revisions/sha256-9ab853cfe22d1c5c.tex",
+    "pdf": "reviews/revisions/sha256-80c3bd8c8e91b83f.pdf",
+    "tex_sha256": "9ab853cfe22d1c5c402a04f60c416bff78566f7897b980683682c9416336df51",
+    "pdf_sha256": "80c3bd8c8e91b83f2ec8f77f5ecb0d7a82113874b97ff2be7dcb581747a08296",
+    "original_report_sha256": "177d3556afd16561fc7a57400e991b51c661a2bf1a90c452dca1b9252f3006a9",
+    "checked_scope": [
+      "All 1379 refreshed TeX lines reread from scratch",
+      "All 20 refreshed PDF pages rendered and read visually",
+      "All 46 lines of changes.md, C01-C30"
+    ],
+    "methods": [
+      "Whole-paper written mathematical check and eight detailed reconstructions",
+      "Exact Fraction arithmetic and SymPy zero-residual expansions",
+      "All-page visual inspection using pdftoppm streamed into memory; page-one content/layout check"
+    ],
+    "change_verdicts": {
+      "C01": "correct",
+      "C02": "correct",
+      "C03": "correct",
+      "C04": "correct",
+      "C05": "correct",
+      "C06": "correct",
+      "C07": "correct",
+      "C08": "correct",
+      "C09": "correct",
+      "C10": "correct",
+      "C11": "correct",
+      "C12": "correct",
+      "C13": "correct",
+      "C14": "correct",
+      "C15": "correct",
+      "C16": "correct",
+      "C17": "correct",
+      "C18": "correct",
+      "C19": "correct",
+      "C20": "correct",
+      "C21": "correct",
+      "C22": "correct",
+      "C23": "correct",
+      "C24": "correct",
+      "C25": "correct",
+      "C26": "correct",
+      "C27": "correct",
+      "C28": "correct",
+      "C29": "correct",
+      "C30": "unclear external provenance; not a mathematical objection"
+    },
+    "open_marks": "R01-R08 checked nonblocking exposition reconstructions; C30 provenance unverified.",
+    "later_changes": [
+      "Coordinator incorporated the eight completions as C31; this reader is not independent of those repairs and did not reread the C31 delivered revision.",
+      "The next independent reader subsequently checked the actual C31 insertions."
+    ],
+    "exclusions": [
+      "No novelty/literature certification.",
+      "No independent Lean build, kernel, or axiom verification.",
+      "No verdict transfers to later repairs or revisions.",
+      "No other manuscript/audit/review/Lean development or saved Lean snapshot consulted.",
+      "No independent C30 annotation provenance, build or axioms audit."
+    ],
+    "did_write_checked_text": false
+  },
+  {
+    "test": 4,
+    "model": "GPT 6.1 Sol",
+    "verdict": "Correct written mathematics under the stated hypotheses; all eight actual C31 insertions correct; no mathematical error or blocking ambiguity.",
+    "tex": "reviews/revisions/sha256-21e95eb1c54c5e57.tex",
+    "pdf": "reviews/revisions/sha256-afa98c185563d2ef.pdf",
+    "tex_sha256": "21e95eb1c54c5e57f3a95f3e8563759174faf233c177b7d00984a9f84ddfb089",
+    "pdf_sha256": "afa98c185563d2ef0afe5fd080152fa6e2b09fe5c5ec0645b030016aea9c6f45",
+    "original_report_sha256": "c36cee6bde58e52993571a61ad6800868c1e3076091f67b6f2a6ad72de2d4518",
+    "checked_scope": [
+      "Entire 1432-line TeX",
+      "All 21 PDF pages: page 1 rendered/visual, pages 2-21 extracted text",
+      "Entire change register C01-C31, with separate checks of eight actual C31 insertions"
+    ],
+    "methods": [
+      "Written whole-paper mathematical check and R01-R04 reconstructions",
+      "Exact rational checks of both endpoint polynomials and 16445/72, 8903/24",
+      "Full TeX reading to disambiguate extracted PDF mathematics"
+    ],
+    "change_verdicts": {
+      "C01-C31": "correct as mathematics in the frozen text",
+      "C30 external provenance": "unverified/outside mathematical scope",
+      "C31(1)": "correct",
+      "C31(2)": "correct",
+      "C31(3)": "correct",
+      "C31(4)": "correct",
+      "C31(5)": "correct",
+      "C31(6)": "correct",
+      "C31(7)": "correct",
+      "C31(8)": "correct"
+    },
+    "open_marks": "Four nonblocking reconstructions R01-R04; N01 stale change-log scope wording.",
+    "later_changes": [
+      "Coordinator inserted four completions as C32 and corrected scope wording; saved repairs.diff records the source change and one layout grouping.",
+      "Reader 4 did not independently read C32; reader 5 subsequently checked the actual four C32 insertions."
+    ],
+    "exclusions": [
+      "No novelty/literature certification.",
+      "No independent Lean build, kernel, or axiom verification.",
+      "No verdict transfers to later repairs or revisions.",
+      "No earlier drafts/reviews, live Lean, source snapshots, external sources, or other agents consulted.",
+      "Only page one visually checked; no full-document visual certification."
+    ],
+    "did_write_checked_text": false
+  },
+  {
+    "test": 5,
+    "model": "GPT 6.1 Sol",
+    "verdict": "C32 four actual fixes, C33 all 31 source correspondences and C34 formal scope/routes correct; no mathematical error found in changed passages; two nonblocking representation-exposition marks.",
+    "tex": "reviews/revisions/sha256-f5e883675f591845.tex",
+    "pdf": "reviews/revisions/sha256-786e6b52389e46aa.pdf",
+    "tex_sha256": "f5e883675f59184513bb38c122b181d0074e678dc3e1a4bbdf0c72baf4671174",
+    "pdf_sha256": "786e6b52389e46aa2168a06e958670ef26b14c8a57926b4b050efcd190e776c8",
+    "original_report_sha256": "3fca735657dfcff2b9715f3804dc032678933036304a2cbfd6412c59f4fea38f",
+    "checked_scope": [
+      "Complete frozen 22-page candidate TeX/PDF text",
+      "Every supplied change since reader 4, exact baseline and unified diff",
+      "C32-C34, correspondence maps, blueprint, and pinned 86a294c declaration/import/assembly sources"
+    ],
+    "methods": [
+      "Written mathematical insertion review",
+      "Exact baseline/diff equality check",
+      "Read declarations, hypotheses, imports and assembly paths for all 31 labels; checked three public matrix targets and representation/route differences",
+      "Independently hashed pinned files; no Lean execution",
+      "PDF text extraction only on all 22 pages; no visual-page inspection"
+    ],
+    "change_verdicts": {
+      "C32 reflection": "correct",
+      "C32 degenerate PSD criterion": "correct",
+      "C32 inverse coefficient": "correct",
+      "C32 translated pairs": "correct",
+      "C33 31-label correspondence": "correct subject to nonblocking M01-M02 representation exposition",
+      "C34 scope and routes": "correct"
+    },
+    "open_marks": "M01-M02 nonblocking real-to-complex coefficient/real-Gram representation bridges.",
+    "later_changes": [
+      "Coordinator inserted the two explanations as C35; repairs.diff preserves those later insertions.",
+      "No subsequent reader verdict or repair recheck for C35 is recorded in block 3.",
+      "All later operator Lean proofs, net/approxOn/selector changes, new scope tags, and corrected disclosure are outside this historical verdict."
+    ],
+    "exclusions": [
+      "No novelty/literature certification.",
+      "No independent Lean build, kernel, or axiom verification.",
+      "No verdict transfers to later repairs or revisions.",
+      "No prior review contents, live repository, Lean/kernel/axiom execution, or literature/novelty audit.",
+      "At the frozen revision, operators and endpoint limit remained paper-only; correspondence certified the completed matrix scope only."
+    ],
+    "did_write_checked_text": false
+  }
+]

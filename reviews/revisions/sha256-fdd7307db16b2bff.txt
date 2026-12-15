@@ -1,0 +1,50 @@
+# Blueprint
+
+Challenge uses SP-01's spectral projections and open neighborhoods; θ precedes all matrix data.
+Block 2 generalized sharpness to every d>0; block 3 proves this scaled 2×2 statement.
+Differences from paper: matrices only; separation ≥d; finite sets; θ≥0; no operator case or Q_*.
+Source `paper/paper.tex`: SHA-256 `e5dc72a26fcc588ea3e937fcf42f41c51d882cbe6e35cfd942a07b6d925de27b`.
+All three public theorems are closed; no missing estimate is added to their hypotheses.The map covers every labeled paper statement. Names are basenames/modules in `Proof`; scalar group lemmas are in `Proof.GroupParameters`.
+**Paper** means the paper's argument, including finite coefficient/real-Gram representations.
+**Finite route** means the configuration-dependent catalog simplification.
+All Section 2–6 inputs are connected to the public uniform theorem.
+| Paper statement | Lean declaration or module | Argument and status |
+|---|---|---|
+| main, catalog consequence | `NLA.SP02.off_diagonal_threshold` | Finite route; closed for every d>0 |
+| main, uniform matrix assertion | `NLA.SP02.off_diagonal_threshold_uniform` | Paper; closed for every dimension and d>0 |
+| endpoint 2×2 example | `NLA.SP02.off_diagonal_threshold_sharp` | Paper, scaled; closed for every d>0 |
+| loc | `offDiagonal_spectral_localization`, `localized_eigenvalue_in_groupBand` | Paper Schur/sign argument; checked |
+| par | `GroupParameters.ofHalfWidth`, `SpectralGroups`, `GroupBands` | Paper groups/parameters; checked |
+| param2 | `GroupParameters` | Paper scalar identities/bounds; checked |
+| g | `kernelG_closedFormula`, `LaplaceKernel` | Paper Laplace Gram integral; checked |
+| F | `kernelF_inverse`, `KernelPositivity` | Paper positive geometric series; checked |
+| ids | `kernelAB_identity`, `kernelB_identity` | Paper identities; checked |
+| kernel, target | `GroupParameters.kernel_inequality`, `GroupParameters.kernel_inequality_gain` | Paper case split and gain; checked |
+| M | `kernel_residual_eq_quadratic` | Paper expansion; checked |
+| det | `coefficient_determinant` | Paper determinant/interior case; checked |
+| diag | `CoefficientKernel`, `ExteriorKernel` | Paper completion of squares; checked |
+| hard | `HardScalarBound`, `HardKernel` | Paper concave quadratic/endpoints; checked |
+| mult | `kernel_inverse_multiplier_bound` | Paper Gram argument on coefficients; checked |
+| one | `single_group_band_weight_gain`, `single_group_complement_norm` | Paper both conclusions; checked |
+| single | same two declarations | Paper gain 1/225 and norm ≥1/2; checked |
+| first | `spectral_rows_two_bounds` | Paper, real parts of actual complex Gram matrices; checked |
+| second | `spectral_rows_two_bounds` | Paper, same real-Gram representation; checked |
+| third | `spectral_rows_signed_identity` | Paper signed identity; checked |
+| distance | `canonical_windowMass_bounds`, `canonical_foreign_weight_ge_one` | Paper interval geometry; checked |
+| tel | `reciprocal_around_uniform_loss` | Paper first/next-window cases, finite telescoping; checked |
+| telineq | `canonical_quantitative_cancellation` | Paper reciprocal gain and weighted Cauchy–Schwarz; checked |
+| nonzero | `canonical_distribution_estimates` | Paper actual spectral rows, Z≥1/12; checked |
+| penalty | `canonical_distribution_estimates` | Paper actual rows and η_M; checked |
+| sing | `exists_projection_norm_attainer`, `spectral_projection_singular_equations` | Paper norm-attainer/normal equation; checked |
+| arb | `exists_spectral_separation_constant` | Paper Fourier bump, cancellation, derivative integral; checked |
+| ytail | `uniform_y_tail`, `normalized_attainer_margin` | Paper; checked and assembled |
+| ztail | `uniform_group_tail`, `own_row_tail_mass_le` | Paper cutoff/direct-sum triangle; checked and assembled |
+| moments | `spectral_moments_from_tails`, `normalized_attainer_margin` | Paper layer cake; all three bounds assembled |
+| absolute | `paper_uniform_margin`, `normalized_attainer_margin` | Paper explicit γ; checked and assembled |
+| uniform | `uniform_normalized_bound`, `off_diagonal_threshold_uniform` | Paper directed gaps and rescaling; closed |
+
+Catalog defects use `GroupDefect`, `CanonicalDefect`, `ProjectionGap`: **finite route**, closed;
+strict uncovered tails replace η_M and the paper's positive-mass argument. [Full derivation](notes/finite-catalog-route.md).
+Fourier convention in arb: Mathlib exp(−2πitξ), flows at 2πt/l, factor absorbed in C₀.
+Maps: [block 2](notes/block-2-map.md), [block 3](notes/block-3-map.md).
+Sections 7–8 (sec:lim, sec:end) remain on paper and have no Lean tags; all earlier section labels organize this map.

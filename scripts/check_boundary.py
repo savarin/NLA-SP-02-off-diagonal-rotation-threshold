@@ -197,7 +197,7 @@ def main() -> None:
         mode="w", suffix=".lean", prefix="_palomar_axioms_",
         dir=".", delete=False
     ) as scratch:
-        scratch.write(f"import {manifest['solution_module']}\n")
+        scratch.write(f"module\n\npublic import {manifest['solution_module']}\n")
         scratch.writelines(f"#print axioms {name}\n" for name in all_names)
         scratch_path = pathlib.Path(scratch.name)
     try:

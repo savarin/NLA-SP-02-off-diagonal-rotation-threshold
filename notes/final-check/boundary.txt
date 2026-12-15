@@ -1,0 +1,34 @@
+slot.py: exit, exit 0, peak 1.6 GiB, cleanup complete; output kept outside the result repository
+=== Palomar package preflight ===
+[1/5] PASS: closed Comparator schema; 6 theorems, zero definition holes
+[2/5] PASS: lean/Challenge.lean: 204 lines, 10157 bytes; direct imports permitted
+[3/5] Building Challenge and Solution ...
+      PASS: both modules build
+[4/5] PASS: v0.4 metadata has required publication fields
+      NLA.SP02.off_diagonal_threshold: ['Classical.choice', 'Quot.sound', 'propext']
+      NLA.SP02.off_diagonal_threshold_uniform: ['Classical.choice', 'Quot.sound', 'propext']
+      NLA.SP02.off_diagonal_threshold_sharp: ['Classical.choice', 'Quot.sound', 'propext']
+      NLA.SP02.operator_off_diagonal_threshold: ['Classical.choice', 'Quot.sound', 'propext']
+      NLA.SP02.operator_off_diagonal_threshold_uniform: ['Classical.choice', 'Quot.sound', 'propext']
+      NLA.SP02.operator_off_diagonal_threshold_sharp: ['Classical.choice', 'Quot.sound', 'propext']
+[5/5] PASS: selected declarations use only permitted axioms
+=== PREFLIGHT PASSED ===
+Next release gate: protected Comparator/NanoDa run.
+        8.04 real         1.79 user         5.28 sys
+          1207549952  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+              249148  page reclaims
+                8613  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               49203  voluntary context switches
+               60351  involuntary context switches
+           530039859  instructions retired
+           274841688  cycles elapsed
+            13697792  peak memory footprint

@@ -2,9 +2,18 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "Result.main_theorem"
+    "NLA.SP02.off_diagonal_threshold",
+    "NLA.SP02.off_diagonal_threshold_uniform",
+    "NLA.SP02.off_diagonal_threshold_sharp",
+    "NLA.SP02.operator_off_diagonal_threshold",
+    "NLA.SP02.operator_off_diagonal_threshold_uniform",
+    "NLA.SP02.operator_off_diagonal_threshold_sharp"
   ],
   "definition_names": [],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
-  "enable_nanoda": false
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
 }

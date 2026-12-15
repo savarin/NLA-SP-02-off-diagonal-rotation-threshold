@@ -1,0 +1,269 @@
+{
+  "record_kind": "Portable transcription of a fresh reader record; no mathematical content changed.",
+  "original_record_sha256": "dd0ebcff142875d3a511a4a708e5c113a738aaeb1c707f4c432fead2cbe34c97",
+  "facts": {
+    "reviewer": "GPT-6 (exact model not exposed), fresh independent reader; did not write the paper",
+    "model_identity_exposed": "Codex, based on GPT-6 per session instructions; no more precise runtime model identifier exposed",
+    "verdict": "PASS: no mathematical gap found in the frozen written argument or any added/changed mathematical passage",
+    "evidence_status": "Independently checked written mathematical argument; formal statement scope statically checked, prior formal execution results only reported by coordinator",
+    "frozen_read_sha256": {
+      "README.md": "fc20b4e5a03633b018f71f5f50fcbb9e4a5a6f35e293628deda08bdcefa4ad4e",
+      "hashes.json": "5174facbd94e2f9ede9db769b50088fdd1bccc8f5e57bfacc5a5f103ba64cd60",
+      "paper.tex": "c87c03ee6e8deb9dd00084e1eeb73f782c794efc2f16eb4c4b49a0beaa964674",
+      "paper.pdf": "88129cdd7e5cbf551bab55eb1b9ccfbadbb7cbbf9b2837d9190f4eeb0492a9a3",
+      "paper-text.txt": "b4e1cf451c9690f2eb9fd94c040e12a72772d6c04d6789bb3d016e349d1f017b",
+      "changes-from-last-reader.diff": "6a0a9b76e0a56a5d1f96d29c816505c9d71d14e44a952aaf345b38790b16a0df"
+    },
+    "pdf_text_binding": "Local pdftotext -layout extraction exactly equals paper-text.txt and has 23 page breaks",
+    "repository_commit_read": "dbc6d897877183b7e9852ad7664a5b79905a5627",
+    "checked_steps": [
+      {
+        "id": "main-scope",
+        "location": "Sections 1, 6-9",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Uniform absolute theta<1 for all complex Hilbert spaces, possibly unbounded self-adjoint A, closed nonempty spectral split separated by d>0, bounded self-adjoint off-diagonal V with norm<sqrt(3)d/2; endpoint limit separately paper-only.",
+        "independent_reconstruction": [
+          "Scaling A,V by d maps the physical open window of radius d/2 to radius 1/2 and preserves projections and the universal theta.",
+          "The 2 by 2 endpoint example has roots -d/2,3d/2, norm V=sqrt(3)d/2, Q=0 and norm(P-Q)=1; it invalidates every larger strict threshold.",
+          "At interior v the lower projection has Q11=(1+1/sqrt(1+4v^2))/2, so distance squared=(1-1/sqrt(1+4v^2))/2 and limiting distance=1/2."
+        ]
+      },
+      {
+        "id": "localization",
+        "location": "Section 2",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Finite matrices with old gap at least 1; v^2<3/4 and delta(1+delta)=v^2.",
+        "independent_reconstruction": [
+          "The Schur complement has positive upper and negative lower quadratic forms whenever the respective same-side distance products exceed v^2. Self-adjointness cancels cross terms in Re<Jx,Sx>, so injectivity and finite-dimensional invertibility follow.",
+          "Outside both delta-neighborhoods the smaller same-side distance exceeds delta and the larger exceeds 1+delta.",
+          "For each Sigma hull, the products on a<=t<=h+delta are bounded below by b(L+b)=3/4 and strictly above 3/4 respectively. Reflection covers the other side without a symmetry assumption.",
+          "An intervening sigma point forces consecutive Sigma hulls at least 2 apart, yielding disjoint interiors of enlarged windows."
+        ]
+      },
+      {
+        "id": "kernel-positivity",
+        "location": "Section 3.1",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "h>=0, H=h+1, L=2h+1, b>0 with b(L+b)=3/4, a=h+b, real u,w in (-1,1).",
+        "independent_reconstruction": [
+          "Recomputed b<=1/2, a<=L/2, beta<=b/2, p<=3/4 and Hp<=9/8.",
+          "The L2 feature sqrt(b)exp[-s/2-st(1-u^2)] realizes g; g<b and |beta*u*w+g|<p permit the pointwise geometric series for F, with positive terms.",
+          "Product Gram features prove positivity under products; F>=1/p and A=gF, B=1+(1-p+beta*u*w)F are positive. The scalar identities follow on multiplication by denominators."
+        ]
+      },
+      {
+        "id": "C35-complex-residual",
+        "location": "New paragraph after Lemma 3.2",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Real symmetric residual matrices suffice for complex coefficient positivity.",
+        "independent_reconstruction": [
+          "For z=x+i*y and real symmetric R, z*Rz=x^T R x+y^T R y+i(x^T R y-y^T R x), and the last term vanishes.",
+          "Every Gram norm used here is represented by a real symmetric kernel, including after real diagonal multiplication; its complex coefficient form splits identically. Thus the finite real coefficient proof transfers to complex coefficients without losing cross terms."
+        ]
+      },
+      {
+        "id": "kernel-inequality",
+        "location": "Section 3.2",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Interior |r|<=h and exterior |r|>=h+2, with stated strict-gain regimes.",
+        "independent_reconstruction": [
+          "Recomputed residual coefficient matrix M00=ah+(1-p)m, M11=ah+beta*m, off diagonal ar, determinant m((1-p)beta*m-abH). Interior diagonals and determinant are nonnegative, including the degenerate case.",
+          "Exterior square completion gives lambda=((1-p)m-LH)/(1+hL/(bm)). For L<=sqrt(6) this is nonnegative; r>=h+3 gives numerator>=5/4 and denominator<=3.",
+          "For L>=sqrt(6), b<3/10 and p<=9/20. If m>=L(L+1), numerator>=m/20 and denominator<=1+L, giving gain>1/100.",
+          "In the remaining range define U by Ufi=ui*fi; beta||Uf||^2<=p||f||^2 makes it well-defined even for singular Grams. A spanning eigenbasis makes c+U and c^2-U^2 invertible for c>1.",
+          "Projection of the L2 feature onto q(s)=exp[-s(t(c^2-1)-1/2)] gives nu/((c^2-u^2)(c^2-w^2))<=g. Applying this to f and Uf cancels the weighted ||Uf||^2 term and proves the displayed inverse multiplier bound.",
+          "The substitution into the residual yields W*D(m)/(4j(m+K)). The lower quadratic D0 is concave; both endpoint expansions were independently recomputed in exact rational polynomial arithmetic, with no mesh.",
+          "The rational lower bounds are 16445/72>200 and 8903/24>200. Therefore D>=4L/25 and the residual coefficient>=4/375>1/100. Exact expansion records are in exact-checks.json."
+        ]
+      },
+      {
+        "id": "C35-real-Gram-rows",
+        "location": "New paragraphs before Proposition 4.1 proof",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Complex spectral rows can be replaced by real Grams for all required pairings, including repeated old eigenvalues.",
+        "independent_reconstruction": [
+          "For real x, x^T Re(G)x=||sum_i x_i v_i||^2>=0. For real symmetric K, transposed Hermitian entries cancel imaginary parts in sum Kij Gij.",
+          "Real part commutes with finite sums and multiplication by the real diagonal Ds, so both PSD inequalities and the signed anticommutation identity survive.",
+          "Parseval on an orthonormal old eigenbasis gives ||Es y||^2=sum_{j:sj=s}|<ej,y>|^2, so summing coefficient rows retains repeated-eigenvalue masses."
+        ]
+      },
+      {
+        "id": "one-group",
+        "location": "Section 4",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Finite group supported in |lambda-c|<a, y=(I-P)z.",
+        "independent_reconstruction": [
+          "The equations Es Vzi=(lambda_i-s)Es zi give the two block norm Gram inequalities. Anticommutation V(2P-I)+(2P-I)V=0 gives the signed matrix equality.",
+          "Pairing with A,B and the equality multiplier cancels the sigma kernels to (r^2-H^2)A>=0 and yields the stated Sigma residual. F/(200H)>=1/(200Hp)>=1/225 supplies the gain.",
+          "A norm-attaining restricted-P vector obeys Hq<=aq+v*sqrt(1-q^2); H-a>=1/2 gives q^2<=3/4 and ||y||>=||z||/2."
+        ]
+      },
+      {
+        "id": "cancellation",
+        "location": "Section 5",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Finite canonical groups, old s in Sigma, tau>=1/2 and tau<=dist(s,sigma).",
+        "independent_reconstruction": [
+          "Direct integration of (x-s)^-2 over another group window gives 1/wi. Disjoint interiors give total reciprocal<=1/tau; weighted Cauchy-Schwarz converts this to the vector inequality.",
+          "When dist(s,sigma)<=M, use the nearer own-window endpoint. Either a unit gap costs at least 1/((M+5)(M+6)), or an improved window with near end<=M+6 costs at least 1/(225D(D+1)). A first unimproved window has length<4 and forces this alternative within one further window.",
+          "The reciprocal bound improves by kappa_M; positivity of the reciprocal sum gives positive denominator and 1/S>=tau+kappa_M*tau^2>=tau+kappa_M/4.",
+          "Summed one-group inequalities give other-group mass<=Z, own mass<=2Z and sum||yi||^2>=1/4, hence Z>=1/12. Expanding Z-sum tau||Esy-xi||^2 and weighted Cauchy-Schwarz gives the penalty<=2sqrt(ZY)."
+        ]
+      },
+      {
+        "id": "projection-singular",
+        "location": "Section 6, new Lean tag",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Worst finite-dimensional vector, including rho=0.",
+        "independent_reconstruction": [
+          "A minimizing vector for F(I-P)F satisfies Fy=rho^2 z, FPz=(1-rho^2)z. Then Qy=y-rho^2 z, (I-P)Qy=q^2 y and ||Qy||^2=q^2 rho^2; none requires dividing by rho."
+        ]
+      },
+      {
+        "id": "uniform-matrix",
+        "location": "Section 6",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Finite matrices, fixed C0 independent of dimensions and v below the threshold.",
+        "independent_reconstruction": [
+          "The smooth bump has integrable inverse Fourier transform k and tk by three integrations by parts. Gaussian damping verifies its Fourier transform directly; spectral frequencies separated by l have zero k-average.",
+          "The flow derivative uses AX-XB=-EA(I)V EB(J), giving ||EA(I)EB(J)||<=C0||V||/l. Adjoints reverse the order.",
+          "Applying separation to the singular equations gives the y-tail<=4C0*rho/t and the B-tail<=4C0/t. Splitting each group into B-tail and complement, then taking the group direct-sum triangle inequality, gives the own-row tail<=6C0/t.",
+          "The layer identity yields Y<=(1+16C0^2)rho^2, Z<=1+36C0^2 and weighted own-row tail<=72C0^2/M.",
+          "At M=1728C0^2 the weighted tail is<=1/24, so near own-row mass>=1/(24M). Reverse triangle at rho<=1/(2sqrt(24M)) and the penalty give rho>=eta_M/(192MD*). These are the stated positive gamma bounds.",
+          "Exchange old labels, use complementary localized new windows, and combine the two directed norms to get ||P-Q||<=sqrt(1-gamma^2). Empty blocks and zero F are direct cases."
+        ]
+      },
+      {
+        "id": "operator-domain",
+        "location": "Section 7 introduction and adjoint paragraph",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Arbitrary complex Hilbert space, unbounded self-adjoint A, bounded self-adjoint V.",
+        "independent_reconstruction": [
+          "Subtracting the bounded V-functional in the adjoint-domain criterion proves Dom(A+V)*=Dom A* and (A+V)*=A*+V*; hence the original domain is preserved."
+        ]
+      },
+      {
+        "id": "operator-nearest-labels",
+        "location": "Section 7 Step 1",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Each old set is a nonempty closed subset of the real line; no Hilbert-space separability.",
+        "independent_reconstruction": [
+          "Every subset of R is separable; finite nearest-point sets containing fixed representatives give a Borel simple a_n, with tie-breaking by index. On sigma choose sigma points; outside sigma choose Sigma points. Disjointness gives a_n^-1(sigma)=sigma on all R.",
+          "The choices converge pointwise on sigma union Sigma, with squared error<=2s^2+2R^2. This is integrable against each domain vector scalar spectral measure, proving A_n x->A x by dominated convergence.",
+          "Boundedness and finite spectrum follow from the finite range; pushforward spectral projections yield E_An(sigma)=P. Read the matching SimpleFunc.approxOn definitions and error/convergence lemmas in OperatorApproximation.lean."
+        ]
+      },
+      {
+        "id": "operator-net",
+        "location": "Section 7 Step 2",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Directed pairs (n,F), with finite F subset H ordered by inclusion.",
+        "independent_reconstruction": [
+          "The finitely many old spectral components of F span a finite-dimensional reducing space for bounded A_n and P; summing the components contains each x in F.",
+          "For each fixed x, eventually F contains x so R_i x=x. Eventually F contains both x,Vx, yielding R_i V R_i x=Vx exactly. No common countable dense sequence or preservation of Dom A by R_i is assumed.",
+          "The compression remains self-adjoint and off-diagonal because R_i commutes with P; its norm is at most ||V||."
+        ]
+      },
+      {
+        "id": "operator-block-labels",
+        "location": "Section 7 Step 2",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Finite cover S_n,T_n may include old values unused by the reducing block.",
+        "independent_reconstruction": [
+          "Each cover set is nonempty because fixed labelled input points are mapped into that label; all range values retain the old gap.",
+          "On a block with both actual labels, apply the matrix theorem to those actual spectral parts. Localization near an actual sigma value is inside the cover window, while localization near an actual Sigma value has distance>=1-delta from every cover S_n point. Unused points therefore do not alter selection.",
+          "If one actual label is absent, off-diagonal compression is zero and selection equals the old block projection. On the infinite complement compression is zero, so its finite-cover window likewise equals P.",
+          "The projection difference vanishes on the complement, and Lx=LR_i x bounds its whole-space norm by the finite-block norm."
+        ]
+      },
+      {
+        "id": "operator-physical-radius",
+        "location": "Section 7 Step 2 final paragraph",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Positive lower gap d and common norm bound v>=0.",
+        "independent_reconstruction": [
+          "rho=(sqrt(d^2+4v^2)-d)/2 satisfies rho(d+rho)=v^2 and rho>=0. For v<sqrt(3)d/2, sqrt(d^2+4v^2)<2d and rho<d/2.",
+          "Every compression has norm<=v and gap>=d; the same physical radius remains valid on every block, rather than selecting different radii for different compressions."
+        ]
+      },
+      {
+        "id": "operator-resolvents",
+        "location": "Section 7 Step 3 beginning",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Net core convergence on Dom B and self-adjoint approximants.",
+        "independent_reconstruction": [
+          "For y=(B plus or minus i)x, the resolvent identity gives (B_i plus or minus i)^-1 y-x=(B_i plus or minus i)^-1(B-B_i)x->0. Surjectivity of B plus or minus i and the norm<=1 resolvent estimate establish strong convergence on every vector.",
+          "The two-term product estimate needs only a common left-factor norm bound; resolvents and their finite products satisfy this. Sums and scalar multiples therefore give the resolvent algebra convergence along the same net."
+        ]
+      },
+      {
+        "id": "operator-continuous-calculus",
+        "location": "Section 7 Step 3 circle density and cutoffs",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "No separability assumption; bounded continuous scalar f.",
+        "independent_reconstruction": [
+          "The Cayley coordinate maps the one-point compactification bijectively onto the circle, inverse i(1+z)/(1-z)=-cot(theta/2). Fejer coefficients, positivity, mean-one and the off-zero bound of its kernel give the displayed uniform approximation estimate.",
+          "Uniform approximation by one fixed algebra element p bounds the functional calculus error by 2epsilon||x|| plus the p-error. Take the directed-net limit first, then epsilon->0; this proves the C0 assertion.",
+          "eta_j=1-(s^2/(1+s^2))^(j+1) lies in [0,1], vanishes at infinity, and tends pointwise to 1. Both eta_j and f eta_j are C0. At fixed j, the remainder vector I-eta_j(B_i) converges strongly to I-eta_j(B).",
+          "The limsup error is at most 2||f||infty||(I-eta_j(B))x||. Dominated convergence for this one fixed vector measure makes it tend to zero; no dominated convergence theorem for arbitrary nets is being used."
+        ]
+      },
+      {
+        "id": "operator-selector",
+        "location": "Section 7 Step 4",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "delta<1/2, fixed continuous distance selector based on full sigma.",
+        "independent_reconstruction": [
+          "On finite perturbed blocks the full selector is 1 near S_n and 0 near T_n, by the old full-set gap. On the unperturbed complement evaluate at old labelled points. Therefore g(B_i)=E_Bi(O_1/2(S_n)) on the whole space.",
+          "Strong bounded-continuous calculus yields Q_i->G=g(B). Since ||Q_i||<=1, the product estimate transfers Q_i^2=Q_i to G^2=G.",
+          "The norm-square spectral identity for (g^2-g)(B) gives g^2=g almost everywhere for each scalar vector measure. The only scalar idempotent values of this selector are 1 at distance<=delta and 0 at distance>=1-delta. Thus g agrees with the full open-window indicator for that measure.",
+          "Integrals agree on each vector, giving G=Q without a simultaneous null set across H or a separate limiting spectrum-containment proof. Pointwise norm limits give ||P-Q||<=theta. Borel uniqueness transfers the conclusion to every representing pair."
+        ]
+      },
+      {
+        "id": "endpoint-nonseparable",
+        "location": "Section 8, scope changed by Section 1",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Threshold equality on arbitrary complex Hilbert spaces; claim concerns the strong limiting projection Q*, not the open-window Q.",
+        "independent_reconstruction": [
+          "D={dist(s,sigma)=1/2} is countable because the complement of the closed real set has countably many interval components and each contributes at most two points. This uses separability of R only.",
+          "Norm resolvent convergence B_t->B follows from bounded perturbation size (1-t)||V||. The bounded continuous calculus and explicit lower/upper ramps imply Q_t x->Qx for every x with E_B(D)x=0, taking t->1 before epsilon->0.",
+          "For a boundary eigenvector both old blocks are at distance>=1/2. The inverse (A1-lambda)^-1 has norm<=2 and maps into Dom A1. Spectral upper/lower pieces of x preserve Dom A0 by second moments.",
+          "Re<Jx,Sx>=0 splits into two nonnegative forms. On any nonzero side the same-side nearest distances obey a*e>=3/4; form equality forces a*e=3/4 and {a,e}={1/2,3/2}.",
+          "Equality in the spectral lower bound, inverse upper bound, and coupling norm bound concentrates x and C*x at the stated old eigenvalues and gives CC*x=(3/4)x. The span of (x,0),(0,C*x) is a two-dimensional domain-reducing subspace for A and V. Reflection gives the lower-side sign correctly.",
+          "Each pair has eigenvalues u+1/2 plus or minus sqrt(1+3t^2)/2 and nonzero gap through t=1. For t<1 the selected branch is the one from sigma, including when other full-set old points exist. The elementary projection formula gives convergence on the pair.",
+          "Every boundary eigenvector is the sum of its upper/lower pair contributions. Countable spectral additivity identifies E_B(D)H with the closed span of boundary eigenspaces, even if individual eigenspaces are nonseparable. Contraction bounds extend the strong Cauchy property from finite sums to this closed span.",
+          "Strong limits preserve projection identities and self-adjointness. Commutation with the norm-convergent resolvents proves domain reduction for B; it also preserves boundary eigenspaces. Off D it equals Q; on D it is an arbitrary subprojection, giving the stated sandwich. The open-range uniform theta passes to the strong limit."
+        ]
+      },
+      {
+        "id": "lean-statements",
+        "location": "Section 1.2, Lean tags, Section 9 ending",
+        "status": "checked written derivation; no mathematical gap found",
+        "claim_and_assumptions": "Static statement-scope inspection only, target repository HEAD dbc6d897877183b7e9852ad7664a5b79905a5627.",
+        "independent_reconstruction": [
+          "Read the entire Challenge.lean and Solution.lean. The public targets are the matrix catalog, matrix uniform, matrix sharpness, operator catalog, operator uniform, and operator sharpness results.",
+          "The operator targets use complete complex inner-product spaces with no separability typeclass, self-adjoint partial linear maps with bounded perturbation on the original domain, positive lower gaps, closed nonempty split sets and strict smallness. Uniform theta precedes the Hilbert space.",
+          "Each operator bound quantifies over every representing PVM pair, while existence is separately conjoined. Solution also exposes unconditional spectral representation existence and Borel projection uniqueness. Sharpness is scaled for every d>0.",
+          "All 17 displayed Lean tag file paths exist. Read the full key approximation, compression-bound, bounded-calculus, selector-limit and uniform operator files for the newly claimed correspondence. This is neither a full dependency audit nor a compilation/kernel/checker replay.",
+          "No endpoint-limit theorem is claimed formalized; its paper-only classification is accurate."
+        ]
+      }
+    ],
+    "actual_gaps": [],
+    "optional_exposition_preferences": [
+      {
+        "location": "lean/Solution.lean introductory module comment",
+        "note": "The static header still says unfinished Solution and describes only three matrix targets. This is a stale comment, not a proof or statement gap; the six declarations below are present."
+      }
+    ],
+    "exclusions": [
+      "No Lean, Lake, Comparator or NanoDa execution; no independent verification of their reported prior passing runs.",
+      "No exhaustive source-level proof audit of all Lean dependencies or library ports.",
+      "No network access or independent bibliographic, novelty, license-provenance, historical or AI-authorship authentication.",
+      "No paper, result repository, Lean or frozen candidate mutation; only this review report and external review records were created.",
+      "No contacts or delegation; no .env files opened, searched or copied."
+    ],
+    "arithmetic_record": "exact-checks.json contains independently reconstructed exact polynomial identities, rational bounds and inspected Lean source hashes."
+  }
+}
