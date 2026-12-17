@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
-"""List every named public Proof theorem and the completed public targets."""
+"""Write scripts/checks/AxiomAudit.lean: `#print axioms` for every named Proof theorem and the six targets.
+
+Run after `lake build`:   uv run scripts/checks/generate_axiom_audit.py && lake env lean scripts/checks/AxiomAudit.lean
+Every line it prints must list only propext, Classical.choice and Quot.sound.
+"""
 from pathlib import Path
 import re
 
-root = Path(__file__).resolve().parent.parent
+root = Path(__file__).resolve().parents[2]
 names = []
 for path in sorted((root / "lean/Proof").glob("*.lean")):
     blocks = []
@@ -25,5 +29,5 @@ text += "".join(f"#print axioms {name}\n" for name in names)
 targets = re.findall(r"^theorem ((?:operator_)?off_diagonal_threshold(?:_sharp|_uniform)?)\b",
                      (root / "lean/Solution.lean").read_text(), re.MULTILINE)
 text += "".join(f"#print axioms NLA.SP02.{name}\n" for name in targets)
-(root / "lean/AxiomAudit.lean").write_text(text)
+(root / "scripts/checks/AxiomAudit.lean").write_text(text)
 print(f"Generated {len(names)} Proof theorem checks and {len(targets)} completed public targets.")
