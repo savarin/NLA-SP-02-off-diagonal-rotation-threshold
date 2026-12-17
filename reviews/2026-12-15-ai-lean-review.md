@@ -2,7 +2,7 @@
 
 **Verdict: correct.** No actual gap, circular premise or unused required transfer bridge was found.
 
-**What was read:** fourteen exact source files in [the ordered source manifest](operator-assembly-source-inputs.json),
+**What was read:** fourteen exact source files in [the ordered source manifest](2026-12-15-ai-lean-review/operator-assembly-source-inputs.json),
 including OperatorUniform, the block/complement/selector files, Challenge-corresponding Solution and their dependencies.
 Aggregate SHA-256: `7f1c75905e128c408d97755790743ae8cbb0ab2312bcfc6176fec71f4be017b3`.
 The manifest specifies the path labels, order, byte lengths and per-file hashes and preserves every frozen source file.
@@ -23,7 +23,7 @@ The manifest specifies the path labels, order, byte lengths and per-file hashes 
 - Intrinsic Borel uniqueness handles every representing final PVM; scaled sharpness retains all endpoint conclusions.
 
 **What was not checked:** no reader builds, Comparator, independent kernels or axiom execution; no novelty/literature audit.
-The separate local machine-check facts are in [the operator verification record](../notes/operator-checkpoint-6.json).
+The separate local machine-check facts are in [the operator verification record](https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold/blob/7972a19/notes/operator-checkpoint-6.json).
 
 **Subsequent changes:** Solution's introductory comment was corrected; no theorem type or proof changed.
 The final public check is bound to the current Lean/build input manifest, independently of descriptive edits.

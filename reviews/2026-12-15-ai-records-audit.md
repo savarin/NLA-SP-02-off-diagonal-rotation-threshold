@@ -3,7 +3,7 @@
 **Verdict: correct after repairs.** All identified factual inconsistencies were repaired and rechecked.
 
 **What was read:** the exact source/record snapshots and SHA-256 hashes in
-[the audit input manifest](records-audit-inputs.json), including README, yaml, BLUEPRINT, supporting maps,
+[the audit input manifest](2026-12-15-ai-records-audit/records-audit-inputs.json), including README, yaml, BLUEPRINT, supporting maps,
 review records, verification-input script/manifest and the unchanged paper source/PDF.
 Frozen copies preserve the read descriptive-file versions, independently of later prose edits.
 

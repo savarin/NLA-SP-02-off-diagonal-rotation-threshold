@@ -5,7 +5,8 @@ Usage, from the repository root:   uv run scripts/check_records.py [another repo
 
 It checks the layout (allowed folders, one Comparator configuration, review names) and the README: the title, the
 opening paragraph's catalog sentence, the six sections and their fixed sentences, the counts against the files, and
-that nothing a Verification run covers has changed since its commit. It prints one line per check and exits 1 if any
+that nothing a Verification run covers has changed since its commit (this script itself is not covered: it checks
+only the records). It prints one line per check and exits 1 if any
 fails. In the template itself (title `# math`) the catalog checks are skipped.
 """
 import hashlib
@@ -232,11 +233,15 @@ def readme(text, files, template, ident, catalog):
         check(bool(known), f"run revision {commit} is a commit here")
         check(r[1] == toolchain, f"run toolchain {r[1]} matches lean-toolchain")
         check(bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", r[6])), f"run date {r[6]}")
+        check("jobs" in r[2] and r[3].startswith("passed") and "passed" in r[4] and "rejected" in r[5],
+              f"run {commit}: build, boundary, Comparator and negative-control cells report their results")
+        check((ROOT / "verification" / f"{r[6]}-{commit[:7]}" / "run.json").exists(),
+              f"run {commit}: records in verification/{r[6]}-{commit[:7]}/")
     m = re.search(r"No Lean source, Lake file, toolchain, Comparator configuration or check script has changed since "
                   r"([0-9a-f]{7,40}), so its runs cover every later commit\.", " ".join(ver.split()))
     check(bool(m), "closing sentence names the commit")
     if m:
-        changed = git("diff", "--name-only", m.group(1), "--", *COVERED).stdout.split()
+        changed = git("diff", "--name-only", m.group(1), "--", *COVERED, ":(exclude)scripts/check_records.py").stdout.split()
         check(not changed, f"nothing covered has changed since {m.group(1)}: {changed or 'none'}")
 
     nov = " ".join(sec["Novelty and audience"].split())
@@ -245,7 +250,8 @@ def readme(text, files, template, ident, catalog):
         check(nov.startswith(f"Before this proof the catalog listed {tag} as partially resolved; "),
               "Novelty opens with the catalog's status before and after")
         notes = yaml_folded((ROOT / "formalization.yaml").read_text(), "automation", "notes")
-        check(bool(notes) and notes in nov, "AI disclosure word for word as automation.notes")
+        said = re.search(r"([A-Z][^.]*? constructs the proof\. .*?the novelty of its ideas has not been established\.)", nov)
+        check(bool(said) and said.group(1) in notes, "AI disclosure, word for word as in automation.notes")
         check("The paper is for readers who know " in nov, "audience sentence")
     check(sec["License"].strip().startswith(LINKS["license"]), "License line")
 

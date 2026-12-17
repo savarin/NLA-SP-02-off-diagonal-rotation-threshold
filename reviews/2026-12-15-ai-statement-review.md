@@ -3,7 +3,7 @@
 **Verdict: correct.** The three operator statements faithfully extend the catalog, with arbitrary-Hilbert scope.
 
 **What was read:** the independent Challenge and definition/quantifier correspondence note frozen in
-[the source-input manifest](operator-statement-source-inputs.json).
+[the source-input manifest](2026-12-15-ai-statement-review/operator-statement-source-inputs.json).
 Challenge SHA-256: `afb5b6c096743c15cbaffc1ae472c915c9df229d66a37a33ec415b9fd9538e24`.
 SP-01's public definitions at a793523, the catalog question and the supplied operator-passage argument were compared.
 The Challenge bytes are unchanged since this statement review.
@@ -25,4 +25,4 @@ The Challenge bytes are unchanged since this statement review.
 This review approved the statement and route before the operator proofs; it did not claim their closure.
 
 **Subsequent changes:** the net, nearest-point approximation, calculus and selector assembly are checked separately
-in [the assembly review](2026-12-15-operator-assembly-review.md) and the current paper review.
+in [the assembly review](2026-12-15-ai-lean-review.md) and the current paper review.

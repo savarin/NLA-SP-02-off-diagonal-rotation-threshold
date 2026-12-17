@@ -1,4 +1,3 @@
-slot.py: exit, exit 0, peak 4.0 GiB, cleanup complete; output kept outside the result repository
 [1/3] Baseline: Comparator must accept comparator.json as written
       Baseline accepted
 [2/3] Changing the statement of NLA.SP02.off_diagonal_threshold ...
@@ -13,21 +12,4 @@ error: Challenge and solution theorem statement do not match: 'NLA.SP02.off_diag
 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NLA.SP02.off_diagonal_threshold, NLA.SP02.off_diagonal_threshold_uniform, NLA.SP02.off_diagonal_threshold_sharp, NLA.SP02.operator_off_diagonal_threshold, NLA.SP02.operator_off_diagonal_threshold_uniform, NLA.SP02.operator_off_diagonal_threshold_sharp, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
 PASS: Comparator rejected the changed statement
 Restoring the original Challenge and rebuilding ...
-      230.27 real       186.25 user        56.49 sys
-          4221009920  maximum resident set size
-                   0  average shared memory size
-                   0  average unshared data size
-                   0  average unshared stack size
-             2893907  page reclaims
-              379883  page faults
-                   0  swaps
-                   0  block input operations
-                   0  block output operations
-                   0  messages sent
-                   0  messages received
-                   3  signals received
-              328091  voluntary context switches
-              695608  involuntary context switches
-          7224811915  instructions retired
-          4680929572  cycles elapsed
-            14713672  peak memory footprint
+slot.py: exit, exit 0, peak 4.0 GiB, cleanup complete

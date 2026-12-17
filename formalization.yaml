@@ -45,7 +45,7 @@ sources:
     note: >-
       The interval integration in the paper's reciprocal-gain lemma adapts the supplied SP-01 argument.
       Generic partial-operator, bounded-perturbation, matrix and spectral-support helpers are reused
-      with their Apache-2.0 notices. Per-file provenance is recorded in notes/operator-foundation-sources.json.
+      with their Apache-2.0 notices. Per-file provenance is recorded in verification/operator-foundation-sources.json.
   - title: "Notes on the subspace perturbation problem for off-diagonal perturbations"
     authors: ["Albrecht Seelmann"]
     type: "paper"
@@ -82,7 +82,7 @@ sources:
     note: >-
       Apache-2.0 library, with copyright and author notices retained, on Lean 4.37.0-rc1 and Mathlib
       31ce06ea. The port moves module to the first line and includes SP-01's spectral extensions.
-      Source and copied hashes are in notes/spectral-port-hashes.json. No library theorem assumes SP-02.
+      Source and copied hashes are in verification/spectral-port-hashes.json. No library theorem assumes SP-02.
 
 status:
   scope: >-

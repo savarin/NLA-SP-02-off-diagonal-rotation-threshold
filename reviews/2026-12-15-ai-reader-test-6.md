@@ -32,8 +32,8 @@ The runtime told the reader only that it was based on GPT-6; Codex's session log
 - No Lean/Lake execution, Comparator or NanoDa replay; no exhaustive dependency audit.
 - No literature, novelty or external provenance certification; no visual-layout certification by this reader.
 
-**Evidence:** [detailed reconstructions](operator-paper-reconstruction.json),
-[exact arithmetic and inspected-source hashes](operator-paper-exact-checks.json).
+**Evidence:** [detailed reconstructions](2026-12-15-ai-reader-test-6/operator-paper-reconstruction.json),
+[exact arithmetic and inspected-source hashes](2026-12-15-ai-reader-test-6/operator-paper-exact-checks.json).
 The writer separately rendered and inspected all 23 pages; LaTeX emitted no layout/reference warnings.
 
 **Changes after this check:** the paper source/PDF remain unchanged. Solution's introductory comment was corrected

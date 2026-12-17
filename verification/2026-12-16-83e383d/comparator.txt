@@ -1,4 +1,3 @@
-slot.py: exit, exit 0, peak 4.0 GiB, cleanup complete; output kept outside the result repository
 WARNING: Sandbox disabled, this run is not trustworthy.
 Resolving dependencies
 Building Challenge
@@ -12,25 +11,25 @@ warning: lean/Challenge.lean:186:8: declaration uses `sorry`
 Build completed successfully (6005 jobs).
 Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NLA.SP02.off_diagonal_threshold, NLA.SP02.off_diagonal_threshold_uniform, NLA.SP02.off_diagonal_threshold_sharp, NLA.SP02.operator_off_diagonal_threshold, NLA.SP02.operator_off_diagonal_threshold_uniform, NLA.SP02.operator_off_diagonal_threshold_sharp, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
 Building Solution
-⚠ [7433/7629] Replayed Proof.SpectralGroups
+⚠ [7434/8065] Replayed Proof.SpectralGroups
 warning: lean/Proof/SpectralGroups.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7435/7629] Replayed Proof.GroupCancellation
+⚠ [7436/8065] Replayed Proof.GroupCancellation
 warning: lean/Proof/GroupCancellation.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7437/7629] Replayed Proof.GroupBands
+⚠ [7438/8065] Replayed Proof.GroupBands
 warning: lean/Proof/GroupBands.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7447/7629] Replayed Proof.SpectralGram
+⚠ [7448/8065] Replayed Proof.SpectralGram
 warning: lean/Proof/SpectralGram.lean:25:0: automatically included section variable(s) unused in theorem `Proof.realGram_posSemidef`:
   [Fintype I]
 consider restructuring your `variable` declarations so that the variables are not in scope or explicitly omit them:
@@ -93,14 +92,14 @@ warning: lean/Proof/SpectralGram.lean:117:8: `spectralProjection_two_gram_bounds
 Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
 
 Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
-⚠ [7451/7629] Replayed Proof.SingleGroupGram
+⚠ [7452/8065] Replayed Proof.SingleGroupGram
 warning: lean/Proof/SingleGroupGram.lean:103:36: Variable name `hG₁` is not explicitly referenced.
 
 Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
   [apply] _hG₁
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [7453/7629] Replayed Proof.SpectralRows
+⚠ [7454/8065] Replayed Proof.SpectralRows
 warning: lean/Proof/SpectralRows.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -143,7 +142,7 @@ warning: lean/Proof/SpectralRows.lean:73:8: `spectral_rows_two_bounds` does not 
 Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
 
 Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
-⚠ [7455/7629] Replayed Proof.SpectralSigned
+⚠ [7456/8065] Replayed Proof.SpectralSigned
 warning: lean/Proof/SpectralSigned.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -204,13 +203,13 @@ warning: lean/Proof/SpectralSigned.lean:102:8: `spectral_rows_signed_identity` d
 Consider replacing this hypothesis with the corresponding instance of `Finite` and using `Fintype.ofFinite` in the proof, or removing it entirely.
 
 Note: This linter can be disabled with `set_option linter.unusedFintypeInType false`
-⚠ [7463/7629] Replayed Proof.SchurReduction
+⚠ [7464/8065] Replayed Proof.SchurReduction
 warning: lean/Proof/SchurReduction.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7465/7629] Replayed Proof.DirectionalSchur
+⚠ [7466/8065] Replayed Proof.DirectionalSchur
 warning: lean/Proof/DirectionalSchur.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -228,20 +227,20 @@ Hint: The binding can be removed (if unused) or named `_` (if used implicitly). 
   [apply] _ham
 
 Note: This linter can be disabled with `set_option linter.unusedVariables false`
-⚠ [7469/7629] Replayed Proof.SpectralLocalization
+⚠ [7470/8065] Replayed Proof.SpectralLocalization
 warning: lean/Proof/SpectralLocalization.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7471/7629] Replayed Proof.LocalizationScalar
+⚠ [7472/8065] Replayed Proof.LocalizationScalar
 warning: lean/Proof/LocalizationScalar.lean:75:22: Unused tactic linter: `<;>` can be replaced with `;`.
 
 Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: lean/Proof/LocalizationScalar.lean:75:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [7473/7629] Replayed Proof.SpectralBand
+⚠ [7474/8065] Replayed Proof.SpectralBand
 warning: lean/Proof/SpectralBand.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -251,19 +250,19 @@ warning: lean/Proof/SpectralBand.lean:42:12: `if_pos` has been deprecated: Use `
 
 Hint: Replace the deprecated name:
   i̵f̵_̵p̵o̵s̵i̲t̲e̲_̲e̲q̲_̲l̲e̲f̲t̲
-⚠ [7475/7629] Replayed Proof.SingleGroupMoment
+⚠ [7476/8065] Replayed Proof.SingleGroupMoment
 warning: lean/Proof/SingleGroupMoment.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7477/7629] Replayed Proof.GroupDefect
+⚠ [7478/8065] Replayed Proof.GroupDefect
 warning: lean/Proof/GroupDefect.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7481/7629] Replayed Proof.CanonicalDefect
+⚠ [7482/8065] Replayed Proof.CanonicalDefect
 warning: lean/Proof/CanonicalDefect.lean:17:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -272,7 +271,7 @@ Note: This linter can be disabled with `set_option linter.style.openClassical fa
 warning: lean/Proof/CanonicalDefect.lean:28:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [7483/7629] Replayed Proof.GroupLocalization
+⚠ [7484/8065] Replayed Proof.GroupLocalization
 warning: lean/Proof/GroupLocalization.lean:16:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -290,19 +289,19 @@ Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus fa
 warning: lean/Proof/GroupLocalization.lean:72:22: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [7485/7629] Replayed Proof.Rescale
+⚠ [7486/8065] Replayed Proof.Rescale
 warning: lean/Proof/Rescale.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7487/7629] Replayed Proof.Main
+⚠ [7488/8065] Replayed Proof.Main
 warning: lean/Proof/Main.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7493/7629] Replayed Proof.Sharpness
+⚠ [7494/8065] Replayed Proof.Sharpness
 warning: lean/Proof/Sharpness.lean:17:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -344,7 +343,7 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 warning: lean/Proof/Sharpness.lean:134:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [7495/7629] Replayed Proof.UniformReciprocal
+⚠ [7496/8065] Replayed Proof.UniformReciprocal
 warning: lean/Proof/UniformReciprocal.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -383,13 +382,13 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: lean/Proof/UniformReciprocal.lean:185:25: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [7497/7629] Replayed Proof.WindowGeometry
+⚠ [7498/8065] Replayed Proof.WindowGeometry
 warning: lean/Proof/WindowGeometry.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7499/7629] Replayed Proof.SingleGroupGain
+⚠ [7500/8065] Replayed Proof.SingleGroupGain
 warning: lean/Proof/SingleGroupGain.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -419,7 +418,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: lean/Proof/SingleGroupGain.lean:142:31: this tactic is never executed
 
 Note: This linter can be disabled with `set_option linter.unreachableTactic false`
-⚠ [7501/7629] Replayed Proof.UniformWindowBudget
+⚠ [7502/8065] Replayed Proof.UniformWindowBudget
 warning: lean/Proof/UniformWindowBudget.lean:17:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -444,7 +443,7 @@ Note: This linter can be disabled with `set_option linter.unusedTactic false`
 warning: lean/Proof/UniformWindowBudget.lean:117:74: Used `tac1 <;> tac2` where `(tac1; tac2)` would suffice
 
 Note: This linter can be disabled with `set_option linter.unnecessarySeqFocus false`
-⚠ [7503/7629] Replayed Proof.CanonicalQuantCancellation
+⚠ [7504/8065] Replayed Proof.CanonicalQuantCancellation
 warning: lean/Proof/CanonicalQuantCancellation.lean:14:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -458,7 +457,7 @@ The difference between `let` and `letI` is that `letI` inlines the value.
 But this is not relevant for proofs because of proof irrelevance.
 
 Note: This linter can be disabled with `set_option linter.style.haveILetI false`
-⚠ [7505/7629] Replayed Proof.QuantitativePenalty
+⚠ [7506/8065] Replayed Proof.QuantitativePenalty
 warning: lean/Proof/QuantitativePenalty.lean:15:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -467,13 +466,13 @@ Note: This linter can be disabled with `set_option linter.style.openClassical fa
 warning: lean/Proof/QuantitativePenalty.lean:66:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [7507/7629] Replayed Proof.SingleGroupNorm
+⚠ [7508/8065] Replayed Proof.SingleGroupNorm
 warning: lean/Proof/SingleGroupNorm.lean:18:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
 
 Note: This linter can be disabled with `set_option linter.style.openClassical false`
-⚠ [7509/7629] Replayed Proof.CanonicalDistribution
+⚠ [7510/8065] Replayed Proof.CanonicalDistribution
 warning: lean/Proof/CanonicalDistribution.lean:18:12: please avoid 'open (scoped) Classical' statements: this can hide theorem statements which would be better stated with explicit decidability statements.
 Instead, use `open Classical in` for definitions or instances, the `classical` tactic for proofs.
 For theorem statements, either add missing decidability assumptions or use `open Classical in`.
@@ -491,7 +490,7 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 warning: lean/Proof/CanonicalDistribution.lean:145:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
-⚠ [7519/7629] Replayed Proof.SeparationFlow
+⚠ [7520/8065] Replayed Proof.SeparationFlow
 warning: lean/Proof/SeparationFlow.lean:28:2: Try this: 
   letI̵
 
@@ -1101,6 +1100,12 @@ Note: This linter can be disabled with `set_option linter.style.longLine false`
 warning: lean/Proof/OperatorBoundedCalculus.lean:110:100: This line exceeds the 100 character limit, please shorten it!
 
 Note: This linter can be disabled with `set_option linter.style.longLine false`
+⚠ [8027/8065] Replayed Proof.OperatorSupport
+warning: lean/Proof/OperatorSupport.lean:1:1: * `-/`:
+Copyright too short!
+
+
+Note: This linter can be disabled with `set_option linter.style.header false`
 ⚠ [8029/8065] Replayed Proof.OperatorApproximation
 warning: lean/Proof/OperatorApproximation.lean:68:54: `if_pos` has been deprecated: Use `ite_eq_left` instead
 
@@ -1342,21 +1347,4 @@ nanoda kernel accepts the solution
 Running Lean default kernel on solution
 Lean default kernel accepts the solution
 Your solution is okay!
-      145.02 real       143.07 user        27.75 sys
-          4221566976  maximum resident set size
-                   0  average shared memory size
-                   0  average unshared data size
-                   0  average unshared stack size
-             1637142  page reclaims
-              130558  page faults
-                   0  swaps
-                   0  block input operations
-                   0  block output operations
-                   0  messages sent
-                   0  messages received
-                   0  signals received
-              134273  voluntary context switches
-              324857  involuntary context switches
-          4637001065  instructions retired
-          3172885801  cycles elapsed
-            15680328  peak memory footprint
+slot.py: exit, exit 0, peak 4.0 GiB, cleanup complete
