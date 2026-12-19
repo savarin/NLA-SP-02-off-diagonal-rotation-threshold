@@ -11,8 +11,9 @@ It checks the rules of TEMPLATE.md's rule table that a script can check:
 - the shaped documents: README (title, opening sentence, six sections, fixed sentences, counts against the files,
   nothing a Verification run covers changed since its commit), BLUEPRINT headings, the reviews index, the yaml
   fields, comparator.json, the Lake package name and the paper's front matter;
-- the frozen evidence: every SHA-256 an audit cites matches a file version in the history, and no copy in
-  reviews/revisions/ duplicates a file the history already holds.
+- the frozen evidence: every SHA-256 an audit cites matches a file version in the history, or has a row in the
+  reviews index's table of cited files kept elsewhere (a link at a fixed commit, "lost: …" or "not published: …"),
+  and no copy in reviews/revisions/ duplicates a file the history already holds.
 With --template it also lists every machinery file behind the template's current version, and compares the Lake
 files with the template's. It prints one line per check and exits 1 if any fails. This script, record_run.py and
 template-files.json are not covered by a run: they check and record, and decide nothing about the proof.
@@ -58,6 +59,7 @@ COMPARATOR_KEYS = ["challenge_module", "solution_module", "theorem_names", "defi
 YAML_KEYS = ["version", "project", "classification", "sources", "status", "automation", "fidelity", "review",
              "alignment"]
 DIFFERENCES = "## Differences from the template"
+ELSEWHERE = "## Cited files kept elsewhere"
 KINDS = "referee|mathematics-check|reader-test|statement-review|lean-review|records-audit"
 REVIEW = re.compile(rf"^\d{{4}}-\d{{2}}-\d{{2}}-(ai|human)-({KINDS})(-(\d+|round-one))?(\.md)?$")
 COMMANDS = ["lake exe cache get && lake build", "uv run scripts/check_boundary.py", "bash scripts/run_comparator.sh",
@@ -285,18 +287,45 @@ def history_blobs():
     return sha, outside
 
 
+def kept_elsewhere():
+    """The reviews index's table of cited files kept elsewhere: fingerprint -> where."""
+    text = read("reviews/README.md") or ""
+    heading = re.search(rf"^{re.escape(ELSEWHERE)}[ \t]*$", text, flags=re.M)
+    if not heading:
+        return {}
+    part = re.split(r"^## ", text[heading.end():], maxsplit=1, flags=re.M)[0]
+    return {re.sub(r"[^0-9a-f]", "", r[0]): r[2] for r in table(part, "| SHA-256 | File | Where |") or []
+            if len(r) == 3}
+
+
 def evidence(files):
     audits = [f for f in files if f.startswith("reviews/") and f.count("/") == 1 and f.endswith(".md")
               and f != "reviews/README.md"]
     if not audits or git("rev-parse", "HEAD").returncode:
         return
     sha, outside = history_blobs()
-    unmatched = []
+    kept = kept_elsewhere()
+    unmatched, unkept, used = [], [], set()
     for a in audits:
-        for cited in set(re.findall(r"(?<!Aggregate )SHA-256[^`\n]{0,30}`([0-9a-f]{6,64})", read(a))):
-            if not any(h.startswith(cited) for h in sha):
+        for cited in set(re.findall(r"(?<!Aggregate )SHA-256[^`]{0,30}`([0-9a-f]{6,64})", read(a))):
+            if any(h.startswith(cited) for h in sha):
+                continue
+            key = next((k for k in kept if len(k) >= 8 and (k.startswith(cited) or cited.startswith(k))), None)
+            if key is None:
                 unmatched.append(f"{a.split('/')[1]}: {cited}")
-    check(not unmatched, f"every SHA-256 an audit cites matches a file version here: unmatched {unmatched or 'none'}")
+                continue
+            used.add(key)
+            where = kept[key]
+            if not (re.search(r"https://\S*/[0-9a-f]{40}/", where) or where.startswith(("lost: ", "not published: "))):
+                unkept.append(key[:8])
+    check(not unmatched, "every SHA-256 an audit cites matches a file version here or has a row under "
+          f"\"{ELSEWHERE[3:]}\" in reviews/README.md: unmatched {unmatched or 'none'}")
+    check(not unkept, "each such row links the file at a fixed commit, or says \"lost: …\" or \"not published: …\": "
+          f"{unkept or 'all do'}")
+    found = [k[:8] for k in kept if any(h.startswith(k) for h in sha)]
+    check(not found, f"no row lists a file the history holds: {found or 'none'}")
+    spare = [k[:8] for k in kept if k not in used and k[:8] not in found]
+    check(not spare, f"every row is cited by an audit: {spare or 'all are'}")
     copies = [ln.split("\t", 1) for ln in git("ls-tree", "-r", "HEAD", "reviews/revisions").stdout.splitlines()]
     current = {ln.split()[2] for ln in git("ls-tree", "-r", "HEAD").stdout.splitlines()
                if not ln.split("\t", 1)[1].startswith("reviews/")}

@@ -13,7 +13,10 @@ it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
 
 1. **Verdict**, in one line: correct, correct after fixes, or gap found.
 2. **What was read**: the file, its revision and its SHA-256. If that revision is not a commit of
-   this repository, keep a byte-for-byte copy in `revisions/`, so anyone can check the hash.
+   this repository, keep a byte-for-byte copy in `revisions/`, so anyone can check the hash. A cited
+   file that is someone else's is linked at a fixed commit instead; one that is lost, or must not be
+   published, says so with its reason. Both go in a `| SHA-256 | File | Where |` table under
+   `## Cited files kept elsewhere`, after this folder's other sections.
 3. **Who**: the reviewer as the subject, by model or name ("GPT 6.1 Sol read…"), and whether they
    took any part in writing the text they checked.
 4. **What was checked**, step by step, and how: by hand, numerically, or in Lean.
@@ -45,6 +48,9 @@ Each audit was a fresh GPT 6.1 Sol agent with no part in writing what it checked
 source; the kernel checks are in the README's Verification section. The runtime told the agents only that they were
 based on GPT-6, so the frozen copies and JSON input records name them "GPT-6" or "Codex"; Codex's session logs record
 GPT 6.1 Sol for all nine. No human has reviewed any revision.
+
+The original report that each of reader tests 1 to 5 summarizes, the file its record cites by SHA-256, is kept
+byte for byte as `report.md` in that test's folder (added 19 December 2026).
 
 ## What changed since the last audit
 

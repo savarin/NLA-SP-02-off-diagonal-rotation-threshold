@@ -51,7 +51,9 @@ Every file has one of four kinds, and `scripts/check_records.py` checks each kin
   are fixed.
 - **Frozen evidence** (the audits in `reviews/`, copies in `reviews/revisions/`, the run records in
   `verification/`): never edited once committed. Every SHA-256 an audit cites must match a file version in the
-  history; a copy belongs in `revisions/` only when the revision read is not a commit of this repository.
+  history, or have a row in the reviews index's table of cited files kept elsewhere: a link at a fixed commit for
+  someone else's file, or "lost: …" or "not published: …" with the reason. A copy belongs in `revisions/` only when
+  the revision read is not a commit of this repository.
 
 The script checks structure; whether a section answers its question is for a reviewer.
 
