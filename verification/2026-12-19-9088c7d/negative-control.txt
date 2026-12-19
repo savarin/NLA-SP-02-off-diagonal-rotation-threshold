@@ -1,0 +1,15 @@
+slot.py: exit, exit 0, peak 4.0 GiB, cleanup complete
+[1/3] Baseline: Comparator must accept comparator.json as written
+      Baseline accepted
+[2/3] Changing the statement of NLA.SP02.off_diagonal_threshold ...
+[3/3] Comparator must now reject NLA.SP02.off_diagonal_threshold ...
+
+Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+  [apply] _hτ
+
+Note: This linter can be disabled with `set_option linter.unusedVariables false`
+Build completed successfully (8065 jobs).
+error: Challenge and solution theorem statement do not match: 'NLA.SP02.off_diagonal_threshold'
+Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, NLA.SP02.off_diagonal_threshold, NLA.SP02.off_diagonal_threshold_uniform, NLA.SP02.off_diagonal_threshold_sharp, NLA.SP02.operator_off_diagonal_threshold, NLA.SP02.operator_off_diagonal_threshold_uniform, NLA.SP02.operator_off_diagonal_threshold_sharp, propext, Quot.sound, Classical.choice, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+PASS: Comparator rejected the changed statement
+Restoring the original Challenge and rebuilding ...
