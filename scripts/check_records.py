@@ -1,15 +1,25 @@
 #!/usr/bin/env python3
 """Check that a result repository's records follow the template's standard.
 
-Usage, from the repository root:   uv run scripts/check_records.py [another repository to check]
+Usage, from the repository root:   uv run scripts/check_records.py [another repository] [--template ../math]
+In the template only:              uv run scripts/check_records.py --write-manifest <version>
 
-It checks the layout (allowed folders, one Comparator configuration, review names) and the README: the title, the
-opening paragraph's catalog sentence, the six sections and their fixed sentences, the counts against the files, and
-that nothing a Verification run covers has changed since its commit (this script and record_run.py are not covered:
-they check and record, and decide nothing about the proof). It prints one line per check and exits 1 if any
-fails. In the template itself (title `# math`) the catalog checks are skipped. A formalization of a published
-theorem (a folder name with no catalog ID) has no paper/, a Source row and source table in place of the paper's, and
-"Attribution and audience" in place of "Novelty and audience".
+It checks the rules of TEMPLATE.md's rule table that a script can check:
+- the layout: the top-level entries, paper/, lean/, support/, verification/, reviews/ and the Comparator file;
+- the machinery: every file listed in scripts/template-files.json matches its hash there, unless support/README.md
+  names it under "## Differences from the template", with a reason;
+- the shaped documents: README (title, opening sentence, six sections, fixed sentences, counts against the files,
+  nothing a Verification run covers changed since its commit), BLUEPRINT headings, the reviews index, the yaml
+  fields, comparator.json, the Lake package name and the paper's front matter;
+- the frozen evidence: every SHA-256 an audit cites matches a file version in the history, and no copy in
+  reviews/revisions/ duplicates a file the history already holds.
+With --template it also lists every machinery file behind the template's current version, and compares the Lake
+files with the template's. It prints one line per check and exits 1 if any fails. This script, record_run.py and
+template-files.json are not covered by a run: they check and record, and decide nothing about the proof.
+
+Profiles: the template itself (title `# math`) skips the catalog checks; a formalization of a published theorem (a
+folder name with no catalog ID) has a paper/ holding only README.md (the source), a Source row and source table in
+place of the paper's, and "Attribution and audience" in place of "Novelty and audience".
 """
 import hashlib
 import json
@@ -18,21 +28,44 @@ import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else Path(__file__).resolve().parent.parent
+ARGS = sys.argv[1:]
+TEMPLATE_ROOT = Path(ARGS[ARGS.index("--template") + 1]).resolve() if "--template" in ARGS else None
+MANIFEST_VERSION = ARGS[ARGS.index("--write-manifest") + 1] if "--write-manifest" in ARGS else None
+POSITIONAL = [a for i, a in enumerate(ARGS)
+              if not a.startswith("--") and (i == 0 or ARGS[i - 1] not in ("--template", "--write-manifest"))]
+ROOT = Path(POSITIONAL[0]).resolve() if POSITIONAL else Path(__file__).resolve().parent.parent
 CATALOGS = {"NLA": "OpenProblemsInNLA"}
 SECTIONS = ["Status", "Main results", "How to check it", "Verification", "Novelty and audience", "License"]
 TOP = {".github", ".gitignore", "BLUEPRINT.md", "comparator.json", "formalization.yaml", "lake-manifest.json",
        "lakefile.toml", "lean-toolchain", "lean", "LICENSE", "paper", "README.md", "reviews", "scripts",
-       "TEMPLATE.md", "verification", "certificates"}
+       "TEMPLATE.md", "verification", "support"}
 PAPER = {"README.md", "paper.tex", "paper.pdf", "refs.bib", "style.sty", "figures"}
 SCRIPTS = {"build.py", "check_boundary.py", "check_records.py", "negative_control.sh", "negative-control.json",
-           "record_run.py", "run_comparator.sh", "checks"}
+           "record_run.py", "run_comparator.sh", "checks", "template-files.json"}
+LEAN = {"Challenge.lean", "Solution.lean", "Proof.lean", "Proof"}
+ALL = ("result", "formalization", "template")
+MACHINERY = {".gitignore": ALL, "LICENSE": ALL, "lean-toolchain": ALL, "TEMPLATE.md": ALL,
+             ".github/workflows/build.yml": ALL, ".github/workflows/palomar-preflight.yml": ALL,
+             "scripts/build.py": ALL, "scripts/check_boundary.py": ALL, "scripts/check_records.py": ALL,
+             "scripts/negative_control.sh": ALL, "scripts/record_run.py": ALL, "scripts/run_comparator.sh": ALL,
+             "paper/README.md": ("result", "template"), "paper/style.sty": ("result", "template"),
+             "reviews/README.md#guide": ALL}
+MANIFEST = "scripts/template-files.json"
+BLUEPRINT = ["Target", "Proof route", "Key lemmas", "Pitfalls", "Code mapping"]
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+COMPARATOR_KEYS = ["challenge_module", "solution_module", "theorem_names", "definition_names", "permitted_axioms",
+                   "enable_nanoda"]
+YAML_KEYS = ["version", "project", "classification", "sources", "status", "automation", "fidelity", "review",
+             "alignment"]
+DIFFERENCES = "## Differences from the template"
 KINDS = "referee|mathematics-check|reader-test|statement-review|lean-review|records-audit"
 REVIEW = re.compile(rf"^\d{{4}}-\d{{2}}-\d{{2}}-(ai|human)-({KINDS})(-(\d+|round-one))?(\.md)?$")
 COMMANDS = ["lake exe cache get && lake build", "uv run scripts/check_boundary.py", "bash scripts/run_comparator.sh",
             "bash scripts/negative_control.sh"]
 COVERED = ["lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain", "comparator.json", "scripts",
-           "certificates"]
+           "support"]
+UNCOVERED = [":(exclude)scripts/check_records.py", ":(exclude)scripts/record_run.py", f":(exclude){MANIFEST}",
+             ":(exclude)support/README.md"]
 NUMBERS = "zero one two three four five six seven eight nine ten eleven twelve".split()
 LINKS = {
     "paper_tail_this": "AI checks only; the last read this revision: [reviews/](reviews/README.md)",
@@ -118,15 +151,194 @@ def yaml_folded(text, parent, key):
     return " ".join(v for v in (value or []) if v)
 
 
+def read(path, root=None):
+    f = (root or ROOT) / path
+    return f.read_text() if f.exists() else None
+
+
+def guide_part(text):
+    """The text of reviews/README.md before its first `## ` heading: the template's guide."""
+    return re.split(r"^## ", text, maxsplit=1, flags=re.M)[0].rstrip() + "\n"
+
+
+def machinery_hash(path, root=None):
+    if path.endswith("#guide"):
+        text = read(path.split("#")[0], root)
+        return None if text is None else hashlib.sha256(guide_part(text).encode()).hexdigest()
+    f = (root or ROOT) / path
+    return hashlib.sha256(f.read_bytes()).hexdigest() if f.exists() else None
+
+
+def differences():
+    """`support/README.md`'s listed differences from the template: path -> reason."""
+    text = read("support/README.md") or ""
+    if DIFFERENCES not in text:
+        return {}
+    part = re.split(r"^## ", text.split(DIFFERENCES, 1)[1], maxsplit=1, flags=re.M)[0]
+    return {m.group(1): m.group(2).strip() for m in re.finditer(r"^- `([^`]+)`: (.*)$", part, flags=re.M)}
+
+
+def write_manifest(version):
+    files = {p: machinery_hash(p) for p in MACHINERY}
+    (ROOT / MANIFEST).write_text(json.dumps({"version": version, "files": files}, indent=2) + "\n")
+    print(f"wrote {MANIFEST}: version {version}, {len(files)} files")
+
+
+def machinery(profile):
+    listed = differences()
+    check(all(reason for reason in listed.values()), "every listed difference gives its reason")
+    manifest = json.loads(read(MANIFEST)) if read(MANIFEST) else None
+    check(manifest is not None, f"{MANIFEST} records the template version")
+    if manifest:
+        applicable = [p for p in MACHINERY if profile in MACHINERY[p]]
+        differ = [p for p in applicable if machinery_hash(p) != manifest["files"].get(p)]
+        unlisted = [p for p in differ if p.split("#")[0] not in listed]
+        check(not unlisted, f"machinery matches template {manifest['version']}: differs {unlisted or 'none'}")
+        stale = [p for p in listed if p.split("#")[0] in {q.split("#")[0] for q in applicable}
+                 and p not in {q.split("#")[0] for q in differ}]
+        check(not stale, f"every listed machinery difference still differs: {stale or 'all do'}")
+    if TEMPLATE_ROOT:
+        current = json.loads(read(MANIFEST, TEMPLATE_ROOT))
+        check(bool(manifest) and manifest["version"] == current["version"],
+              f"follows the template's current version {current['version']}: "
+              f"{manifest['version'] if manifest else 'no version recorded'}")
+        behind = [p for p in MACHINERY if profile in MACHINERY[p] and machinery_hash(p) != current["files"].get(p)
+                  and p.split("#")[0] not in listed]
+        check(not behind, f"no machinery behind the template: behind {behind or 'none'}")
+
+
+def lake(profile, ident):
+    want = {"template": "math", "result": ident.lower(), "formalization": ROOT.name}[profile]
+    lakefile = read("lakefile.toml")
+    m = re.search(r'^name = "([^"]+)"', lakefile, flags=re.M)
+    check(bool(m) and m.group(1) == want, f"Lake package name `{want}`: {m.group(1) if m else 'none'}")
+    manifest = json.loads(read("lake-manifest.json"))
+    quoted = f"«{want}»" if "-" in want else want
+    check(manifest.get("name") == quoted, f"lake-manifest.json name `{quoted}`: {manifest.get('name')}")
+    if TEMPLATE_ROOT:
+        theirs = json.loads(read("lake-manifest.json", TEMPLATE_ROOT))
+        check(manifest.get("packages") == theirs.get("packages"), "lake-manifest.json packages are the template's")
+        libraries = [p.split("/", 1)[1] for p in differences() if re.fullmatch(r"lean/[A-Z][A-Za-z]*", p)]
+        base = set(read("lakefile.toml", TEMPLATE_ROOT).splitlines())
+        extra = [ln for ln in lakefile.splitlines() if ln not in base and not ln.startswith("name = ")
+                 and not (libraries and (ln.startswith(("#", "defaultTargets", "[[lean_lib]]")) or not ln.strip()
+                                         or any(lib in ln for lib in libraries)))]
+        check(not extra, f"lakefile.toml is the template's, apart from the name and listed libraries: extra {extra or 'none'}")
+
+
+def comparator_and_yaml():
+    config = json.loads(read("comparator.json"))
+    check(list(config) == COMPARATOR_KEYS, f"comparator.json has the template's keys: {list(config)}")
+    check(set(config.get("permitted_axioms", [])) == AXIOMS, "comparator.json permits only the three standard axioms")
+    check(config.get("enable_nanoda") is True, f"comparator.json enables NanoDa: {config.get('enable_nanoda')}")
+    text = read("formalization.yaml")
+    keys = re.findall(r"^([A-Za-z_]+):", text, flags=re.M)
+    check(keys == YAML_KEYS, f"formalization.yaml has the template's fields: {keys}")
+    axioms = re.search(r"^\s+axioms:\s*\[(.*)\]", text, flags=re.M)
+    named = {a.strip().strip('"') for a in axioms.group(1).split(",")} if axioms else set()
+    check(named == AXIOMS, f"formalization.yaml status.axioms are the three standard axioms: {sorted(named)}")
+
+
+def blueprint(formal):
+    text = strip_comments(read("BLUEPRINT.md") or "")
+    check(text.startswith("# Blueprint\n"), "BLUEPRINT title `# Blueprint`")
+    heads = re.findall(r"^## (.+)$", text, flags=re.M)
+    check(heads[:len(BLUEPRINT)] == BLUEPRINT, f"BLUEPRINT sections begin {' | '.join(BLUEPRINT)}: {heads}")
+    first = "Source" if formal else "Paper"
+    check(f"| {first} | Lean file | Declaration | Status |" in text, f"BLUEPRINT key-lemma table `| {first} | Lean file …`")
+
+
+def reviews_index(files, profile):
+    text = read("reviews/README.md") or ""
+    if profile == "template":
+        return
+    heads = re.findall(r"^## (.+)$", text, flags=re.M)
+    want = ["Audits in this folder"] + (["What changed since the last audit"] if profile == "result" else [])
+    check(heads[:len(want)] == want, f"reviews index sections begin {' | '.join(want)}: {heads}")
+    check("| Audit | Read | Verdict |" in text, "reviews index table `| Audit | Read | Verdict |`")
+    audits = sorted(f.split("/")[1] for f in files if f.startswith("reviews/") and f.count("/") == 1
+                    and f.endswith(".md") and f != "reviews/README.md")
+    unlinked = [a for a in audits if f"({a})" not in text]
+    check(not unlinked, f"reviews index links every audit: unlinked {unlinked or 'none'}")
+
+
+def history_blobs():
+    """SHA-256 of every file version in the history, and the blobs held outside reviews/revisions/."""
+    commits = git("rev-list", "--all").stdout.split()
+    blobs, outside = set(), set()
+    for c in commits:
+        for line in git("ls-tree", "-r", c).stdout.splitlines():
+            meta, path = line.split("\t", 1)
+            kind, blob = meta.split()[1:3]
+            if kind == "blob":
+                blobs.add(blob)
+                if not path.startswith("reviews/revisions/"):
+                    outside.add(blob)
+    out = subprocess.run(["git", "-C", str(ROOT), "cat-file", "--batch"], input=("\n".join(sorted(blobs)) + "\n").encode(),
+                         capture_output=True).stdout
+    sha, i = set(), 0
+    while i < len(out):
+        header_end = out.index(b"\n", i)
+        size = int(out[i:header_end].split()[2])
+        sha.add(hashlib.sha256(out[header_end + 1:header_end + 1 + size]).hexdigest())
+        i = header_end + 1 + size + 1
+    return sha, outside
+
+
+def evidence(files):
+    audits = [f for f in files if f.startswith("reviews/") and f.count("/") == 1 and f.endswith(".md")
+              and f != "reviews/README.md"]
+    if not audits or git("rev-parse", "HEAD").returncode:
+        return
+    sha, outside = history_blobs()
+    unmatched = []
+    for a in audits:
+        for cited in set(re.findall(r"(?<!Aggregate )SHA-256[^`\n]{0,30}`([0-9a-f]{6,64})", read(a))):
+            if not any(h.startswith(cited) for h in sha):
+                unmatched.append(f"{a.split('/')[1]}: {cited}")
+    check(not unmatched, f"every SHA-256 an audit cites matches a file version here: unmatched {unmatched or 'none'}")
+    copies = [ln.split("\t", 1) for ln in git("ls-tree", "-r", "HEAD", "reviews/revisions").stdout.splitlines()]
+    current = {ln.split()[2] for ln in git("ls-tree", "-r", "HEAD").stdout.splitlines()
+               if not ln.split("\t", 1)[1].startswith("reviews/")}
+    duplicates = [path for meta, path in copies if meta.split()[2] in outside]
+    live = [path for meta, path in copies if meta.split()[2] in current]
+    check(not duplicates, f"reviews/revisions/ keeps only revisions that are not commits here: {len(duplicates)} "
+          f"copies duplicate files in the history, {len(live)} of them files still in the tree"
+          f"{(', e.g. ' + duplicates[0]) if duplicates else ''}")
+
+
+def front_matter():
+    tex = read("paper/paper.tex") or ""
+    check(bool(re.search(r"\\title\{[^}]+", tex)), "paper has a title")
+    author = re.search(r"\\author\{([^}]*)\}", tex)
+    check(not author or not author.group(1).strip(), "paper names no author")
+    check("\\begin{abstract}" in tex, "paper has an abstract")
+
+
 def layout(files, template, formal=False):
     tops = {f.split("/")[0] for f in files}
-    check(tops <= TOP, f"top-level entries are the template's: extra {sorted(tops - TOP) or 'none'}")
+    check(tops == TOP, f"top-level entries are the template's: extra {sorted(tops - TOP) or 'none'}, "
+          f"missing {sorted(TOP - tops) or 'none'}")
     configs = [f for f in files if "/" not in f and f.startswith("comparator") and f.endswith(".json")]
     check(configs == ["comparator.json"], f"one Comparator configuration: {configs}")
-    if formal:
-        check("paper" not in tops, "no paper/: the theorem's source is published")
     paper = {f.split("/")[1] for f in files if f.startswith("paper/")}
-    check(paper <= PAPER, f"paper/ holds only the paper: extra {sorted(paper - PAPER) or 'none'}")
+    if formal:
+        check(paper == {"README.md"}, f"paper/ holds only README.md, naming the published source: {sorted(paper)}")
+    else:
+        check(paper <= PAPER, f"paper/ holds only the paper: extra {sorted(paper - PAPER) or 'none'}")
+    listed = differences()
+    lean = {f.split("/")[1] for f in files if f.startswith("lean/") and f.count("/") >= 1}
+    libraries = {p.split("/", 1)[1] for p in listed if re.fullmatch(r"lean/[A-Z][A-Za-z]*", p)}
+    extra = sorted(lean - LEAN - libraries - {lib + ".lean" for lib in libraries})
+    check(not extra, f"lean/ holds the statement, the proof and listed libraries: extra {extra or 'none'}")
+    support = read("support/README.md")
+    check(support is not None, "support/README.md says what support/ holds")
+    unnamed = sorted(f for f in files if f.startswith("support/") and f != "support/README.md"
+                     and f.split("/", 1)[1].split("/")[0] not in (support or ""))
+    check(not unnamed, f"every file in support/ is named in its README: unnamed {unnamed or 'none'}")
+    runs = {f.split("/")[1] for f in files if f.startswith("verification/")}
+    loose = sorted(r for r in runs if not re.fullmatch(r"\d{4}-\d{2}-\d{2}-[0-9a-f]{7}", r))
+    check(not loose, f"verification/ holds only run folders: also {loose or 'nothing'}")
     listed = (ROOT / "scripts/checks/README.md").read_text() if (ROOT / "scripts/checks/README.md").exists() else ""
     extra = {f.split("/")[1] for f in files if f.startswith("scripts/") and f.count("/") >= 1} - SCRIPTS
     unlisted = sorted(e for e in extra if e not in listed)
@@ -235,8 +447,8 @@ def readme(text, files, template, ident, catalog, formal=False):
     check(commands[:4] == COMMANDS and all("#" in ln for ln in block),
           "the four commands, in order, each with its comment")
     check(len(block) >= 4 and "# must reject" in block[3], "negative control says what it must reject")
-    check(len(commands) == 4 or ("certificates" in {f.split("/")[0] for f in files} and len(commands) == 5),
-          "a fifth command only for a certificate")
+    checker = any(f.startswith("support/") and f != "support/README.md" for f in files)
+    check(len(commands) == 4 or (checker and len(commands) == 5), "a fifth command only for a checker in support/")
     check(LINKS["checks"] in how, "line pointing to scripts/checks/")
 
     ver = sec["Verification"]
@@ -260,8 +472,7 @@ def readme(text, files, template, ident, catalog, formal=False):
                   r"([0-9a-f]{7,40}), so its runs cover every later commit\.", " ".join(ver.split()))
     check(bool(m), "closing sentence names the commit")
     if m:
-        changed = git("diff", "--name-only", m.group(1), "--", *COVERED, ":(exclude)scripts/check_records.py",
-                      ":(exclude)scripts/record_run.py").stdout.split()
+        changed = git("diff", "--name-only", m.group(1), "--", *COVERED, *UNCOVERED).stdout.split()
         check(not changed, f"nothing covered has changed since {m.group(1)}: {changed or 'none'}")
 
     if formal:
@@ -290,11 +501,26 @@ def main():
     files = tracked()
     text = (ROOT / "README.md").read_text()
     template = strip_comments(text).splitlines()[0].strip() == "# math"
+    if MANIFEST_VERSION:
+        if not template:
+            print("--write-manifest runs only in the template")
+            return 1
+        write_manifest(MANIFEST_VERSION)
+        return 0
     m = re.match(r"^([A-Z]+)-([A-Z]{2}-\d{2})", ROOT.name)
     ident = f"{m.group(1)}-{m.group(2)}" if m else ROOT.name
     catalog = CATALOGS.get(m.group(1), m.group(1)) if m else ""
     formal = not template and not m
+    profile = "template" if template else "formalization" if formal else "result"
     layout(files, template, formal)
+    machinery(profile)
+    lake(profile, ident)
+    comparator_and_yaml()
+    blueprint(formal)
+    reviews_index(files, profile)
+    if profile == "result":
+        front_matter()
+    evidence(files)
     readme(text, files, template, ident, catalog, formal)
     print(f"{len(failures)} failed" if failures else "all records checks pass")
     return 1 if failures else 0

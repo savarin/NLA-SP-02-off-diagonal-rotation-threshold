@@ -4,7 +4,7 @@
 Usage, from the repository root:   uv run scripts/record_run.py [--keep-build] [--hours 2] [--gib 8]
 
 It refuses to start unless every file a Verification run covers (Lean sources, Lake files, toolchain, Comparator
-configuration, check scripts, certificates) matches the last commit, so the run covers exactly that commit. Then:
+configuration, check scripts, support files) matches the last commit, so the run covers exactly that commit. Then:
   1. the project build after the Mathlib cache: the project's own .lake/build is removed first (--keep-build skips
      this), then `lake build`;
   2. `uv run scripts/check_boundary.py`;
@@ -16,8 +16,9 @@ paths replaced by `.` and `~`, and run.json with the commit, toolchain, machine,
 prints the README's Verification row, with the negative control's change left for you to put in words.
 
 To run each step through a machine's own job guard instead, set RECORD_RUN_WRAPPER to a command prefix; a "peak N
-GiB" line in the guard's output is then preferred to this script's own sample. This script and check_records.py are
-not covered by a run: they record and check, and decide nothing about the proof.
+GiB" line in the guard's output is then preferred to this script's own sample. This script, check_records.py,
+template-files.json and support/README.md are not covered by a run: they record, check or explain, and decide
+nothing about the proof.
 """
 import argparse
 import json
@@ -36,7 +37,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 COVERED = ["lean", "lakefile.toml", "lake-manifest.json", "lean-toolchain", "comparator.json", "scripts",
-           "certificates", ":(exclude)scripts/check_records.py", ":(exclude)scripts/record_run.py"]
+           "support", ":(exclude)scripts/check_records.py", ":(exclude)scripts/record_run.py",
+           ":(exclude)scripts/template-files.json", ":(exclude)support/README.md"]
 LOCAL = ["env", "LOCAL=1"] if sys.platform == "darwin" else []
 STEPS = [
     ("build", ["lake", "build"]),

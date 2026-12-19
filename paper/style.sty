@@ -31,3 +31,7 @@
 % \lean{Proof/ExampleLemma.lean}: names the Lean file that proves a statement. Put it last in the
 % statement: it sets a small right-aligned line of its own.
 \newcommand{\lean}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1}}\par}
+% While the Lean is open: \leanpending for a statement with no Lean file yet, \leanpartial{...} for
+% one whose file still has open steps. Replace each with \lean{...} when its proof is done.
+\newcommand{\leanpending}{\par\nobreak\hfill{\footnotesize\upshape Lean: no file yet}\par}
+\newcommand{\leanpartial}[1]{\par\nobreak\hfill{\footnotesize\upshape Lean: \texttt{lean/#1} (partial)}\par}

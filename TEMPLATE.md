@@ -30,10 +30,30 @@ cleanly into every result repository.
     │                    .github/workflows/   build on every push; Palomar's own check, started by hand
     │                    verification/        the saved records of each check run the README lists
     │                    reviews/             audits of the paper, one file per audit
-    │                    certificates/        only when the proof uses one: the data and its checker
+    │                    support/             what the result needs beyond the paper, the Lean and the runs
+    │                                         (certificate data and its checker, a vendored library's provenance,
+    │                                         records of earlier checks), and any difference from this template
     │
     └─ PLUMBING          lakefile.toml · lean-toolchain · lake-manifest.json · .gitignore · LICENSE
                          (pinned Lean and Mathlib versions, so a build today matches a build next year)
+
+## Four kinds of file
+
+Every file has one of four kinds, and `scripts/check_records.py` checks each kind's rule as far as a script can:
+
+- **Machinery** (the scripts, workflows, `TEMPLATE.md`, `paper/README.md`, `paper/style.sty`, the guide at the top
+  of `reviews/README.md`, `LICENSE`, `.gitignore`, `lean-toolchain`): the same bytes as the template version named
+  in `scripts/template-files.json`. A result that must differ names the file and the reason in `support/README.md`
+  under "Differences from the template".
+- **Shaped documents** (`README.md`, `BLUEPRINT.md`, the reviews index, `formalization.yaml`, `comparator.json`, the
+  Lake files, the paper's front matter): the content is the result's, the shape is the template's.
+- **Free content** (`lean/Proof/`, the paper's body, `support/`, `scripts/checks/`): only the place and the names
+  are fixed.
+- **Frozen evidence** (the audits in `reviews/`, copies in `reviews/revisions/`, the run records in
+  `verification/`): never edited once committed. Every SHA-256 an audit cites must match a file version in the
+  history; a copy belongs in `revisions/` only when the revision read is not a commit of this repository.
+
+The script checks structure; whether a section answers its question is for a reviewer.
 
 ## The idea that holds it together: one file to trust
 
@@ -88,8 +108,10 @@ Nothing in the tree needs renaming. Replace the text in:
 - `README.md`, `paper/`, `BLUEPRINT.md` and `formalization.yaml`;
 - `lean/Challenge.lean` and its namespace `Result`, then `lean/Solution.lean` and `lean/Proof/`;
 - `comparator.json` and `scripts/negative-control.json`;
-- the package name in `lakefile.toml` and `lake-manifest.json`. A name with hyphens needs French
-  quotes in the manifest, `"«nla-sp-01»"`, or Lake refuses to start.
+- the package name in `lakefile.toml` and `lake-manifest.json`: the catalog ID in lower case
+  (`nla-sp-01`), or the repository's name for a formalization of a published theorem. A name with
+  hyphens needs French quotes in the manifest, `"«nla-sp-01»"`, or Lake refuses to start;
+- `support/README.md`: what `support/` holds, or that the proof needs nothing there.
 
 ## Building and checking
 
@@ -142,7 +164,7 @@ the repository: what a reader needs is in the README, BLUEPRINT, `verification/`
 each commit that touches the records.
 
 - Commit in this order: first anything a run covers (Lean, Lake files, `comparator.json`, scripts,
-  certificates); then `uv run scripts/record_run.py`, which refuses to start if those files differ
+  support files); then `uv run scripts/record_run.py`, which refuses to start if those files differ
   from the last commit; then the records, README row included, in a commit of their own. The run
   then covers exactly what is on the branch.
 - Records name no file a reader cannot open and no path on your machine; `record_run.py` replaces
@@ -166,11 +188,16 @@ Registration publishes the commit and freezes it for good, so the records must b
 
 ## Taking template updates
 
-    git pull template main
+`scripts/template-files.json` names the template version a result follows and the SHA-256 of each
+machinery file. To see what is behind the template's current version:
 
-Template fixes touch this file, the scripts and the plumbing, and almost never a result's paper or
-Lean files, so they merge cleanly. When the README standard changes, `check_records.py` changes with
-it and says what each result's README must change.
+    uv run scripts/check_records.py --template ../math
+
+To take an update, copy the files it lists from the template, commit them as
+`chore: take template <version>`, and make a fresh run if a file a run covers changed. Do not merge the
+template's branch: its example README, paper and Lean collide with the result's own. When the template
+changes a machinery file, it rewrites the manifest with
+`uv run scripts/check_records.py --write-manifest <yyyy-mm-dd>` in the same commit.
 
 ## Reading order
 

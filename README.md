@@ -91,5 +91,5 @@ who know the spectral theorem and elementary real analysis.
 Apache-2.0; see [LICENSE](LICENSE). `lean/Spectral.lean` and `lean/Spectral/` port the spectral and Stone library
 `savarin/lean-spectral-theory` (d19e279) through `savarin/NLA-SP-01-subspace-rotation-threshold` (a793523),
 Apache-2.0, with copyright and author notices retained; five generic operator files from SP-01 are reused too.
-Per-file hashes: [spectral port](verification/spectral-port-hashes.json), [operator
-helpers](verification/operator-foundation-sources.json). No library theorem assumes SP-02.
+Per-file hashes: [spectral port](support/spectral-port-hashes.json), [operator
+helpers](support/operator-foundation-sources.json). No library theorem assumes SP-02.

@@ -1,5 +1,7 @@
 # Blueprint
 
+## Target
+
 All six Challenge targets are proved in Solution. Solution, Proof and Spectral have zero holes.
 Challenge has six intentional theorem holes and no definition holes. The only permitted axioms are
 `propext`, `Classical.choice` and `Quot.sound`; all 542 named Proof theorems and six public targets were audited.
@@ -11,52 +13,28 @@ A + V is defined on dom A. Representations exist, and every representing pair wi
 One nonnegative theta below one precedes the Hilbert space, operators, split and every d > 0.
 Sharpness is proved for every d > 0 by the scaled 2 by 2 example, including both zero blocks, Q = 0 and gap one.
 
+### Remaining mathematical scope
+
+The limiting endpoint projection Q_* is not formalized. The open-window endpoint failure is formalized.
+The two questions about the optimal universal theta and optimal norm-dependent bound remain questions.
+No separate general perturbed-spectrum-containment theorem is used or advertised by the operator proof.
+
+## Proof route
+
 **Paper argument** includes the finite coefficient and real-Gram representations of the kernel and spectral rows.
 **Finite route** is the configuration-dependent catalog defect proof, using strict uncovered tails.
 The operator proof uses the paper's finite-approximation route with the explicitly recorded modifications below.
 
-| Paper statement | Lean declaration or module | Argument and status |
-|---|---|---|
-| main, matrix catalog consequence | `NLA.SP02.off_diagonal_threshold` | Finite route; closed for every d>0 |
-| main, uniform matrix assertion | `NLA.SP02.off_diagonal_threshold_uniform` | Paper; closed for every dimension and d>0 |
-| endpoint 2×2 example | `NLA.SP02.off_diagonal_threshold_sharp` | Paper, scaled; closed for every d>0 |
-| loc | `offDiagonal_spectral_localization`, `localized_eigenvalue_in_groupBand` | Paper Schur/sign argument; checked |
-| par | `GroupParameters.ofHalfWidth`, `SpectralGroups`, `GroupBands` | Paper groups/parameters; checked |
-| param2 | `GroupParameters` | Paper scalar identities/bounds; checked |
-| g | `kernelG_closedFormula`, `LaplaceKernel` | Paper Laplace Gram integral; checked |
-| F | `kernelF_inverse`, `KernelPositivity` | Paper positive geometric series; checked |
-| ids | `kernelAB_identity`, `kernelB_identity` | Paper identities; checked |
-| kernel, target | `GroupParameters.kernel_inequality`, `GroupParameters.kernel_inequality_gain` | Paper case split and gain; checked |
-| M | `kernel_residual_eq_quadratic` | Paper expansion; checked |
-| det | `coefficient_determinant` | Paper determinant/interior case; checked |
-| diag | `CoefficientKernel`, `ExteriorKernel` | Paper completion of squares; checked |
-| hard | `HardScalarBound`, `HardKernel` | Paper concave quadratic/endpoints; checked |
-| mult | `kernel_inverse_multiplier_bound` | Paper Gram argument on coefficients; checked |
-| one | `single_group_band_weight_gain`, `single_group_complement_norm` | Paper both conclusions; checked |
-| single | same two declarations | Paper gain 1/225 and norm ≥1/2; checked |
-| first | `spectral_rows_two_bounds` | Paper, real parts of actual complex Gram matrices; checked |
-| second | `spectral_rows_two_bounds` | Paper, same real-Gram representation; checked |
-| third | `spectral_rows_signed_identity` | Paper signed identity; checked |
-| distance | `canonical_windowMass_bounds`, `canonical_foreign_weight_ge_one` | Paper interval geometry; checked |
-| tel | `reciprocal_around_uniform_loss` | Paper first/next-window cases, finite telescoping; checked |
-| telineq | `canonical_quantitative_cancellation` | Paper reciprocal gain and weighted Cauchy–Schwarz; checked |
-| nonzero | `canonical_distribution_estimates` | Paper actual spectral rows, Z≥1/12; checked |
-| penalty | `canonical_distribution_estimates` | Paper actual rows and η_M; checked |
-| sing | `exists_projection_norm_attainer`, `spectral_projection_singular_equations` | Paper norm-attainer/normal equation; checked |
-| arb | `exists_spectral_separation_constant` | Paper Fourier bump, cancellation, derivative integral; checked |
-| ytail | `uniform_y_tail`, `normalized_attainer_margin` | Paper; checked and assembled |
-| ztail | `uniform_group_tail`, `own_row_tail_mass_le` | Paper cutoff/direct-sum triangle; checked and assembled |
-| moments | `spectral_moments_from_tails`, `normalized_attainer_margin` | Paper layer cake; all three bounds assembled |
-| absolute | `paper_uniform_margin`, `normalized_attainer_margin` | Paper explicit γ; checked and assembled |
-| uniform | `uniform_normalized_bound`, `off_diagonal_threshold_uniform` | Paper directed gaps and rescaling; closed |
+### Source and representation facts
 
-| operators, catalog consequence | `NLA.SP02.operator_off_diagonal_threshold` | Paper approximation route; closed on arbitrary Hilbert spaces |
-| operators, uniform assertion | `NLA.SP02.operator_off_diagonal_threshold_uniform`, `OperatorUniform.uniform_bound` | Paper approximation route with directed-net/selector modifications; closed |
-| operator 2 by 2 sharpness | `NLA.SP02.operator_off_diagonal_threshold_sharp` | Paper example, scaled; closed for every d > 0 and every representation |
-| endpoint | none | Paper only: existence, reduction, order bounds and norm bound for Q_* |
+- Matrix catalog defects: `GroupDefect`, `CanonicalDefect`, `ProjectionGap`, `Main`, `Rescale`; finite route.
+- The matrix uniform theorem follows the paper's quantitative estimates and absolute margin.
+- Fourier convention in `arb`: Mathlib exp(-2 pi i t xi), with flows rescaled by 2 pi; absorbed in C_0.
+- Complex Gram rows are represented by their real parts; the determinant identity is applied to real coefficient rows.
+- Spectral-library and generic-helper provenance: `support/spectral-port-hashes.json`,
+  `support/operator-foundation-sources.json`.
 
-
-## Operator passage: supporting declarations and route differences
+### Operator passage: supporting declarations and route differences
 
 | Step | Declaration or module under Proof.Operator | Relation to paper |
 |---|---|---|
@@ -80,22 +58,67 @@ The operator proof uses the paper's finite-approximation route with the explicit
 | Arbitrary representation | `uniform_bound` | Intrinsic Borel uniqueness; no favorable representation chosen |
 | Public uniform quantifiers | `Solution.operator_off_diagonal_threshold_uniform` | C and theta chosen before E and all data |
 
-## Remaining mathematical scope
+## Key lemmas
 
-The limiting endpoint projection Q_* is not formalized. The open-window endpoint failure is formalized.
-The two questions about the optimal universal theta and optimal norm-dependent bound remain questions.
-No separate general perturbed-spectrum-containment theorem is used or advertised by the operator proof.
+Each row: the paper's label and argument, then where Lean proves it.
 
-## Source and representation facts
+| Paper | Lean file | Declaration | Status |
+|---|---|---|---|
+| main, matrix catalog consequence (Finite route) | `lean/Proof/Main.lean`, `lean/Solution.lean` | `NLA.SP02.off_diagonal_threshold` | closed for every d>0 |
+| main, uniform matrix assertion (Paper) | `lean/Proof/UniformMain.lean`, `lean/Solution.lean` | `NLA.SP02.off_diagonal_threshold_uniform` | closed for every dimension and d>0 |
+| endpoint 2×2 example (Paper, scaled) | `lean/Proof/Sharpness.lean`, `lean/Solution.lean` | `NLA.SP02.off_diagonal_threshold_sharp` | closed for every d>0 |
+| loc (Paper Schur/sign argument) | `lean/Proof/SpectralLocalization.lean`, `lean/Proof/GroupLocalization.lean` | `offDiagonal_spectral_localization`, `localized_eigenvalue_in_groupBand` | checked |
+| par (Paper groups/parameters) | `lean/Proof/GroupParameters.lean`, `lean/Proof/SpectralGroups.lean`, `lean/Proof/GroupBands.lean` | `GroupParameters.ofHalfWidth`, `SpectralGroups`, `GroupBands` | checked |
+| param2 (Paper scalar identities/bounds) | `lean/Proof/GroupParameters.lean` | `GroupParameters` | checked |
+| g (Paper Laplace Gram integral) | `lean/Proof/GroupKernel.lean`, `lean/Proof/LaplaceKernel.lean` | `kernelG_closedFormula`, `LaplaceKernel` | checked |
+| F (Paper positive geometric series) | `lean/Proof/GroupKernel.lean`, `lean/Proof/KernelPositivity.lean` | `kernelF_inverse`, `KernelPositivity` | checked |
+| ids (Paper identities) | `lean/Proof/GroupKernel.lean` | `kernelAB_identity`, `kernelB_identity` | checked |
+| kernel, target (Paper case split and gain) | `lean/Proof/FullKernelInequality.lean` | `GroupParameters.kernel_inequality`, `GroupParameters.kernel_inequality_gain` | checked |
+| M (Paper expansion) | `lean/Proof/GroupKernel.lean` | `kernel_residual_eq_quadratic` | checked |
+| det (Paper determinant/interior case) | `lean/Proof/GroupParameters.lean` | `coefficient_determinant` | checked |
+| diag (Paper completion of squares) | `lean/Proof/CoefficientKernel.lean`, `lean/Proof/ExteriorKernel.lean` | `CoefficientKernel`, `ExteriorKernel` | checked |
+| hard (Paper concave quadratic/endpoints) | `lean/Proof/HardScalarBound.lean`, `lean/Proof/HardKernel.lean` | `HardScalarBound`, `HardKernel` | checked |
+| mult (Paper Gram argument on coefficients) | `lean/Proof/GramEnergy.lean` | `kernel_inverse_multiplier_bound` | checked |
+| one (Paper both conclusions) | `lean/Proof/SingleGroupGain.lean`, `lean/Proof/SingleGroupNorm.lean` | `single_group_band_weight_gain`, `single_group_complement_norm` | checked |
+| single (Paper gain 1/225 and norm ≥1/2) | `lean/Proof/SingleGroupGain.lean`, `lean/Proof/SingleGroupNorm.lean` | same two declarations | checked |
+| first (Paper, real parts of actual complex Gram matrices) | `lean/Proof/SpectralRows.lean` | `spectral_rows_two_bounds` | checked |
+| second (Paper, same real-Gram representation) | `lean/Proof/SpectralRows.lean` | `spectral_rows_two_bounds` | checked |
+| third (Paper signed identity) | `lean/Proof/SpectralSigned.lean` | `spectral_rows_signed_identity` | checked |
+| distance (Paper interval geometry) | `lean/Proof/WindowGeometry.lean` | `canonical_windowMass_bounds`, `canonical_foreign_weight_ge_one` | checked |
+| tel (Paper first/next-window cases, finite telescoping) | `lean/Proof/UniformWindowBudget.lean` | `reciprocal_around_uniform_loss` | checked |
+| telineq (Paper reciprocal gain and weighted Cauchy–Schwarz) | `lean/Proof/CanonicalQuantCancellation.lean` | `canonical_quantitative_cancellation` | checked |
+| nonzero (Paper actual spectral rows, Z≥1/12) | `lean/Proof/CanonicalDistribution.lean` | `canonical_distribution_estimates` | checked |
+| penalty (Paper actual rows and η_M) | `lean/Proof/CanonicalDistribution.lean` | `canonical_distribution_estimates` | checked |
+| sing (Paper norm-attainer/normal equation) | `lean/Proof/ProjectionSingular.lean` | `exists_projection_norm_attainer`, `spectral_projection_singular_equations` | checked |
+| arb (Paper Fourier bump, cancellation, derivative integral) | `lean/Proof/FourierSeparation.lean` | `exists_spectral_separation_constant` | checked |
+| ytail (Paper) | `lean/Proof/UniformTails.lean`, `lean/Proof/UniformAssembly.lean` | `uniform_y_tail`, `normalized_attainer_margin` | checked and assembled |
+| ztail (Paper cutoff/direct-sum triangle) | `lean/Proof/UniformTails.lean`, `lean/Proof/SpectralTailMoments.lean` | `uniform_group_tail`, `own_row_tail_mass_le` | checked and assembled |
+| moments (Paper layer cake) | `lean/Proof/SpectralTailMoments.lean`, `lean/Proof/UniformAssembly.lean` | `spectral_moments_from_tails`, `normalized_attainer_margin` | all three bounds assembled |
+| absolute (Paper explicit γ) | `lean/Proof/UniformMargin.lean`, `lean/Proof/UniformAssembly.lean` | `paper_uniform_margin`, `normalized_attainer_margin` | checked and assembled |
+| uniform (Paper directed gaps and rescaling) | `lean/Proof/UniformMain.lean` | `uniform_normalized_bound`, `off_diagonal_threshold_uniform` | closed |
+| operators, catalog consequence (Paper approximation route) | `lean/Solution.lean` | `NLA.SP02.operator_off_diagonal_threshold` | closed on arbitrary Hilbert spaces |
+| operators, uniform assertion (Paper approximation route with directed-net/selector modifications) | `lean/Proof/OperatorUniform.lean`, `lean/Solution.lean` | `NLA.SP02.operator_off_diagonal_threshold_uniform`, `OperatorUniform.uniform_bound` | closed |
+| operator 2 by 2 sharpness (Paper example, scaled) | `lean/Proof/OperatorSharpness.lean`, `lean/Solution.lean` | `NLA.SP02.operator_off_diagonal_threshold_sharp` | closed for every d > 0 and every representation |
+| endpoint (Paper only: existence, reduction, order bounds and norm bound for Q_*) | none | none | not formalized |
 
-- Matrix catalog defects: `GroupDefect`, `CanonicalDefect`, `ProjectionGap`, `Main`, `Rescale`; finite route.
-- The matrix uniform theorem follows the paper's quantitative estimates and absolute margin.
-- Fourier convention in `arb`: Mathlib exp(-2 pi i t xi), with flows rescaled by 2 pi; absorbed in C_0.
-- Complex Gram rows are represented by their real parts; the determinant identity is applied to real coefficient rows.
-- Spectral-library and generic-helper provenance: `verification/spectral-port-hashes.json`,
-  `verification/operator-foundation-sources.json`.
+## Pitfalls
 
-## Matrix support modules
+Each was met and resolved in the proof.
+
+- A fixed-rank sequence does not approximate identity on an arbitrary Hilbert space; the finite-set net is used.
+- The span includes every old piece of every test vector, so its piece projections sum back to that vector.
+- Finite covers keep unused old points; a missing label in the reducing block creates no extra hypothesis.
+- The finite window uses S_n, while the selector uses full sigma; equality is proved before taking limits.
+- The physical radius solves rho(d+rho) = norm(V)^2, avoiding an implicit d = 1 restriction.
+- Equality of scalar spectral integrals is proved separately on each vector; a common null set is unnecessary.
+
+## Code mapping
+
+    lean/Challenge.lean            the statement, Mathlib only
+            │ restated word for word by
+    lean/Solution.lean ──► lean/Proof.lean ──► Main · UniformMain · Sharpness · OperatorSharpness · Operator…
+
+### Matrix support modules
 
 The matrix catalog support modules below are under `lean/Proof/`.
 
@@ -130,15 +153,7 @@ The matrix catalog support modules below are under `lean/Proof/`.
 
 `lean/Proof.lean` imports every proof module, directly or through the matrix/operator assembly.
 `scripts/checks/AxiomAudit.lean` imports Solution and prints all 542 named Proof theorems plus all six completed
-public targets. Challenge has six intentional theorem holes; Solution, Proof and Spectral have none. Quantitative Sections 4–5,
+public targets. Challenge has six intentional theorem holes; Solution, Proof and Spectral have none.
+Quantitative Sections 4–5,
 separation, singular equations, tails, moments, the positive margin, and the uniform projection bound
 are assembled. Both the uniform theorem and sharpness cover every d>0.
-
-## Pitfalls resolved in the proof
-
-- A fixed-rank sequence does not approximate identity on an arbitrary Hilbert space; the finite-set net is used.
-- The span includes every old piece of every test vector, so its piece projections sum back to that vector.
-- Finite covers keep unused old points; a missing label in the reducing block creates no extra hypothesis.
-- The finite window uses S_n, while the selector uses full sigma; equality is proved before taking limits.
-- The physical radius solves rho(d+rho) = norm(V)^2, avoiding an implicit d = 1 restriction.
-- Equality of scalar spectral integrals is proved separately on each vector; a common null set is unnecessary.
