@@ -28,7 +28,7 @@ sources:
     authors: ["Ezzeri Esa"]
     type: "manuscript"
     id: "https://github.com/savarin/NLA-SP-02-off-diagonal-rotation-threshold"
-    location: "paper/paper.tex and paper/paper.pdf; matrix and operator open-range theorems"
+    location: "paper/preprint.tex and paper/preprint.pdf; matrix and operator open-range theorems"
     relationship: "formalizes"
     author_endorsement: "participated"
     note: >-

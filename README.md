@@ -13,7 +13,7 @@ rank one.
 
 | Part | State |
 |---|---|
-| Paper | final, 23 pages (`paper/paper.tex`, SHA-256 `c87c03ee…`). No human review. AI checks only; the last read this revision: [reviews/](reviews/README.md) |
+| Paper | final, 23 pages (`paper/preprint.tex`, SHA-256 `6a96dd52…`). No human review. AI checks only; the last read `c87c03ee…`, and reviews/ lists every change since: [reviews/](reviews/README.md) |
 | Lean statement, `lean/Challenge.lean` | six theorems; imports only Mathlib; the boundary check passes |
 | Lean proof | proved, using only the three standard axioms; [BLUEPRINT.md](BLUEPRINT.md) maps each paper step |
 

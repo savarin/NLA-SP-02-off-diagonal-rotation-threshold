@@ -27,7 +27,7 @@ with text it never read.
 
 An example verdict line:
 
-> Correct. Read `paper/paper.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
+> Correct. Read `paper/preprint.tex` at `1b4fde1` (SHA-256 `3f2a…`); every step re-derived by hand;
 > the remark in Section 3 not checked.
 
 ## Audits in this folder
@@ -54,10 +54,14 @@ byte for byte as `report.md` in that test's folder (added 19 December 2026).
 
 ## What changed since the last audit
 
-The paper is byte for byte the revision reader test 6 read (`c87c03ee…`). After the records
+The paper is the revision reader test 6 read (`c87c03ee…`), with the one line below added. After the records
 audit, the final-check receipts were added; then the README, formalization.yaml, this index and the reader lines of
 the audit records were rewritten to name the model. On 2026-12-16 the records were rewritten to the template's
 standard, with a new verification run. No audit has read those edits.
+
+On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `paper/preprint.tex` and
+`paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 15 December 2026. Not peer reviewed." Audits
+name the paper by its old file name.
 
 ## Supporting files
 
