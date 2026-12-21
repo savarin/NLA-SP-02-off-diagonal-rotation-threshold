@@ -23,7 +23,9 @@ it, `2026-12-13-ai-reader-test-1/`. Each audit says, in this order:
 5. **What was not checked**, said plainly.
 
 After the audits, list what changed in the paper since the last one, so that no audit is credited
-with text it never read.
+with text it never read. A record kept in `revisions/` beside the copies, such as the author's notes on
+what changed between readings or the list of files a reader was given, is listed under
+`## Records kept with the revisions`, one line each: `` - `revisions/<file>`: what it is ``.
 
 An example verdict line:
 
@@ -73,3 +75,9 @@ File names follow the template's standard since 2026-12-16 (reader tests 1–5 w
 test 6 `operator-paper-reader-test`, and the statement, Lean and records reviews `operator-statement-review`,
 `operator-assembly-review` and `public-records-audit`). Their contents are unchanged except relative links; the JSON
 input records and the frozen copies keep the paths as they were when each audit ran.
+
+## Records kept with the revisions
+
+- `revisions/historical-input-manifest.json`: the list of every input reader tests 1–5 were given, with its SHA-256
+- `revisions/matrix-source-inputs-manifest.json`: the list of the Lean sources the fifth reader read, with their SHA-256
+- `revisions/historical-reader-facts.json`: each of reader tests 1–5 in brief: model, verdict and the files it read
