@@ -1,8 +1,7 @@
 # Support
 
-What the result needs beyond the paper, the Lean and the run records: certificate data and its checker, the
-provenance of a vendored library, records of earlier checks. Each file is named here with what it is. A file that
-must differ from the template is listed under "Differences from the template", with the reason.
+What this result needs beyond the paper, the Lean and the run records, each file named here with what
+it is.
 
 - `spectral-port-hashes.json`: for each of the 28 files of `lean/Spectral`, its SHA-256 in the source and here.
   The library comes from `savarin/lean-spectral-theory` (d19e279, Apache-2.0) through
