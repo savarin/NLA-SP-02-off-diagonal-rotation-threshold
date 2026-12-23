@@ -84,6 +84,24 @@ sources:
       31ce06ea. The port moves module to the first line and includes SP-01's spectral extensions.
       Source and copied hashes are in support/spectral-port-hashes.json. No library theorem assumes SP-02.
 
+related_formalizations:
+  - id: "https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold/tree/a793523df5c8f0a5e0f06b72fea90dc36701a83b"
+    relationship: "builds-on"
+    note: >-
+      The neighbouring SP-01 formalization. Five of its generic operator files are reused: OperatorDefs and
+      OperatorPerturbation with only the module declaration moved first, OperatorBounded and OperatorSupport
+      with one import changed as well, and OperatorMatrix keeping SP-01's generic matrix declarations with
+      SP-02's block-coordinate declarations added. The spectral and Stone library below reached SP-02 through
+      SP-01's port of it. Per-file hashes and changes: support/operator-foundation-sources.json.
+  - id: "https://github.com/savarin/lean-spectral-theory/tree/d19e279f0ab244657f02ce678e8d67fa69e2f407"
+    relationship: "builds-on"
+    note: >-
+      The spectral theorem and Stone theorem for unbounded self-adjoint operators. lean/Spectral.lean and
+      lean/Spectral/, 28 files, are SP-01's port of this library to Lean 4.37.0-rc1 and Mathlib 31ce06ea, with
+      the module declaration moved to the first line and its Apache-2.0 copyright and author notices retained.
+      Per-file hashes in the source and here: support/spectral-port-hashes.json. No library theorem assumes
+      SP-02.
+
 status:
   scope: >-
     All six public catalog, uniform and sharpness statements are proved: Hermitian matrices and arbitrary
@@ -132,8 +150,10 @@ automation:
       models: ["GPT 6.3 Astra", "Claude Opus 5.5"]
       framework: "Codex and Claude Code"
       tool_setup: >-
-        GPT 6.3 Astra constructed the proof and wrote the manuscript. Claude Opus 5.5 checked the Lean
-        statements against the catalog and wrote the README, the registry abstract and the review index.
+        GPT 6.3 Astra constructed the proof and wrote the original manuscript; GPT 6.1 Sol rewrote that
+        manuscript into the submitted paper (next entry). Claude Opus 5.5 checked the Lean statements against
+        the catalog, wrote the README, the registry abstract and the review index, and added the paper's
+        page-one preprint line.
       prompting_notes: >-
         The agents were given the catalog problem, the reviewed proof sources and this repository's
         conventions.
@@ -141,16 +161,19 @@ automation:
       models: ["GPT 6.1 Sol"]
       framework: "Codex"
       tool_setup: >-
-        Local Lean 4.37.0-rc1, pinned Mathlib 31ce06ea, Comparator with NanoDa and Lean default kernel.
-        Builds ran under the task-provided two-hour / eight-GiB process-group guard. No remote service was used.
+        GPT 6.1 Sol rewrote GPT 6.3 Astra's manuscript into the submitted paper, revising it after each reader
+        test, and wrote the Lean statements and proof and the factual records. Local Lean 4.37.0-rc1, pinned
+        Mathlib 31ce06ea, Comparator with NanoDa and Lean default kernel. Builds ran under the task-provided
+        two-hour / eight-GiB process-group guard. No remote service was used.
       prompting_notes: >-
         Supplied SP-02 manuscript and catalog statement, completed matrix formalization, and licensed SP-01
         spectral/Stone library; local proof, fresh-reader and publication-preparation instructions.
   notes: >-
     GPT 6.3 Astra constructs the proof. GPT 6.1 Sol formalizes it in Lean. The author directs the research, verification and exposition. The proof has not been examined in depth by human experts; the novelty of its ideas has not been established.
-    GPT 6.3 Astra constructed the proof. GPT 6.1 Sol wrote the Lean statements and proof, the paper and the
-    factual records, and fresh GPT 6.1 Sol agents audited the paper and the Lean source. Claude Opus 5.5 checked
-    the statements and wrote the README, the registry abstract and the review index.
+    GPT 6.3 Astra constructed the proof and wrote the original manuscript. GPT 6.1 Sol rewrote that manuscript
+    into the submitted paper and wrote the Lean statements and proof and the factual records, and fresh GPT 6.1
+    Sol agents audited the paper and the Lean source. Claude Opus 5.5 checked the statements, wrote the README,
+    the registry abstract and the review index, and added the paper's page-one preprint line.
 
 fidelity:
   divergences: >-
