@@ -6,8 +6,8 @@ spectral subspace into the other's. Then ‖V‖ < √3d/2 implies ‖P − Q‖
 for one part, Q is that of A + V for the points within d/2 of it, and θ < 1 is one constant independent of A, V, d
 and the space. The constant √3/2 is sharp: for A = diag(0, d) and V with off-diagonal entries √3d/2, A + V has
 eigenvalues −d/2 and 3d/2, so Q = 0 and ‖P − Q‖ = 1. This answers problem SP-02 of OpenProblemsInNLA, a conjecture
-of Seelmann; the best earlier proved constant was just above 0.694, and √3/2 was known when the off-diagonal block has
-rank one.
+of Seelmann, whose 2016 paper gives a sufficient constant just above 0.694; √3/2 was known when the off-diagonal block
+has rank one.
 
 ## Status
 

@@ -11,7 +11,7 @@ project:
     is the spectral projection of A for one part, Q is that of A + V for the points within d/2 of it, and θ
     < 1 is one constant independent of A, V, d and the space. The constant √3/2 is sharp: for A = diag(0, d)
     and V with off-diagonal entries √3d/2, A + V has eigenvalues −d/2 and 3d/2, so Q = 0 and ‖P − Q‖ = 1.
-    Seelmann conjectured √3/2; the best earlier proved constant was just above 0.694.
+    Seelmann conjectured √3/2, and his 2016 paper gives a sufficient constant just above 0.694.
   authors:
     - "Ezzeri Esa"
   responsible_maintainers:
