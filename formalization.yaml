@@ -39,11 +39,11 @@ sources:
     authors: ["Ezzeri Esa"]
     type: "manuscript"
     id: "https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold"
-    location: "Supplied SP-01 interval-integration argument; operator library at a793523"
+    location: "SP-01 interval-integration argument; operator library at a793523"
     relationship: "adapts"
     author_endorsement: "participated"
     note: >-
-      The interval integration in the paper's reciprocal-gain lemma adapts the supplied SP-01 argument.
+      The interval integration in the paper's reciprocal-gain lemma adapts the SP-01 argument.
       Generic partial-operator, bounded-perturbation, matrix and spectral-support helpers are reused
       with their Apache-2.0 notices. Per-file provenance is recorded in support/operator-foundation-sources.json.
   - title: "Notes on the subspace perturbation problem for off-diagonal perturbations"

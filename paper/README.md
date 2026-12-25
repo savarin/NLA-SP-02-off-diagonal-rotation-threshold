@@ -2,7 +2,7 @@
 
 *A uniform angle bound at the off-diagonal perturbation threshold*
 
-A preprint dated 15 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 23 pages.
+A preprint dated 24 December 2026, not peer reviewed: [preprint.pdf](preprint.pdf), 23 pages.
 [BLUEPRINT.md](../BLUEPRINT.md) maps each step to its Lean file.
 
 ## Highlights
@@ -36,7 +36,7 @@ A preprint dated 15 December 2026, not peer reviewed: [preprint.pdf](preprint.pd
 | File | What it is |
 |---|---|
 | [preprint.pdf](preprint.pdf) | the paper, 23 pages |
-| [preprint.tex](preprint.tex) | its source, SHA-256 `6a96dd52…` |
+| [preprint.tex](preprint.tex) | its source, SHA-256 `62026ccb…` |
 | [refs.bib](refs.bib) | the references |
 | [style.sty](style.sty) | the style shared by papers made from the template |
 | [figures/number-line.tex](figures/number-line.tex) | a figure's source |

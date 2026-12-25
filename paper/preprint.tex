@@ -33,7 +33,7 @@
 \allowdisplaybreaks[1]
 \raggedbottom
 \title{A uniform angle bound at the off-diagonal perturbation threshold}
-\date{Preprint, 15 December 2026. Not peer reviewed.}
+\date{Preprint, 24 December 2026. Not peer reviewed.}
 \subjclass[2020]{47A55, 15A42}
 \keywords{spectral subspace, off-diagonal perturbation, subspace rotation}
 \begin{document}
@@ -121,12 +121,12 @@ For arbitrary separated spectral sets, does $\norm V<\sqrt3 d/2$ always imply $\
 
 Seelmann's formulation~\cite[Section 1]{seelmann2016} conjectures the optimal off-diagonal
 constant $\sqrt3/2$ and reports a sufficient constant greater than $0.6940725$.
-The catalog records the question as SP-02~\cite{catalog}.
+The catalog records the question as SP-02~\cite{catalog}. It also records a proof when the
+off-diagonal block $PV(I-P)$ has rank at most one.
 The spectral components are already known to remain separated throughout the conjectured range;
 the question concerns their subspaces. A later extension~\cite{seelmann2021} concerns indefinite
-and semidefinite perturbations. These are historical context from the catalog and its references;
-no claim about the current literature is needed here. We give the spectral inclusion we use in full.
-The interval integration in Lemma~\ref{tel} adapts the supplied SP-01 argument~\cite{sp01}.
+and semidefinite perturbations. We give the spectral inclusion we use in full.
+The interval integration in Lemma~\ref{tel} adapts the SP-01 argument~\cite{sp01}.
 
 Theorem~\ref{main} gives one $\theta$ for the entire open range.
 Its proof is intended for graduate students who know the spectral theorem and elementary real analysis.
@@ -1475,22 +1475,8 @@ The present proof does not settle either question. The matrix and operator open-
 including the approximation and the scaled sharpness examples, are formalized in Lean.
 The limiting endpoint projection $Q_*$ remains a paper result.
 
-\begin{thebibliography}{9}
-\bibitem{seelmann2016}
-A. Seelmann, \emph{Notes on the subspace perturbation problem for off-diagonal perturbations},
-Proc. Amer. Math. Soc. \textbf{144} (2016), 3825--3832.
-\href{https://doi.org/10.1090/proc/13118}{doi:10.1090/proc/13118}.
-\bibitem{seelmann2021}
-A. Seelmann, \emph{Unifying the treatment of indefinite and semidefinite perturbations in the subspace perturbation problem},
-Operators and Matrices \textbf{15} (2021), 1181--1188.
-\bibitem{sp01}
-\emph{The half-gap theorem for spectral subspaces}, supplied manuscript and Lean formalization,
-\href{https://github.com/savarin/NLA-SP-01-subspace-rotation-threshold}{SP-01 repository}, revision \texttt{a793523}.
-\bibitem{catalog}
-\emph{Open Problems in Numerical Linear Algebra}, problem SP-02,
-\href{https://github.com/ajt60gaibb/OpenProblemsInNLA}{catalog repository},
-entry dated November 28, 2026.
-\end{thebibliography}
+\bibliographystyle{amsplain}
+\bibliography{refs}
 
 \section*{AI disclosure}
 GPT 6.3 Astra constructs the proof. GPT 6.1 Sol formalizes it in Lean.

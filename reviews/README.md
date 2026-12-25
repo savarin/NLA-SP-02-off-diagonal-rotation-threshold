@@ -37,6 +37,10 @@ On 20 December 2026 the files `paper/paper.tex` and `paper/paper.pdf` became `pa
 `paper/preprint.pdf`, and page one's foot gained one line: "Preprint, 15 December 2026. Not peer reviewed." Audits
 name the paper by its old file name.
 
+On 24 December 2026 the Context gained one sentence citing the catalog's rank-one case and lost one working note,
+"the supplied SP-01 argument" became "the SP-01 argument", the four references moved from the paper into
+`refs.bib`, and page one's date became 24 December 2026; the mathematics is unchanged.
+
 ## Supporting files
 
 The audited revisions are kept byte for byte in [revisions/](revisions/), named by SHA-256, with
